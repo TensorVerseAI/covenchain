@@ -108,10 +108,10 @@
         <p>A quantum computer sits between every agreement and the record of it, and this ensures that faking it is not an option. The stamp that already ran on IBM hardware is in <a href="#proof">Proof it ran</a>.</p>
 
         <h2>Fees</h2>
-        <p>1.5% when a deal goes in and 1.5% when it goes out, so 3% for the round trip, with no cap. Covenchain keeps 2% (1% in plus 1% out). The other 1% is shared evenly by the matchers that checked that deal.</p>
+        <p>The chain fee is half a percent when a deal goes in and half a percent when it goes out, so 1% for the round trip, with no cap. That 1% is split across whoever verified the deal. It doesn’t go to a company. Builders and creators set their own fee on top of that, any amount they want.</p>
 
         <h2>Who gets the fees</h2>
-        <p>On other systems, users pay fees and that money goes to validators who stake to get paid. On Covenchain, the people paying fees are the same people who can run matchers, and matchers get a share of the fee for the checking work they do. The quantum stamp is what makes that possible. It does the job that other chains need a big validator setup for. Matcher fees pay for work, not for holding anything, and nothing here promises anyone will make money.</p>
+        <p>On other systems, users pay fees and that money goes to validators who stake to get paid. On Covenchain, the people paying fees are the same people who can run matchers, and the chain fee is split across whoever verified the deal, for the checking work they do. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. The quantum stamp is what makes that possible. It does the job that other chains need a big validator setup for. Matcher fees pay for work, not for holding anything, and nothing here promises anyone will make money.</p>
         <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the consensus.</p>
 
         <h2>COV, the gas token</h2>
@@ -293,19 +293,27 @@
           <p>Half a percent on every trade, in and out, split across whoever verified. You earn just for being connected.</p>
           <div class="mocks">
             <div class="mock" id="halfMock">
-              <h3>A trade, then the split</h3>
+              <h3>The chain fee, then yours on top</h3>
+              <p>The chain fee is 1% for the round trip: 0.5% in and 0.5% out, split across whoever verified. It doesn’t go to a company. Add your own fee on top, any rate you set.</p>
               <div class="flow-steps">
                 <div class="flow-step" id="halfTrade">Trade</div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
                 <div class="flow-step" id="halfIn">0.5% in</div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
                 <div class="flow-step" id="halfOut">0.5% out</div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-step">1% to verifiers</div>
               </div>
               <div class="verifier-row" id="halfVerifiers" aria-label="Verifiers">
                 <span class="verifier">You</span>
                 <span class="verifier">A phone</span>
                 <span class="verifier">A laptop</span>
                 <span class="verifier">A watch</span>
+              </div>
+              <div class="flow-steps">
+                <div class="flow-step">Your fee, on top</div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-step">You set the rate</div>
               </div>
               <button class="ack-btn" type="button" id="halfGo">Run a trade</button>
               <div class="mock-happy" id="halfHappy" role="status"></div>
@@ -488,7 +496,7 @@
         <p>The classical chain keeps order. The quantum stamp seals batches of that chain. Covenchain starts when a deal’s sealed fingerprint arrives and ends when its batch is checked. Wallet signing happens before that, in the user’s own wallet.</p>
 
         <h2>Hash-chained ledger with copies on every device</h2>
-        <p>Each entry holds a hash of the entry before it. Editing, reordering or dropping an entry breaks the chain, and anyone can recompute it to see the break. The app and each MCP client carry a full copy, a few KB in size. If the cloud write path is down, writes pause and the copies stay whole.</p>
+        <p>Each entry holds a hash of the entry before it. Editing, reordering or dropping an entry breaks the chain, and anyone can recompute it to see the break. The app and each MCP client carry a full copy, less than two kilobytes in size. If the cloud write path is down, writes pause and the copies stay whole.</p>
         <p>Every person on the network carries less than two kilobytes and becomes part of the verification itself.</p>
 
         <h2>Matchers check each deal</h2>
@@ -499,11 +507,11 @@
         <p>A quantum computer sits between every agreement and the record of it. The official run is in <a href="#proof">Proof it ran</a>.</p>
 
         <h2>Fees, with a worked example</h2>
-        <p>The fee is 1.5% in and 1.5% out, 3% for the round trip, with no cap. Of that, 2% goes to Covenchain (1% in plus 1% out) and 1% goes to matchers (0.5% in plus 0.5% out), split evenly among every matcher that verified the deal.</p>
-        <p>For a 1,000 COV deal verified by 5 matchers, the round-trip fee is 30 COV. Covenchain gets 20 COV and the matchers share 10 COV, so each gets 2 COV. Fees are a charge for the service. They aren’t tied to any coin’s price or value.</p>
+        <p>The chain fee is half a percent in and half a percent out, 1% for the round trip, with no cap. That 1% is split evenly among whoever verified the deal. It doesn’t go to a company. Builders and creators set their own fee on top of that, any amount they want.</p>
+        <p>For a 1,000 COV deal verified by 5 people, the chain’s round-trip fee is 10 COV (5 COV in and 5 COV out), split across the five, so each gets 2 COV. If the builder also sets a fee on top, that amount is separate and is set by them. Fees are a charge for the service. They aren’t tied to any coin’s price or value.</p>
 
-        <h2>Users do the work, so users get the matcher share</h2>
-        <p>On other systems, users pay fees that fund validators, and those validators get paid for staking. On Covenchain, the users who pay fees are also the users who run matchers, through the app or the MCP. The 1% matcher share goes to whoever actually verified the deal. That split works because the quantum layer replaces the consensus overhead other chains need validators for. There’s no stake vote to pay for, just verification work. Matcher fees are pay for that work. They aren’t a return on anything, they aren’t guaranteed, and they aren’t tied to any coin’s price.</p>
+        <h2>Users do the work, so users get the chain fee</h2>
+        <p>On other systems, users pay fees that fund validators, and those validators get paid for staking. On Covenchain, the users who pay fees are also the users who run matchers, through the app or the MCP. The 1% chain fee (half a percent in and half a percent out) goes to whoever actually verified the deal. It doesn’t go to a company. That split works because the quantum layer replaces the consensus overhead other chains need validators for. There’s no stake vote to pay for, just verification work. Matcher fees are pay for that work. They aren’t a return on anything, they aren’t guaranteed, and they aren’t tied to any coin’s price.</p>
         <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the consensus.</p>
 
         <h2>COV</h2>
@@ -588,14 +596,14 @@
         <p>Each client holds a full chain copy and verifies it on sync. Copies are compared against each other. Losing the cloud write path halts new appends but can’t rewrite history, because any honest copy exposes a fork. Off-site backups are kept separately. Every person on the network carries less than two kilobytes and becomes part of the verification itself.</p>
 
         <h2>Matchers</h2>
-        <p>Matchers verify each deal. Each matcher recomputes the fingerprints and signs its verdict with a single-use key. The public key goes into the batch record, and that key is never used again. The matcher fee share for a deal is split evenly among the matchers whose verdicts are recorded for it. A deal moves to matched only if every spawned matcher returns yes. There is no quorum and no majority. A band failure is not an automatic kill: it opens a re-agree. An integrity no — a bad open, a fingerprint mismatch, a changed commitment, a policy mismatch or a matcher that times out — kills the deal.</p>
+        <p>Matchers verify each deal. Each matcher recomputes the fingerprints and signs its verdict with a single-use key. The public key goes into the batch record, and that key is never used again. The chain fee — half a percent in and half a percent out, 1% for the round trip — is split evenly among the matchers whose verdicts are recorded for it. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. A deal moves to matched only if every spawned matcher returns yes. There is no quorum and no majority. A band failure is not an automatic kill: it opens a re-agree. An integrity no — a bad open, a fingerprint mismatch, a changed commitment, a policy mismatch or a matcher that times out — kills the deal.</p>
 
         <h2>Drift bands and two-click re-agree</h2>
         <p>Default bands are 2% relative for a volatile price and 1% relative for a volatile fee. Stable terms (wallet address, chain id, contract text, counterparty) have a band of zero: they must be byte-identical. Deviation is <code>|new − ref| / |ref|</code>, computed in fixed-point decimal strings. Bands are fixed at inception; their policy id is part of the commitment-set digest, so a band can’t be widened mid-deal. A party may tighten a band. Loosening a default has to be shown to both parties before the first commitment.</p>
         <p>If a later submission is out of band, the first party keeps priority. The app shows a specific diff (old vs new, who changed it, and the wait). Click 1 logs that the first party viewed the diff. Click 2 is a signed acknowledgment of a fixed ack text, bound to the digest of that diff, and that acknowledgment is what the next round’s commitment set, witness entry and reveal point back to. A fresh matcher set is spawned for the new round. The late side can’t sneak in a stale or rigged price, because matchers check their number against what the first person agreed to and against a live outside price.</p>
 
         <h2>Why the fee split works without validators</h2>
-        <p>On other systems, ordering and finality come from a validator set, and fees fund validators who are paid for staking. On Covenchain, the classical chain keeps order, matchers verify each deal and the quantum stamp seals the batch, so there’s no staking consensus to run. That frees the 1% matcher share to go to the clients that did the verification, and those clients are the same users who pay fees. A matcher is paid per verified deal, for work recorded under its single-use key. Holding COV or any coin doesn’t pay anything. This is a description of the fee rules, not a promise of earnings or returns.</p>
+        <p>On other systems, ordering and finality come from a validator set, and fees fund validators who are paid for staking. On Covenchain, the classical chain keeps order, matchers verify each deal and the quantum stamp seals the batch, so there’s no staking consensus to run. That frees the 1% chain fee (half a percent in and half a percent out) to go to the clients that did the verification, and those clients are the same users who pay fees. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. A matcher is paid per verified deal, for work recorded under its single-use key. Holding COV or any coin doesn’t pay anything. This is a description of the fee rules, not a promise of earnings or returns.</p>
 
         <h2>Quantum stamp</h2>
         <p>The stamp is a batch Bell test on IBM quantum hardware, and a run passes only above the classical limit. Entries are grouped into batches, and each batch is sealed by a quantum stamp. The batch’s Merkle root is bound to the stamp. The stamp seals and doesn’t mint, so a late stamp only delays sealing. Covenchain isn’t affiliated with or endorsed by IBM. The official CHSH run that already completed is in <a href="#proof">Proof it ran</a>.</p>
