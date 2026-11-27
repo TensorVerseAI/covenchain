@@ -1,0 +1,7 @@
+Bundled fonts are licensed under the SIL Open Font License, Version 1.1.
+The OFL allows bundling with this site. It does not allow selling the fonts alone.
+Reserved font names remain with their authors.
+
+- Fraunces (Underscore Type / Google Fonts)
+- Instrument Sans (Interior Type / Google Fonts)
+- Cormorant SC (Christian Thalmann / Google Fonts)
