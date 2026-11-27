@@ -1,0 +1,111 @@
+{
+  "anchor_ref": {
+    "anchored_at": "2026-11-26T06:58:05.895490Z",
+    "merkle_root": "0375650cc7e8ecfba96a5131dd5bab55d6367e67bd0d218f15d4df8cf3910a0e",
+    "ots": {
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "pending_receipt_stub": "db148e8ffcc9bb522e239882c7243fdd476912aba77fb92eb0743193aee88a0e",
+      "submitted": false
+    },
+    "ots_digest": "0375650cc7e8ecfba96a5131dd5bab55d6367e67bd0d218f15d4df8cf3910a0e",
+    "type": "opentimestamps-stub"
+  },
+  "backend": "ibm_kingston",
+  "burn_trail_ref": "ea8dac06fc72a11235ce7aa000005746b60594978d97ebf894543e0044000b2d",
+  "circuit_qasm": [
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncreg c[2];\nh q[0];\ncx q[0],q[1];\nry(-2.634674228676902) q[0];\nry(-3.420072392074350) q[1];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\n",
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncreg c[2];\nh q[0];\ncx q[0],q[1];\nry(-2.634674228676902) q[0];\nry(-4.990868718869247) q[1];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\n",
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncreg c[2];\nh q[0];\ncx q[0],q[1];\nry(-4.205470555471798) q[0];\nry(-3.420072392074350) q[1];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\n",
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncreg c[2];\nh q[0];\ncx q[0],q[1];\nry(-4.205470555471798) q[0];\nry(-4.990868718869247) q[1];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\n"
+  ],
+  "circuit_qasm_sha256": "8d2013c02127da565210946b2a09811ea2727d102c02932c9186436306d70688",
+  "commitments": [
+    "33c87370de641ba7942ea745cab5875049b61b5f58bc3c111e629e1adb83c2cc",
+    "ced4aaff73a2a2224fd3dce39c87281dd5c4fb4ef6cb008dd8b33de119eacfd5"
+  ],
+  "counts": {
+    "0,0": {
+      "00": 84,
+      "01": 19,
+      "10": 20,
+      "11": 77
+    },
+    "0,2": {
+      "00": 17,
+      "01": 89,
+      "10": 80,
+      "11": 14
+    },
+    "2,0": {
+      "00": 104,
+      "01": 14,
+      "10": 16,
+      "11": 66
+    },
+    "2,2": {
+      "00": 98,
+      "01": 16,
+      "10": 21,
+      "11": 65
+    }
+  },
+  "height": 3,
+  "job_id": "dc3th2lhdvas73boi770",
+  "participant_context": {
+    "n_parties": 2,
+    "purpose": "covenchain.xyz official CHSH QPU ceremony"
+  },
+  "passed": true,
+  "prev_entry_hash": "21e3ecb8fc513553a2aa0605ef8f369a3e92ba1764cee8cd268e3d6cccd0369e",
+  "schema_version": "covenant-witness-2",
+  "score": {
+    "correlators": {
+      "0,0": "0.610000000000",
+      "0,2": "-0.690000000000",
+      "2,0": "0.700000000000",
+      "2,2": "0.630000000000"
+    },
+    "name": "S",
+    "std_err": "0.106416634038",
+    "threshold": "2.000000000000",
+    "value": "2.630000000000"
+  },
+  "settings": [
+    "0,0",
+    "0,2",
+    "2,0",
+    "2,2"
+  ],
+  "settings_derivation": {
+    "digest": "6b58a6272dfd7ad199ab73dd88e3f3479d178d84fa5ac735632bf86c68fd541c",
+    "domain": "covenant-v1/settings",
+    "merkle_root": "0375650cc7e8ecfba96a5131dd5bab55d6367e67bd0d218f15d4df8cf3910a0e",
+    "mode": "commitment-derived",
+    "offset_rad": "2.634674228676902",
+    "party_offsets_rad": [
+      "2.634674228676902",
+      "2.634674228676902"
+    ]
+  },
+  "shots": {
+    "per_setting": 200,
+    "total": 800
+  },
+  "test": "CHSH",
+  "timestamps": {
+    "anchored_at": "2026-11-26T06:58:05.895490Z",
+    "committed_at": "2026-11-26T06:58:05.895489Z",
+    "entry_at": "2026-11-26T06:59:54.301703Z",
+    "job_completed_at": "2026-11-26T06:59:54.301178Z",
+    "job_started_at": "2026-11-26T06:58:17.898184Z"
+  },
+  "wallets": [
+    "eip155:1:0x1111111111111111111111111111111111111111",
+    "eip155:1:0x2222222222222222222222222222222222222222"
+  ],
+  "witness_id": "7d346399e27a5aeede1042520acfac588283a50f60dce2b5ae4a3519628a9d48"
+}
