@@ -2,26 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Walkthrough — Covenant</title>
-  <meta name="description" content="A clickable walk through Covenant: a sealed fingerprint, a batch, a quantum stamp, an official record, and optional builder tools.">
+  <meta name="description" content="An 8-step clickable walk along the Covenchain deal path, from creating a coin to the quantum stamp that seals the batch.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/buttery.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="img/mark.svg" alt="">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
         <span class="brand-name">Covenant</span>
-        <span class="brand-tag">people agree</span>
+        <span class="brand-tag">People agree. Physics seals it.</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav class="site-nav" id="site-nav">
-        <a href="index.html">The chain</a>
+        <a href="index.html#how">How it works</a>
         <a href="whitepaper.html">White paper</a>
         <a href="walkthrough.html" aria-current="page">Walkthrough</a>
         <a href="builders.html">Builders</a>
@@ -33,8 +41,8 @@
     <header class="page-hero">
       <div class="wrap">
         <p class="section-kicker">Walkthrough</p>
-        <h1>Follow one agreement from a sealed fingerprint to an official record.</h1>
-        <p>Click Next, or use the arrow keys. Six short steps: the record, the stamp, and optional builder tools.</p>
+        <h1>Follow one deal, from a new coin to a sealed batch.</h1>
+        <p>Eight steps along the deal path. Click Next, tap a dot or use the arrow keys.</p>
       </div>
     </header>
 
@@ -42,118 +50,55 @@
       <div class="wrap">
         <div class="walk-stage" data-walk>
           <div class="walk-progress" data-dots role="tablist" aria-label="Walkthrough steps"></div>
-
           <div class="walk-visual" aria-hidden="true">
             <div class="scene" data-scene="0">
-              <svg viewBox="0 0 400 400" fill="none">
-                <circle cx="200" cy="200" r="150" stroke="#f3ead9" stroke-opacity="0.08"/>
-                <circle cx="200" cy="200" r="96" stroke="#d4a45a" stroke-opacity="0.35" class="pulse-soft"/>
-                <g class="float-y">
-                  <rect x="70" y="150" width="88" height="100" rx="10" stroke="#f3ead9" stroke-width="1.4"/>
-                  <path d="M88 178h52M88 196h40" stroke="#c8bba6" stroke-width="1.2"/>
-                  <circle cx="114" cy="226" r="14" stroke="#d4a45a"/>
-                  <rect x="109" y="221" width="10" height="10" transform="rotate(45 114 226)" fill="#d4a45a"/>
-                </g>
-                <g class="float-y" style="animation-delay:-1.4s">
-                  <rect x="242" y="150" width="88" height="100" rx="10" stroke="#f3ead9" stroke-width="1.4"/>
-                  <path d="M260 178h52M260 196h40" stroke="#c8bba6" stroke-width="1.2"/>
-                  <circle cx="286" cy="226" r="14" stroke="#d4a45a"/>
-                  <rect x="281" y="221" width="10" height="10" transform="rotate(45 286 226)" fill="#d4a45a"/>
-                </g>
-                <path class="dash-flow" d="M158 200 H242" stroke="#d4a45a" stroke-width="1.4"/>
-                <text x="200" y="310" text-anchor="middle" fill="#d4a45a" font-family="Cormorant SC, serif" font-size="13" letter-spacing="4">THE FINGERPRINT</text>
-              </svg>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg0" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><g class="float-y"><circle cx="200" cy="180" r="78" stroke="url(#wg0)" stroke-width="3"/><circle cx="200" cy="180" r="62" stroke="#fdfdfd" stroke-opacity=".15"/>
+ <text x="200" y="192" text-anchor="middle" fill="#fdfdfd" font-family="Outfit, sans-serif" font-size="34" font-weight="700">ABC</text></g>
+ <g class="pulse-soft"><circle cx="270" cy="112" r="16" fill="#fa01f6"/><path d="M270 104v16M262 112h16" stroke="#000" stroke-width="3" stroke-linecap="round"/></g><text x="200" y="338" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">CREATE A COIN</text></svg>
             </div>
-
             <div class="scene" data-scene="1" hidden>
-              <svg viewBox="0 0 400 400" fill="none">
-                <circle cx="200" cy="200" r="130" stroke="#d4a45a" stroke-opacity="0.2"/>
-                <g class="float-y">
-                  <circle cx="130" cy="200" r="36" stroke="#f3ead9" stroke-width="1.4"/>
-                  <rect x="125" y="195" width="10" height="10" transform="rotate(45 130 200)" fill="#d4a45a"/>
-                </g>
-                <g class="float-y" style="animation-delay:-1.2s">
-                  <circle cx="270" cy="200" r="36" stroke="#f3ead9" stroke-width="1.4"/>
-                  <rect x="265" y="195" width="10" height="10" transform="rotate(45 270 200)" fill="#d4a45a"/>
-                </g>
-                <path class="dash-flow" d="M166 200 H234" stroke="#7ec8c0" stroke-width="1.6"/>
-                <text x="200" y="310" text-anchor="middle" fill="#d4a45a" font-family="Cormorant SC, serif" font-size="13" letter-spacing="3">AGREE, THEN JOIN A BATCH</text>
-              </svg>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><rect x="70" y="130" width="260" height="64" rx="32" stroke="url(#wg1)" stroke-width="2"/>
+ <text x="200" y="171" text-anchor="middle" fill="#fdfdfd" font-family="Outfit, sans-serif" font-size="26" font-weight="700">#COVABC</text>
+ <g fill="#b4b6c6" font-family="Outfit, sans-serif" font-size="13"><text x="200" y="228" text-anchor="middle">aliases · collision-checked</text></g>
+ <g class="float-y"><rect x="150" y="248" width="100" height="34" rx="17" fill="#00f9fd"/><text x="200" y="270" text-anchor="middle" fill="#000" font-family="Outfit, sans-serif" font-size="13" font-weight="600">Share</text></g><text x="200" y="330" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">HASHTAG AND SHARE</text></svg>
             </div>
-
             <div class="scene" data-scene="2" hidden>
-              <svg viewBox="0 0 400 400" fill="none">
-                <circle cx="200" cy="190" r="150" fill="none" stroke="#d4a45a" stroke-opacity="0.15"/>
-                <g class="spin-slow">
-                  <circle cx="200" cy="190" r="126" stroke="#d4a45a" stroke-dasharray="3 7"/>
-                </g>
-                <g class="stamp-press">
-                  <circle cx="200" cy="190" r="92" stroke="#f0d19a" stroke-width="2"/>
-                  <circle cx="200" cy="190" r="78" stroke="#7ec8c0" stroke-opacity="0.6"/>
-                  <path d="M148 198c16-40 88-40 104 0" stroke="#f3ead9" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M148 182c16 40 88 40 104 0" stroke="#d4a45a" stroke-width="1.8" stroke-linecap="round"/>
-                  <rect x="192" y="182" width="16" height="16" transform="rotate(45 200 190)" fill="#d4a45a"/>
-                </g>
-                <text x="200" y="312" text-anchor="middle" fill="#f0d19a" font-family="Fraunces, serif" font-size="36">PASS</text>
-                <text x="200" y="338" text-anchor="middle" fill="#8f8678" font-size="12" font-family="Instrument Sans, sans-serif">above the classical limit</text>
-              </svg>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><circle cx="200" cy="185" r="36" stroke="url(#wg2)" stroke-width="2.5"/><text x="200" y="191" text-anchor="middle" fill="#fdfdfd" font-family="Outfit, sans-serif" font-size="16" font-weight="700">ABC</text>
+ <g class="float-y" style="animation-delay:-0.0s"><rect x="46" y="75" width="68" height="40" rx="10" stroke="#fdfdfd" stroke-opacity=".5"/><text x="80" y="100" text-anchor="middle" fill="#b4b6c6" font-family="Outfit, sans-serif" font-size="12">video</text></g><path class="dash-flow" d="M80 95 L200 185" stroke="#8537fd" stroke-opacity=".7"/><g class="float-y" style="animation-delay:-0.7s"><rect x="286" y="75" width="68" height="40" rx="10" stroke="#fdfdfd" stroke-opacity=".5"/><text x="320" y="100" text-anchor="middle" fill="#b4b6c6" font-family="Outfit, sans-serif" font-size="12">post</text></g><path class="dash-flow" d="M320 95 L200 185" stroke="#8537fd" stroke-opacity=".7"/><g class="float-y" style="animation-delay:-1.4s"><rect x="36" y="250" width="68" height="40" rx="10" stroke="#fdfdfd" stroke-opacity=".5"/><text x="70" y="275" text-anchor="middle" fill="#b4b6c6" font-family="Outfit, sans-serif" font-size="12">site</text></g><path class="dash-flow" d="M70 270 L200 185" stroke="#8537fd" stroke-opacity=".7"/><g class="float-y" style="animation-delay:-2.0999999999999996s"><rect x="296" y="250" width="68" height="40" rx="10" stroke="#fdfdfd" stroke-opacity=".5"/><text x="330" y="275" text-anchor="middle" fill="#b4b6c6" font-family="Outfit, sans-serif" font-size="12">page</text></g><path class="dash-flow" d="M330 270 L200 185" stroke="#8537fd" stroke-opacity=".7"/><text x="200" y="338" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">LINKS FROM ANYWHERE</text></svg>
             </div>
-
             <div class="scene" data-scene="3" hidden>
-              <svg viewBox="0 0 400 400" fill="none">
-                <rect x="130" y="140" width="140" height="150" rx="12" stroke="#d4a45a" stroke-width="1.6"/>
-                <text x="200" y="210" text-anchor="middle" fill="#d4a45a" font-family="Cormorant SC, serif" font-size="14" letter-spacing="3">OFFICIAL</text>
-                <text x="200" y="234" text-anchor="middle" fill="#c8bba6" font-size="11" font-family="Instrument Sans, sans-serif">witness record</text>
-                <text x="200" y="330" text-anchor="middle" fill="#d4a45a" font-family="Cormorant SC, serif" font-size="13" letter-spacing="3">THE LEDGER</text>
-              </svg>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg3" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><rect x="120" y="120" width="160" height="110" rx="16" stroke="#fdfdfd" stroke-width="1.6"/><rect x="235" y="155" width="60" height="40" rx="10" stroke="#00f9fd" stroke-width="1.6"/><circle cx="255" cy="175" r="5" fill="#00f9fd"/>
+ <text x="180" y="184" text-anchor="middle" fill="#b4b6c6" font-family="Outfit, sans-serif" font-size="13">your wallet</text>
+ <g class="pulse-soft"><path d="M200 250v34" stroke="url(#wg3)" stroke-width="3" stroke-linecap="round"/></g>
+ <text x="200" y="304" text-anchor="middle" fill="#8b8ea3" font-family="Outfit, sans-serif" font-size="12">keys and signing stay here</text><text x="200" y="338" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">YOUR WALLET CONNECTS</text></svg>
             </div>
-
             <div class="scene" data-scene="4" hidden>
-              <svg viewBox="0 0 400 400" fill="none">
-                <rect x="50" y="150" width="110" height="120" rx="12" stroke="#f3ead9" stroke-width="1.4"/>
-                <rect x="240" y="150" width="110" height="120" rx="12" stroke="#f3ead9" stroke-width="1.4"/>
-                <text x="105" y="184" text-anchor="middle" fill="#8f8678" font-family="Cormorant SC, serif" font-size="11" letter-spacing="2">RECORD</text>
-                <text x="295" y="184" text-anchor="middle" fill="#8f8678" font-family="Cormorant SC, serif" font-size="11" letter-spacing="2">RECORD</text>
-                <g class="pulse-soft">
-                  <circle cx="105" cy="220" r="16" stroke="#d4a45a"/>
-                  <rect x="101" y="216" width="8" height="8" transform="rotate(45 105 220)" fill="#d4a45a"/>
-                </g>
-                <circle cx="295" cy="220" r="16" stroke="#d4a45a"/>
-                <path class="dash-flow" d="M165 220 H235" stroke="#7ec8c0" stroke-width="2"/>
-                <path d="M226 212 L238 220 L226 228" fill="#7ec8c0"/>
-                <text x="200" y="320" text-anchor="middle" fill="#d4a45a" font-family="Cormorant SC, serif" font-size="12" letter-spacing="2">A LEDGER UPDATE, NOT A TRADE</text>
-              </svg>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg4" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><g class="float-y"><rect x="70" y="140" width="84" height="96" rx="10" stroke="#fdfdfd" stroke-width="1.4"/><path d="M86 166h52M86 182h38" stroke="#b4b6c6"/><circle cx="112" cy="212" r="10" fill="#00f9fd"/></g>
+ <g class="float-y" style="animation-delay:-1.3s"><rect x="246" y="140" width="84" height="96" rx="10" stroke="#fdfdfd" stroke-width="1.4"/><path d="M262 166h52M262 182h38" stroke="#b4b6c6"/><circle cx="288" cy="212" r="10" fill="#fa01f6"/></g>
+ <path class="dash-flow" d="M154 188 H246" stroke="url(#wg4)" stroke-width="2"/><rect x="192" y="180" width="16" height="16" transform="rotate(45 200 188)" fill="#8537fd"/>
+ <text x="200" y="280" text-anchor="middle" fill="#8b8ea3" font-family="Outfit, sans-serif" font-size="12">sealed fingerprints arrive · Covenchain starts here</text><text x="200" y="338" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">DEAL INCEPTION</text></svg>
             </div>
-
             <div class="scene" data-scene="5" hidden>
-              <svg viewBox="0 0 400 400" fill="none">
-                <g class="float-y">
-                  <rect x="80" y="140" width="72" height="88" rx="14" stroke="#f3ead9" stroke-width="1.5"/>
-                  <circle cx="102" cy="176" r="5" fill="#7ec8c0"/>
-                  <circle cx="130" cy="176" r="5" fill="#7ec8c0"/>
-                  <path d="M100 202h32" stroke="#d4a45a" stroke-linecap="round"/>
-                </g>
-                <g class="float-y" style="animation-delay:-1.2s">
-                  <rect x="248" y="140" width="72" height="88" rx="14" stroke="#f3ead9" stroke-width="1.5"/>
-                  <circle cx="270" cy="176" r="5" fill="#7ec8c0"/>
-                  <circle cx="298" cy="176" r="5" fill="#7ec8c0"/>
-                  <path d="M268 202h32" stroke="#d4a45a" stroke-linecap="round"/>
-                </g>
-                <path class="dash-flow" d="M160 184 H240" stroke="#c8bba6"/>
-                <text x="200" y="330" text-anchor="middle" fill="#d4a45a" font-family="Cormorant SC, serif" font-size="12" letter-spacing="2">OPTIONAL · SEPARATE FROM THE STAMP</text>
-              </svg>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg5" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><rect x="170" y="160" width="60" height="60" rx="12" stroke="url(#wg5)" stroke-width="2.5"/><text x="200" y="196" text-anchor="middle" fill="#fdfdfd" font-family="Outfit, sans-serif" font-size="13" font-weight="600">deal</text>
+ <g class="pulse-soft" style="animation-delay:-0.0s"><circle cx="90" cy="110" r="15" stroke="#00f9fd" stroke-width="1.8"/><path d="M84 110 l4 4 8-9" stroke="#00f9fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M90 110 L200 190" stroke="#00f9fd" stroke-opacity=".35" stroke-dasharray="3 5"/><g class="pulse-soft" style="animation-delay:-0.5s"><circle cx="310" cy="110" r="15" stroke="#8537fd" stroke-width="1.8"/><path d="M304 110 l4 4 8-9" stroke="#8537fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M310 110 L200 190" stroke="#8537fd" stroke-opacity=".35" stroke-dasharray="3 5"/><g class="pulse-soft" style="animation-delay:-1.0s"><circle cx="70" cy="250" r="15" stroke="#fa01f6" stroke-width="1.8"/><path d="M64 250 l4 4 8-9" stroke="#fa01f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M70 250 L200 190" stroke="#fa01f6" stroke-opacity=".35" stroke-dasharray="3 5"/><g class="pulse-soft" style="animation-delay:-1.5s"><circle cx="330" cy="250" r="15" stroke="#00f9fd" stroke-width="1.8"/><path d="M324 250 l4 4 8-9" stroke="#00f9fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M330 250 L200 190" stroke="#00f9fd" stroke-opacity=".35" stroke-dasharray="3 5"/><g class="pulse-soft" style="animation-delay:-2.0s"><circle cx="200" cy="290" r="15" stroke="#8537fd" stroke-width="1.8"/><path d="M194 290 l4 4 8-9" stroke="#8537fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M200 290 L200 190" stroke="#8537fd" stroke-opacity=".35" stroke-dasharray="3 5"/><text x="200" y="345" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">MATCHERS SPAWN AND VERIFY</text></svg>
+            </div>
+            <div class="scene" data-scene="6" hidden>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg6" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><rect x="50" y="160" width="50" height="60" rx="8" stroke="#fdfdfd" stroke-opacity="0.40" stroke-width="1.5"/><path d="M60 180h30M60 194h22" stroke="#b4b6c6" stroke-opacity=".5"/><path d="M100 190h12" stroke="url(#wg6)" stroke-width="2"/><rect x="112" y="160" width="50" height="60" rx="8" stroke="#fdfdfd" stroke-opacity="0.52" stroke-width="1.5"/><path d="M122 180h30M122 194h22" stroke="#b4b6c6" stroke-opacity=".5"/><path d="M162 190h12" stroke="url(#wg6)" stroke-width="2"/><rect x="174" y="160" width="50" height="60" rx="8" stroke="#fdfdfd" stroke-opacity="0.64" stroke-width="1.5"/><path d="M184 180h30M184 194h22" stroke="#b4b6c6" stroke-opacity=".5"/><path d="M224 190h12" stroke="url(#wg6)" stroke-width="2"/><rect x="236" y="160" width="50" height="60" rx="8" stroke="#fdfdfd" stroke-opacity="0.76" stroke-width="1.5"/><path d="M246 180h30M246 194h22" stroke="#b4b6c6" stroke-opacity=".5"/><path d="M286 190h12" stroke="url(#wg6)" stroke-width="2"/><rect x="298" y="160" width="50" height="60" rx="8" stroke="#00f9fd" stroke-opacity="0.88" stroke-width="1.5"/><path d="M308 180h30M308 194h22" stroke="#b4b6c6" stroke-opacity=".5"/><text x="200" y="256" text-anchor="middle" fill="#8b8ea3" font-family="Outfit, sans-serif" font-size="12">each entry carries the hash of the one before</text><text x="200" y="338" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">BATCH LOGGED</text></svg>
+            </div>
+            <div class="scene" data-scene="7" hidden>
+              <svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="wg7" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="340" y2="300"><stop offset="0" stop-color="#00f9fd"/><stop offset=".55" stop-color="#8537fd"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><g class="spin-slow"><circle cx="200" cy="200" r="126" stroke="#00f9fd" stroke-opacity=".5" stroke-dasharray="3 7"/></g>
+ <g class="stamp-press"><circle cx="200" cy="190" r="88" stroke="url(#wg7)" stroke-width="3"/><path d="M148 198c16-40 88-40 104 0" stroke="#00f9fd" stroke-width="2" stroke-linecap="round"/><path d="M148 182c16 40 88 40 104 0" stroke="#fa01f6" stroke-width="2" stroke-linecap="round"/><rect x="192" y="182" width="16" height="16" transform="rotate(45 200 190)" fill="#fdfdfd"/></g>
+ <text x="200" y="312" text-anchor="middle" fill="#fdfdfd" font-family="Outfit, sans-serif" font-size="30" font-weight="700">SEALED</text><text x="200" y="346" text-anchor="middle" fill="#00f9fd" font-family="Outfit, sans-serif" font-size="13" font-weight="600" letter-spacing="3">PHYSICS SEALS IT</text></svg>
             </div>
           </div>
-
-          <div class="walk-copy">
+          <div class="walk-copy" aria-live="polite">
             <p class="walk-kicker" data-kicker></p>
             <h2 data-title></h2>
             <p data-body></p>
           </div>
-
           <div class="walk-controls">
             <button class="btn btn-ghost" type="button" data-prev>Back</button>
-            <p class="walk-count" data-count>1 / 6</p>
+            <p class="walk-count" data-count>1 / 8</p>
             <button class="btn btn-gold" type="button" data-next>Next</button>
           </div>
         </div>
@@ -161,14 +106,13 @@
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-brand">Covenant · <em>people agree</em></p>
-      <p>covenchain.xyz</p>
+      <p class="footer-brand">Covenchain · <em>People agree. Physics seals it.</em></p>
+      <p>Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.</p>
     </div>
     <div class="wrap footer-legal">
-      <p>Covenant is not a commissioned notary and is not legal or financial advice. This site is not an offer to sell, or a solicitation of an offer to buy, any security or token, and it makes no promise of value. There is no buy, sell, or trade flow on this site. Covenant does not hold keys or funds, and is not a broker, exchange, or money transmitter. Phantom, Kraken, ChatGPT, Claude, and MCP are named only as examples or as a protocol; Covenant is not affiliated with or endorsed by their owners.</p>
+      <p>Covenchain is not a commissioned notary and doesn’t give legal, tax or financial advice. Nothing here is an offer to sell, or a solicitation to buy, any security, token or coin, and nothing here promises price, value or return. There is no buy or sell flow on this site, in the app or in the MCP. Any purchase happens only in a user’s own wallet. Covenchain doesn’t hold keys or funds and isn’t a broker, exchange or money transmitter. IBM, AWS, Phantom, Pump.fun, Kraken, Coinbase, Bitget, KuCoin, MEXC, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named only to describe compatibility. Covenchain isn’t affiliated with or endorsed by any of them.</p>
     </div>
   </footer>
   <script src="js/site.js"></script>

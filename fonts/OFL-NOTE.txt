@@ -5,3 +5,5 @@ Reserved font names remain with their authors.
 - Fraunces (Underscore Type / Google Fonts)
 - Instrument Sans (Interior Type / Google Fonts)
 - Cormorant SC (Christian Thalmann / Google Fonts)
+
+Outfit (Outfit-Variable.ttf) — SIL Open Font License 1.1, from github.com/google/fonts (ofl/outfit). Used for the Covenant wordmark and headings.

@@ -2,26 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>White paper — Covenant</title>
-  <meta name="description" content="The Covenant white paper, in three layers: simple words first, then medium, then deep.">
+  <meta name="description" content="The Covenchain white paper in three layers: simple, medium and deep.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/buttery.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="img/mark.svg" alt="">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
         <span class="brand-name">Covenant</span>
-        <span class="brand-tag">people agree</span>
+        <span class="brand-tag">People agree. Physics seals it.</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav class="site-nav" id="site-nav">
-        <a href="index.html">The chain</a>
+        <a href="index.html#how">How it works</a>
         <a href="whitepaper.html" aria-current="page">White paper</a>
         <a href="walkthrough.html">Walkthrough</a>
         <a href="builders.html">Builders</a>
@@ -33,8 +41,8 @@
     <header class="page-hero">
       <div class="wrap">
         <p class="section-kicker">White paper</p>
-        <h1>Start simple. Go deeper only if you want to.</h1>
-        <p>This paper explains Covenant in three layers. The first layer is plain words. The next two add structure, still at a high level. Nothing here is a live network, and nothing here is legal or financial advice. Covenant is not a commissioned notary.</p>
+        <h1>Start simple. Go deeper if you want to.</h1>
+        <p>Three layers. Simple is plain words, Medium adds how it works and Deep adds the technical detail. This describes a project in development, not a live network, and none of it is legal or financial advice.</p>
       </div>
     </header>
 
@@ -51,72 +59,148 @@
     <section class="paper">
       <div class="wrap">
         <article class="prose layer-panel" id="layer-simple" role="tabpanel" aria-labelledby="tab-simple">
-          <h2>People come together to agree.</h2>
-          <p>That is what “coven” means here — a group arriving at the same place, on the same terms. Covenant keeps a notary-style record of that moment. It does not invent the agreement. It records that the parties agreed, and it ties that record to a real quantum stamp. Covenant is not a commissioned notary, and this paper is not legal advice.</p>
+          <h2>People agree. Physics seals it.</h2>
+          <p>Covenchain keeps a record that people agreed to a deal. Each deal is checked, written into a chain of records and then sealed by a quantum stamp. Covenchain is the product. Project Covenant is the name behind it. It’s in development, and it isn’t a live network.</p>
 
-          <h2>How it starts</h2>
-          <p>Each party makes a sealed, signed fingerprint of what they agreed to. The raw deal stays with them. Covenant starts the moment that sealed, signed fingerprint arrives.</p>
-          <p>When those fingerprints agree, the deal can join a batch. One stamp can cover many agreements at once.</p>
+          <h2>The ledger, and a copy for everyone</h2>
+          <p>Every record carries a fingerprint of the one before it, so nobody can quietly change, reorder or remove a record. Every app and every MCP client keeps its own small copy of the chain. If the main servers go dark, new deals pause, but nothing is erased.</p>
 
-          <h2>The stamp</h2>
-          <p>The stamp is a real quantum test, not a simulation — a Bell test. A run passes when the score is above the classical limit. It has been validated on real quantum hardware. This is not a claim that the public network is live.</p>
+          <h2>Matchers check each deal</h2>
+          <p>When a deal starts, a few short-lived “matchers” appear to check it. They run on different clouds, they don’t know in advance which deal they’ll check, and each one signs its answer with a key it uses only once.</p>
 
-          <h2>What becomes official</h2>
-          <p>The classical chain is the ledger. The stamp is what makes a batch official. After a batch is marked official, a later change of record — for example an assignment — can be written. That is a ledger update, not a trade executed by Covenant.</p>
-          <p>There are no miners and no validators. There is no miner or validator vote, so a 51% token or hash-power attack of the usual kind does not apply. Operational control of the service and of the hardware provider is a different issue.</p>
+          <h2>A daily quantum stamp</h2>
+          <p>Once a day, or sooner if the pile gets very big, a quantum test on IBM hardware seals the batch. The stamp seals what’s already there. It doesn’t create coins. If the stamp is late, the order of records is still safe.</p>
+
+          <h2>Fees</h2>
+          <p>1.5% when a deal goes in and 1.5% when it goes out, so 3% for the round trip, with no cap. Covenchain keeps 2%. The other 1% is shared evenly by the matchers that checked that deal.</p>
+
+          <h2>Who gets the fees</h2>
+          <p>On other systems, users pay fees and that money goes to validators who stake to get paid. On Covenchain, the people paying fees are the same people who can run matchers, and matchers get a share of the fee for the checking work they do. The quantum stamp is what makes that possible. It does the job that other chains need a big validator setup for. Matcher fees pay for work, not for holding anything, and nothing here promises anyone will make money.</p>
+
+          <h2>COV, the gas token</h2>
+          <p>COV pays fees, launches coins and runs matchers. Its price isn’t fixed, and it isn’t a stablecoin. Nothing here is a promise about its price.</p>
+
+          <h2>Coins, hashtags and links</h2>
+          <p>You can create a coin, give it a hashtag, and favorite or watch coins. A coin page can show links from anywhere, like a video, a post or your own site. The front page ranks coins by attention, not by anyone’s picks.</p>
 
           <div class="callout">
-            <strong>What Covenant does not do</strong>
-            Keeping a wallet, a key, or a phone safe is not Covenant’s job. That belongs to the wallet provider. The stamp also does not prove that the underlying deal is wise, true, or legal — only that the parties agreed and that a real quantum run witnessed the batch.
+            <strong>What Covenchain doesn’t do</strong>
+            Your wallet signs and holds your keys, not Covenchain. Covenchain runs from the start of a deal to the check of its batch. Keeping your phone, computer and wallet safe is up to you. There’s no buying in the app or the MCP. Any purchase happens in your own wallet.
           </div>
         </article>
-
         <article class="prose layer-panel" id="layer-medium" role="tabpanel" aria-labelledby="tab-medium" hidden>
-          <h2>A classical ledger with a quantum witness.</h2>
-          <p>Covenant has two working parts you need to know about. One part seals fingerprints and binds them to wallets. The other records agreements, gathers them, runs the stamp, and writes the official record. That is the whole of what this paper describes here.</p>
+          <h2>Two halves: a classical chain and a quantum seal</h2>
+          <p>The classical chain keeps order. The quantum stamp seals batches of that chain. Covenchain starts when a deal’s sealed fingerprint arrives and ends when its batch is checked. Wallet signing happens before that, in the user’s own wallet.</p>
 
-          <h2>From a sealed fingerprint to an official record</h2>
-          <p>Covenant starts when a sealed, signed fingerprint arrives. When the parties’ fingerprints agree, the deal can join a batch. A real quantum stamp then witnesses that batch. After the stamp, the record can be marked official.</p>
-          <p>The stamp is a Bell test. In plain terms: the quantum machine runs a measurement that a classical stand-in cannot honestly pass. A run passes when the score is above the classical limit. The stamp has been validated on real quantum hardware.</p>
+          <h2>Hash-chained ledger with copies on every device</h2>
+          <p>Each entry holds a hash of the entry before it. Editing, reordering or dropping an entry breaks the chain, and anyone can recompute it to see the break. The app and each MCP client carry a full copy, a few KB in size. If the cloud write path is down, writes pause and the copies stay whole.</p>
 
-          <h2>The ledger, then a later change of record</h2>
-          <p>The classical chain is the ledger. After a batch is marked official, a later change of record — for example an assignment — can be written. That is a ledger update, not a trade executed by Covenant.</p>
-          <p>There are no miners and no validators. There is no miner or validator vote, so a 51% token or hash-power attack of the usual kind does not apply. Operational control of the service and of the hardware provider is a different issue.</p>
+          <h2>Matchers that can’t be planned around</h2>
+          <ul>
+            <li>Matchers spawn only when a deal starts, and they end when their check is done.</li>
+            <li>How many there are, when they start and where they run is drawn from the seed of the last quantum stamp. Nobody can know it ahead of time.</li>
+            <li>They run on more than one cloud and region.</li>
+            <li>A matcher doesn’t learn which deal it’s checking until it starts.</li>
+            <li>Each verdict is signed with a single-use key, and that key is recorded in the batch.</li>
+            <li>If a side batch fails and is retried, it gets a seed of its own. It never reuses the main seed.</li>
+          </ul>
 
-          <h2>What the stamp does and does not prove</h2>
-          <p>The stamp is evidence that a real quantum run happened, tied to that batch. It is not proof that the parties’ underlying data is true, and it is not proof of who someone is. Wallet and device security are out of scope and belong to wallet providers.</p>
+          <h2>The daily IBM batch stamp</h2>
+          <p>Entries pile up until 10 million are waiting or 24 hours pass, whichever comes first. Then a Bell test on IBM quantum hardware stamps the batch. A run passes only above the classical limit. The stamp seals the pile. It doesn’t mint anything, so a delay of hours or even days changes nothing about order. If the main stamping path is dark, a second region or a fallback client can submit the stamp.</p>
 
-          <div class="callout">
-            <strong>Builders, in brief</strong>
-            Builders can launch their own site, and can issue a community token for that site if they choose. Covenant does not operate a single official homepage, and it does not charge a software license fee to build. This is not a recommendation to buy or sell any token, and it is not a promise of value. In ChatGPT, Claude, or your IDE, MPX Covenant can help you favorite coins, watch coins, and prepare a coin-creation request. That request is an unsigned intent. Only you can sign it in your own wallet. There is no buying, selling, or order placement through the assistant or through this site. Covenant does not hold your keys or your funds. Builders can create automation for their own use. Any trading is done through the builder’s own account at a firm or venue the builder chooses. Covenant does not place trades, does not custody funds, and is not a broker, exchange, or investment adviser. Bot tools are optional and are separate from the notary stamp. Details live on the <a href="builders.html">builders page</a>.
-          </div>
+          <h2>Fees, with a worked example</h2>
+          <p>The fee is 1.5% in and 1.5% out, 3% for the round trip, with no cap. Of that, 2% goes to Covenchain (1% in plus 1% out) and 1% goes to matchers (0.5% in plus 0.5% out), split evenly among every matcher that verified the deal.</p>
+          <p>For a 1,000 COV deal verified by 5 matchers, the round-trip fee is 30 COV. Covenchain gets 20 COV and the matchers share 10 COV, so each gets 2 COV. Fees are a charge for the service. They aren’t tied to any coin’s price or value.</p>
+
+          <h2>Users do the work, so users get the matcher share</h2>
+          <p>On other systems, users pay fees that fund validators, and those validators get paid for staking. On Covenchain, the users who pay fees are also the users who run matchers, through the app or the MCP. The 1% matcher share goes to whoever actually verified the deal. That split works because the quantum layer replaces the consensus overhead other chains need validators for. There’s no stake vote to pay for, just verification work. Matcher fees are pay for that work. They aren’t a return on anything, they aren’t guaranteed, and they aren’t tied to any coin’s price.</p>
+
+          <h2>COV</h2>
+          <p>COV is the genesis gas token. It pays fees, launches coins and runs matchers. It has 18 decimals and a floating price, and it is not a stablecoin. The Quantum Burn address (q-burn) is a separate, one-way burn mechanism. It isn’t part of COV.</p>
+
+          <h2>Hashtags and aliases</h2>
+          <ul>
+            <li>A 2–5 letter ticker gets a ticker tag: <code>#COVABC</code>.</li>
+            <li>A name of 6 or more letters gets #COV plus the name: <code>#COVLantern</code>.</li>
+            <li>Each coin can hold 3–4 aliases, checked for collisions when the coin is minted.</li>
+            <li>The registry updates itself at mint with the ticker, the creator link and the launch wallet. Nobody curates it by hand.</li>
+          </ul>
+
+          <h2>Coins live anywhere</h2>
+          <p>A coin page can show soft links: paste a URL from Facebook, YouTube, X or your own site and the page shows it. If someone links content that isn’t theirs, the real creator can flag it with proof of ownership, and the link comes down while it’s reviewed. The front page ranks coins by attention (activity, unique visitors and time on page), with no editorial picks.</p>
+
+          <h2>Equal clients and the AI handoff</h2>
+          <p>The app and the MCP are equal clients of the same service. The MCP is the on-ramp from IDEs and assistants like Cursor, Claude Code and ChatGPT. The AI handoff is a free deep link: the app packs the coin’s context into text and opens ChatGPT or Claude with it filled in, in the user’s own account.</p>
         </article>
-
         <article class="prose layer-panel" id="layer-deep" role="tabpanel" aria-labelledby="tab-deep" hidden>
-          <h2>The witness, at a high level</h2>
-          <p>The stamp is a Bell test. A run passes when the score is above the classical limit. A classical stand-in is not expected to pass honestly. This paper does not describe the laboratory method, the measurement settings, or the batch-binding details of that test.</p>
-          <p>Covenant’s stamp has been validated on real quantum hardware. This page does not publish a score, a machine name, a job identifier, or a run date. This is a hardware witness, not a claim that the public network is live.</p>
+          <h2>Scope and trust boundary</h2>
+          <p>Covenchain’s scope runs from deal inception to batch validation. The user’s wallet does all transaction signing. Covenchain only accepts message signatures (EIP-712, EIP-4361, EIP-1271/6492, SIWS, CAIP-122) and never transaction or permit signatures. A compromised origin device is outside the model. A receipt proves possession of a fingerprint at a time, not authorship.</p>
 
-          <h2>What official means</h2>
-          <p>The classical chain is the ledger. A batch becomes official after a passing stamp. After a batch is marked official, a later change of record — for example an assignment — can be written. That is a ledger update, not a trade executed by Covenant.</p>
-          <p>There are no miners and no validators. There is no miner or validator vote, so a 51% token or hash-power attack of the usual kind does not apply. Operational control of the service and of the hardware provider is a different issue. A stamp proves a quantum run, not the honesty of the original data, and not the safety of a person’s wallet or device.</p>
+          <h2>Ledger entries</h2>
+          <ul>
+            <li>The ledger is append-only, hash-chained JSONL. Each entry’s <code>witness_id</code> is the SHA-256 of its canonical JSON, and <code>prev_entry_hash</code> links it to the entry before.</li>
+            <li>The server recomputes every fingerprint from the canonical payload and rejects mismatches. Nonces are single-use.</li>
+            <li>Batch Merkle trees use domain separation, 0x00 for leaves and 0x01 for interior nodes, so a leaf can’t pass as a node.</li>
+            <li>The fee policy is a signed, canonical JSON (JCS) document, so the fee used for any entry can be checked.</li>
+            <li>Tests cover tampering, reordering, dropped entries, forged scores and replays.</li>
+          </ul>
+
+          <h2>Chain copies and availability</h2>
+          <p>Each client holds a full chain copy and verifies it on sync. Copies are compared daily. Losing the cloud write path halts new appends but can’t rewrite history, because any honest copy exposes a fork. Off-site backups are kept separately.</p>
+
+          <h2>Matcher lifecycle</h2>
+          <ol>
+            <li><strong>Seed.</strong> Each batch draws its randomness from the previous quantum stamp’s seed. A failed side batch is re-seeded on its own and never reuses the main seed.</li>
+            <li><strong>Spawn.</strong> At deal inception, the seed sets the matcher count, start times and cloud/region placement.</li>
+            <li><strong>Hidden assignment.</strong> A matcher learns which deal it has only when it starts, so it can’t be targeted ahead of time.</li>
+            <li><strong>Verdict.</strong> Each matcher recomputes the fingerprints and signs its verdict with a single-use key. The public key goes into the batch record.</li>
+            <li><strong>Retire.</strong> The matcher shuts down and its key is never used again.</li>
+          </ol>
+          <p>The matcher fee share for a deal is split evenly among the matchers whose verdicts are recorded for it.</p>
+
+          <h2>Why the fee split works without validators</h2>
+          <p>On other systems, ordering and finality come from a validator set, and fees fund validators who are paid for staking. On Covenchain, the classical chain keeps order, matchers verify each deal and the quantum stamp seals the batch, so there’s no staking consensus to run. That frees the 1% matcher share to go to the clients that did the verification, and those clients are the same users who pay fees. A matcher is paid per verified deal, for work recorded under its single-use key. Holding COV or any coin doesn’t pay anything. This is a description of the fee rules, not a promise of earnings or returns.</p>
+
+          <h2>Quantum stamp</h2>
+          <p>The stamp is a batch Bell test on IBM quantum hardware, and a run passes only above the classical limit. A batch closes at 10 million entries or 24 hours, whichever comes first, and its Merkle root is bound to the stamp. The stamp seals and doesn’t mint, and it stays off the request path, so a slow or late IBM queue only delays sealing. A second region or fallback stamper client can submit when the primary is unavailable. Covenchain isn’t affiliated with or endorsed by IBM.</p>
+
+          <h2>COV parameters</h2>
+          <ul>
+            <li>COV is the genesis gas token, with 18 decimals and a floating price. It is not a stablecoin and has no peg.</li>
+            <li>It’s used for fees, coin launches and running matchers.</li>
+            <li>The Quantum Burn (q-burn) address is a separate, irreversible burn mechanism. It isn’t a COV supply control described here.</li>
+            <li>Supply and distribution aren’t set yet and will be published before any launch.</li>
+          </ul>
+
+          <h2>Hashtag registry</h2>
+          <ul>
+            <li>Tickers of 2–5 letters map to <code>#COV</code> + ticker, for example <code>#COVABC</code>. Names of 6+ letters map to <code>#COV</code> + name, for example <code>#COVLantern</code>.</li>
+            <li>Each coin can have 3–4 aliases, normalized and checked for collisions against all tags and aliases at mint.</li>
+            <li>At mint, the registry writes the ticker, creator link and launch wallet automatically. There’s no manual curation step.</li>
+            <li>The app and MCP generate a one-tap share string from the registry entry.</li>
+          </ul>
+
+          <h2>Soft links and ranking</h2>
+          <p>A coin page stores soft links (URLs) and displays the linked content. The content stays where it lives. An ownership flag with proof pulls a link pending review. Front-page order is computed from attention signals (activity, unique visitors and time on page), with no editorial input.</p>
+
+          <h2>Clients</h2>
+          <p>The app and the MCP call the same backend with the same rules. The MCP is a thin pipe between clients and the cloud service. The AI handoff is a URL redirect that carries the coin’s context as a query parameter into the user’s own ChatGPT or Claude session, with no API call and no shared account.</p>
 
           <div class="callout">
-            <strong>Scope, said plainly</strong>
-            In scope, at a high level: sealed, signed fingerprints, a record that the parties agreed, a quantum stamp, an official ledger entry, and a later change of that official record. Out of scope: wallet security, device security, and the safety of keys. Those belong to wallet providers.
+            <strong>Out of scope</strong>
+            Custody, transaction signing, order routing and device security. There’s no buy or sell flow in the app or the MCP.
           </div>
         </article>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-brand">Covenant · <em>people agree</em></p>
-      <p>covenchain.xyz</p>
+      <p class="footer-brand">Covenchain · <em>People agree. Physics seals it.</em></p>
+      <p>Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.</p>
     </div>
     <div class="wrap footer-legal">
-      <p>Covenant is not a commissioned notary and is not legal or financial advice. This site is not an offer to sell, or a solicitation of an offer to buy, any security or token, and it makes no promise of value. There is no buy, sell, or trade flow on this site. Covenant does not hold keys or funds, and is not a broker, exchange, or money transmitter. Phantom, Kraken, ChatGPT, Claude, and MCP are named only as examples or as a protocol; Covenant is not affiliated with or endorsed by their owners.</p>
+      <p>Covenchain is not a commissioned notary and doesn’t give legal, tax or financial advice. Nothing here is an offer to sell, or a solicitation to buy, any security, token or coin, and nothing here promises price, value or return. There is no buy or sell flow on this site, in the app or in the MCP. Any purchase happens only in a user’s own wallet. Covenchain doesn’t hold keys or funds and isn’t a broker, exchange or money transmitter. IBM, AWS, Phantom, Pump.fun, Kraken, Coinbase, Bitget, KuCoin, MEXC, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named only to describe compatibility. Covenchain isn’t affiliated with or endorsed by any of them.</p>
     </div>
   </footer>
   <script src="js/site.js"></script>

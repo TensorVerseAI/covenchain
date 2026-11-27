@@ -2,26 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Covenant — people agree</title>
-  <meta name="description" content="Covenant is a quantum-witnessed, notary-style record of agreement. Parties seal an agreement. A classical chain records it. A real quantum stamp makes it official. covenchain.xyz">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Covenant — People agree. Physics seals it.</title>
+  <meta name="description" content="Covenchain — People agree. Physics seals it. A quantum-witness ledger from Project Covenant: deals are verified by matchers, logged on a hash-chained ledger and sealed by a daily quantum stamp.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/buttery.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="img/mark.svg" alt="">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
         <span class="brand-name">Covenant</span>
-        <span class="brand-tag">people agree</span>
+        <span class="brand-tag">People agree. Physics seals it.</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav class="site-nav" id="site-nav">
-        <a href="index.html" aria-current="page">The chain</a>
+        <a href="index.html#how">How it works</a>
         <a href="whitepaper.html">White paper</a>
         <a href="walkthrough.html">Walkthrough</a>
         <a href="builders.html">Builders</a>
@@ -31,139 +39,179 @@
 
   <main id="main">
     <section class="hero">
-      <img class="hero-bg" src="img/hero-field.svg" alt="">
+      <div class="glow g1" aria-hidden="true"></div>
+      <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <div>
-          <p class="hero-kicker">covenchain.xyz</p>
-          <h1>Covenant</h1>
-          <p class="hero-tag">people agree</p>
-          <p class="hero-lead">A quantum-witnessed, notary-style record of agreement. Parties seal an agreement. A classical chain records it. A real quantum stamp makes it official. Covenant is not a commissioned notary.</p>
-          <div class="cta-row">
-            <a class="btn btn-gold" href="whitepaper.html">White paper, simple first</a>
-            <a class="btn btn-ghost" href="walkthrough.html">Watch it happen</a>
+        <div class="hero-copy">
+          <p class="pill reveal"><span class="pill-dot" aria-hidden="true"></span>Quantum-witness ledger · Project Covenant</p>
+          <h1 class="reveal">Covenchain</h1>
+          <p class="hero-tag reveal"><span>People agree.</span> <span class="grad">Physics seals it.</span></p>
+          <p class="hero-lead reveal">Create a coin, give it a hashtag and let it live anywhere. Every deal is checked by matchers, logged on a hash-chained ledger and sealed by a daily quantum stamp.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-gold" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="walkthrough.html">8-step walkthrough</a>
           </div>
         </div>
-        <div class="seal-stage" aria-hidden="true">
-          <svg viewBox="0 0 400 400" role="img">
-            <defs>
-              <path id="ring-text" d="M200,200 m-148,0 a148,148 0 1,1 296,0 a148,148 0 1,1 -296,0"/>
-              <radialGradient id="sealglow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#d4a45a" stop-opacity="0.22"/>
-                <stop offset="70%" stop-color="#d4a45a" stop-opacity="0.04"/>
-                <stop offset="100%" stop-color="#0c0b0a" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="200" cy="200" r="190" fill="url(#sealglow)"/>
-            <g class="spin-slow" fill="none">
-              <circle cx="200" cy="200" r="172" stroke="#d4a45a" stroke-width="1.1" stroke-dasharray="3 7" opacity="0.7"/>
-            </g>
-            <circle cx="200" cy="200" r="158" fill="none" stroke="#d4a45a" stroke-width="1.4"/>
-            <circle cx="200" cy="200" r="136" fill="none" stroke="#f3ead9" stroke-width="0.6" opacity="0.35"/>
-            <text font-family="Cormorant SC, serif" font-size="11" letter-spacing="5" fill="#d4a45a">
-              <textPath href="#ring-text" startOffset="0">PEOPLE AGREE · COVENANT · PEOPLE AGREE · COVENANT ·</textPath>
-            </text>
-            <path class="dash-flow" d="M86 210 C140 90, 260 90, 314 210" fill="none" stroke="#f3ead9" stroke-width="2" stroke-linecap="round"/>
-            <path class="dash-flow" d="M86 190 C140 310, 260 310, 314 190" fill="none" stroke="#d4a45a" stroke-width="2" stroke-linecap="round" style="animation-delay:-2s"/>
-            <g class="pulse-soft">
-              <rect x="192" y="192" width="16" height="16" transform="rotate(45 200 200)" fill="#d4a45a"/>
-            </g>
-            <circle cx="200" cy="200" r="108" fill="none" stroke="#7ec8c0" stroke-width="0.6" opacity="0.35"/>
-          </svg>
+        <div class="mark-stage reveal" aria-hidden="true">
+          <svg viewBox="372 280 368 280" fill="none"><defs><linearGradient id="cvgh" gradientUnits="userSpaceOnUse" x1="396" y1="352" x2="578" y2="540"><stop offset="0" stop-color="#00f9fd"/><stop offset=".3" stop-color="#2f8dfe"/><stop offset=".55" stop-color="#8537fd"/><stop offset=".8" stop-color="#d701f9"/><stop offset="1" stop-color="#fa01f6"/></linearGradient><radialGradient id="cvch"><stop offset="0" stop-color="#00f9fd" stop-opacity=".55"/><stop offset="1" stop-color="#00f9fd" stop-opacity="0"/></radialGradient><radialGradient id="cvmh"><stop offset="0" stop-color="#fa01f6" stop-opacity=".55"/><stop offset="1" stop-color="#fa01f6" stop-opacity="0"/></radialGradient></defs><circle class="cv-halo cv-halo-c" cx="417.5" cy="324.5" r="72" fill="url(#cvch)"/><circle class="cv-halo cv-halo-m" cx="607" cy="521" r="72" fill="url(#cvmh)"/><g class="cv-trail" fill="#fa01f6"><rect class="px" style="--i:0" x="649" y="501" width="8" height="8" opacity="0.85"/><rect class="px" style="--i:1" x="659" y="508" width="8" height="8" opacity="0.85"/><rect class="px" style="--i:2" x="651" y="518" width="8" height="8" opacity="0.85"/><rect class="px" style="--i:3" x="659" y="529" width="8" height="8" opacity="0.72"/><rect class="px" style="--i:4" x="649" y="537" width="8" height="8" opacity="0.85"/><rect class="px" style="--i:5" x="669" y="497" width="8" height="8" opacity="0.64"/><rect class="px" style="--i:6" x="671" y="519" width="8" height="8" opacity="0.59"/><rect class="px" style="--i:7" x="669" y="540" width="8" height="8" opacity="0.51"/><rect class="px" style="--i:8" x="684" y="507" width="8" height="8" opacity="0.51"/><rect class="px" style="--i:9" x="680" y="530" width="8" height="8" opacity="0.42"/><rect class="px" style="--i:10" x="695" y="519" width="8" height="8" opacity="0.34"/><rect class="px" style="--i:11" x="690" y="540" width="8" height="8" opacity="0.26"/><rect class="px" style="--i:12" x="694" y="497" width="8" height="8" opacity="0.26"/><rect class="px" style="--i:13" x="705" y="508" width="8" height="8" opacity="0.21"/><rect class="px" style="--i:14" x="705" y="530" width="8" height="8" opacity="0.17"/><rect class="px" style="--i:15" x="714" y="519" width="8" height="8" opacity="0.13"/></g><mask id="cvkh" maskUnits="userSpaceOnUse" x="372" y="280" width="368" height="280"><rect x="372" y="280" width="368" height="280" fill="#fff"/><circle cx="417.5" cy="324.5" r="36" fill="#000"/><circle cx="607" cy="521" r="36" fill="#000"/></mask><path d="M396 358C395 360 364 555 574 535" stroke="url(#cvgh)" stroke-width="28" stroke-linecap="round" mask="url(#cvkh)"/><circle class="cv-dot" cx="417.5" cy="324.5" r="30" fill="#00f9fd"/><circle class="cv-dot" cx="607" cy="521" r="30" fill="#fa01f6"/></svg>
         </div>
       </div>
+      <a class="scroll-cue" href="#how" aria-label="Scroll to how it works"><span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <p class="section-kicker">The idea</p>
-        <h2 class="section-title">A ledger for agreement, witnessed by a real quantum run.</h2>
-        <p class="section-lead">Covenant starts when a sealed, signed fingerprint arrives. When the parties’ fingerprints agree, the deal can join a batch. A stamp — a real Bell test — then makes that batch official.</p>
-        <p class="section-lead" style="margin-top:1rem">There are no miners and no validators. There is no miner or validator vote, so a 51% token or hash-power attack of the usual kind does not apply. Operational control of the service and of the hardware provider is a different issue. The classical chain is the ledger. The stamp is what legitimizes a record.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Create</span><i>◆</i><span>Favorite</span><i>◆</i><span>Watch</span><i>◆</i><span>Matched</span><i>◆</i><span>Hash-chained</span><i>◆</i><span>Sealed</span><i>◆</i><span>Verifiable</span><i>◆</i><span>Create</span><i>◆</i><span>Favorite</span><i>◆</i><span>Watch</span><i>◆</i><span>Matched</span><i>◆</i><span>Hash-chained</span><i>◆</i><span>Sealed</span><i>◆</i><span>Verifiable</span><i>◆</i>
       </div>
-    </section>
+    </div>
 
-    <section class="section">
+    <section class="section how" id="how">
       <div class="wrap">
-        <p class="section-kicker">How a stamp works</p>
-        <h2 class="section-title">From a sealed fingerprint to an official record.</h2>
-        <div class="steps">
-          <article class="step"><span class="step-num">01</span><div><h3>Fingerprint arrives</h3><p>Each party sends a sealed, signed fingerprint of their agreement. Covenant starts at that moment. The raw deal stays with them.</p></div></article>
-          <article class="step"><span class="step-num">02</span><div><h3>Agreements gather</h3><p>When the sealed fingerprints agree, the deal can join a batch. One stamp can cover many agreements at once.</p></div></article>
-          <article class="step"><span class="step-num">03</span><div><h3>The quantum stamp</h3><p>The stamp is a real Bell test, not a simulation. A run passes when the score is above the classical limit. The stamp has been validated on real quantum hardware.</p></div></article>
-          <article class="step"><span class="step-num">04</span><div><h3>Official, then a later record change</h3><p>After a batch is marked official, a later change of record — for example an assignment — can be written. That is a ledger update, not a trade executed by Covenant.</p></div></article>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-ghost" href="walkthrough.html">Click through the walkthrough</a>
-        </div>
-      </div>
-    </section>
+        <header class="sec-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>From a signed deal to a sealed record anyone can check.</h2>
+        </header>
+        <ol class="flow">
+          <li class="flow-step reveal">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="11" y="21" width="26" height="18" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="30" r="2.2" fill="currentColor"/></svg></span>
+            <span class="flow-num">01</span>
+            <h3>A deal is signed in your wallet</h3>
+            <p>Each party signs in their own wallet. A sealed fingerprint of the deal reaches Covenchain. That is where Covenchain starts.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M36 20a12 12 0 0 0-22-5M12 28a12 12 0 0 0 22 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 9v6h6M34 39v-6h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="flow-num">02</span>
+            <h3>The server recomputes it</h3>
+            <p>Covenchain recomputes every fingerprint itself instead of trusting the one it was handed. Anything that doesn’t match is turned away.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="34" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="37" cy="34" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M22 16l-9 14M26 16l9 14M15 34h18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 3"/></svg></span>
+            <span class="flow-num">03</span>
+            <h3>Matchers spawn and verify</h3>
+            <p>Short-lived matchers start across several clouds, check the deal and sign their verdict with a one-time key.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="17" width="12" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><rect x="30" y="17" width="12" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M18 24h12" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 3"/></svg></span>
+            <span class="flow-num">04</span>
+            <h3>The batch is logged</h3>
+            <p>The deal joins a batch on a hash-chained ledger. Every app and MCP client keeps its own copy of the chain.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-node is-quantum" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 26c6-14 26-14 32 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 22c6 14 26 14 32 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><rect x="21" y="21" width="6" height="6" transform="rotate(45 24 24)" fill="currentColor"/></svg></span>
+            <span class="flow-num">05</span>
+            <h3>A quantum stamp seals the batch</h3>
+            <p>Once a day, a Bell test on IBM quantum hardware seals the batch. The stamp seals what’s there. It doesn’t create anything new.</p>
+          </li>
+        </ol>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="proof">
-          <div>
-            <p class="section-kicker" style="margin:0">Hardware stamp</p>
-            <p class="score">PASS <small>above the classical limit</small></p>
+        <div class="ledger reveal" aria-label="Example of hash-chained ledger entries">
+          <p class="ledger-label">The ledger · example entries</p>
+          <div class="ledger-row">
+            <article class="entry">
+              <p class="entry-k">Entry</p><p class="entry-v">#0041</p>
+              <p class="entry-k">prev</p><p class="entry-v mono">7c1e…a90d</p>
+              <p class="entry-k">matchers</p><p class="entry-v">verified</p>
+              <p class="entry-k">stamp</p><p class="entry-v ok">SEALED</p>
+            </article>
+            <span class="link" aria-hidden="true"><i></i></span>
+            <article class="entry">
+              <p class="entry-k">Entry</p><p class="entry-v">#0042</p>
+              <p class="entry-k">prev</p><p class="entry-v mono">b3f8…12ce</p>
+              <p class="entry-k">matchers</p><p class="entry-v">verified</p>
+              <p class="entry-k">stamp</p><p class="entry-v ok">SEALED</p>
+            </article>
+            <span class="link" aria-hidden="true"><i></i></span>
+            <article class="entry is-head">
+              <p class="entry-k">Entry</p><p class="entry-v">#0043</p>
+              <p class="entry-k">prev</p><p class="entry-v mono">e05a…6b71</p>
+              <p class="entry-k">matchers</p><p class="entry-v">verified</p>
+              <p class="entry-k">stamp</p><p class="entry-v pending">next batch</p>
+            </article>
           </div>
-          <div>
-            <h2>Validated on real quantum hardware.</h2>
-            <p>Covenant’s stamp is a real Bell test, not a simulation. A run passes when the score is above the classical limit. The stamp has been validated on real quantum hardware. This page does not claim that the public network is live.</p>
+          <p class="ledger-note">Illustration only. A receipt shows a fingerprint was held at a point in time. It doesn’t prove who wrote the deal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fees">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Fees</p>
+          <h2>1.5% in. 1.5% out. 3% round trip.</h2>
+          <p>One fixed Covenchain fee, with no cap. Builders can add their own fees on top, and those are shown separately.</p>
+        </header>
+        <div class="fees reveal">
+          <div class="fee-split">
+            <div class="fee-bar" aria-hidden="true"><span class="fb-co" style="flex:2"></span><span class="fb-m" style="flex:1"></span></div>
+            <dl class="fee-legend">
+              <div><dt><i class="sw sw-co"></i>2% · Covenchain</dt><dd>1% in + 1% out</dd></div>
+              <div><dt><i class="sw sw-m"></i>1% · Matchers</dt><dd>0.5% in + 0.5% out, split evenly among every matcher that verified the deal</dd></div>
+            </dl>
+          </div>
+          <div class="fee-example">
+            <p class="fee-ex-title">Worked example · a 1,000 COV deal verified by 5 matchers</p>
+            <table>
+              <thead><tr><th scope="col"></th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Round trip</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Total fee</th><td>15</td><td>15</td><td>30 COV</td></tr>
+                <tr><th scope="row">Covenchain</th><td>10</td><td>10</td><td>20 COV</td></tr>
+                <tr><th scope="row">Matchers, shared</th><td>5</td><td>5</td><td>10 COV</td></tr>
+                <tr><th scope="row">Each of 5 matchers</th><td>1</td><td>1</td><td>2 COV</td></tr>
+              </tbody>
+            </table>
+            <p class="fee-note">Fees are a charge for recording and verifying deals. They aren’t tied to the price or value of any coin.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:4rem">
-      <div class="wrap">
-        <p class="section-kicker">What it does not cover</p>
-        <h2 class="section-title">Wallet and device security stay with the wallet.</h2>
-        <p class="section-lead">Covenant records a witness of agreement. Keeping a wallet, a key, or a phone safe is not Covenant’s job. That belongs to the wallet provider.</p>
-      </div>
-    </section>
-
     <section class="section">
       <div class="wrap">
-        <p class="section-kicker">Build on it</p>
-        <h2 class="section-title">Your site. Your wallets. Your system.</h2>
+        <header class="sec-head reveal">
+          <p class="eyebrow">Two equal ways in</p>
+          <h2>The app and the MCP are equal clients.</h2>
+        </header>
         <div class="grid-3">
-          <article class="card">
-            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M6 18h36M16 8v10" stroke="currentColor" stroke-width="1.5"/></svg>
-            <h3>Easy APIs</h3>
-            <p>Builders connect through simple APIs, pick the wallets people can use — for example, Phantom or other wallets the builder chooses — and pick trading systems to hook up, such as Kraken or another venue the builder chooses. Not affiliated with or endorsed by Phantom or Kraken.</p>
+          <article class="card reveal">
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="13" y="6" width="22" height="36" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="36" r="1.6" fill="currentColor"/></svg>
+            <h3>The app</h3>
+            <p>Create a coin, then favorite and watch coins. Share a one-tap hashtag string. Your own wallet connects for signing.</p>
           </article>
-          <article class="card">
-            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="34" r="1.6" fill="currentColor"/></svg>
-            <h3>Host it your way</h3>
-            <p>Run a site from your own computer, pay for hosting, or create one from a phone. Covenant does not charge a software license fee to build a site. That is not a statement about financial, trading, or money-transmitter licenses, which may still apply to your activity.</p>
+          <article class="card reveal">
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14l-9 10 9 10M32 14l9 10-9 10M27 10l-6 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>The MCP</h3>
+            <p>The on-ramp for Cursor, Claude Code and ChatGPT. It’s a thin pipe with the same rules and the same chain as the app.</p>
           </article>
-          <article class="card">
-            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="16" cy="20" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="20" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="32" r="7" stroke="currentColor" stroke-width="1.5"/></svg>
-            <h3>Many sites, not one homepage</h3>
-            <p>Builders can launch their own site, and can issue a community token for that site if they choose. Covenant does not operate a single official homepage, and it does not charge a software license fee to build. This is not a recommendation to buy or sell any token, and it is not a promise of value.</p>
+          <article class="card reveal">
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="10" width="34" height="24" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="M17 40h14M24 34v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 22h10M30 18l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Free AI handoff</h3>
+            <p>One tap opens ChatGPT or Claude with the coin’s details already filled in, in your own account. It’s a link, not a paid API call.</p>
           </article>
         </div>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="builders.html">Builder flow, bots, and MPX</a>
+        <div class="cta-row center reveal">
+          <a class="btn btn-gold" href="builders.html">For builders</a>
+          <a class="btn btn-ghost" href="whitepaper.html">White paper</a>
         </div>
       </div>
     </section>
 
-    <section class="note">
+    <section class="section closing">
       <div class="wrap">
-        <p class="section-kicker">What’s ahead</p>
-        <h2>A project in development, not a live network.</h2>
-        <p>Covenant is a project in development and is not a live network. Product demonstrations are scheduled in the Phoenix area in early December 2026. This site is not an offer to sell, or a solicitation of an offer to buy, any security or token.</p>
+        <div class="closing-card reveal">
+          <p class="eyebrow">What’s ahead</p>
+          <h2>In development. Not a live network.</h2>
+          <p>Covenchain is a project in development. Demonstrations are planned in the Phoenix area in early December 2026. Signing and wallet security stay with your own wallet.</p>
+        </div>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-brand">Covenant · <em>people agree</em></p>
-      <p>covenchain.xyz</p>
+      <p class="footer-brand">Covenchain · <em>People agree. Physics seals it.</em></p>
+      <p>Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.</p>
     </div>
     <div class="wrap footer-legal">
-      <p>Covenant is not a commissioned notary and is not legal or financial advice. This site is not an offer to sell, or a solicitation of an offer to buy, any security or token, and it makes no promise of value. There is no buy, sell, or trade flow on this site. Covenant does not hold keys or funds, and is not a broker, exchange, or money transmitter. Phantom, Kraken, ChatGPT, Claude, and MCP are named only as examples or as a protocol; Covenant is not affiliated with or endorsed by their owners.</p>
+      <p>Covenchain is not a commissioned notary and doesn’t give legal, tax or financial advice. Nothing here is an offer to sell, or a solicitation to buy, any security, token or coin, and nothing here promises price, value or return. There is no buy or sell flow on this site, in the app or in the MCP. Any purchase happens only in a user’s own wallet. Covenchain doesn’t hold keys or funds and isn’t a broker, exchange or money transmitter. IBM, AWS, Phantom, Pump.fun, Kraken, Coinbase, Bitget, KuCoin, MEXC, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named only to describe compatibility. Covenchain isn’t affiliated with or endorsed by any of them.</p>
     </div>
   </footer>
   <script src="js/site.js"></script>

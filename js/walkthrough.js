@@ -1,36 +1,46 @@
 (function () {
   const steps = [
-    {
-      kicker: "01  ·  The fingerprint",
-      title: "A sealed, signed fingerprint arrives.",
-      body: "Each party sends a fingerprint of their agreement, sealed and signed. The raw deal stays with them. Covenant starts at this moment — when that fingerprint reaches the chain."
-    },
-    {
-      kicker: "02  ·  Agreement",
-      title: "When the fingerprints agree, the deal can join a batch.",
-      body: "Covenant records that the parties agreed. Matching agreements can wait together. One stamp can cover many agreements at once."
-    },
-    {
-      kicker: "03  ·  The stamp",
-      title: "A real Bell test makes the batch official.",
-      body: "The quantum stamp is a Bell test. A run passes when the score is above the classical limit. One short run can cover the whole batch. The stamp has been validated on real quantum hardware."
-    },
-    {
-      kicker: "04  ·  The official record",
-      title: "An official witness record is written.",
-      body: "The classical chain is the ledger. After a passing stamp, the batch is marked official. Covenant keeps a notary-style record of that moment. Covenant is not a commissioned notary."
-    },
-    {
-      kicker: "05  ·  A later change of record",
-      title: "Official records can be updated later.",
-      body: "After a batch is marked official, a later change of record — for example an assignment — can be written. That is a ledger update, not a trade executed by Covenant."
-    },
-    {
-      kicker: "06  ·  Optional automation",
-      title: "Builders can create automation for their own use.",
-      body: "Any trading is done through the builder’s own account at a firm or venue the builder chooses. Covenant does not place trades, does not custody funds, and is not a broker, exchange, or investment adviser. Bot tools are optional and are separate from the notary stamp."
-    }
-  ];
+  {
+    "kicker": "01  ·  Create a coin",
+    "title": "Start with a coin.",
+    "body": "Create a coin in the app or from the MCP. You give it a name and a ticker. COV covers the launch fee."
+  },
+  {
+    "kicker": "02  ·  Hashtag and share",
+    "title": "It gets a hashtag and a share string.",
+    "body": "A 2–5 letter ticker becomes a tag like #COVABC, and a longer name becomes #COV plus the name. Up to 4 aliases are checked for collisions. One tap makes a share string."
+  },
+  {
+    "kicker": "03  ·  Promote anywhere",
+    "title": "The coin can live anywhere.",
+    "body": "Paste links from a video, a post or your own site, and the coin page shows them. The real creator can flag a link that isn’t yours, and it comes down while it’s reviewed."
+  },
+  {
+    "kicker": "04  ·  Your wallet connects",
+    "title": "Your own wallet does the signing.",
+    "body": "Covenchain never holds your keys or funds. Signing happens in your wallet. People can favorite and watch coins without signing anything."
+  },
+  {
+    "kicker": "05  ·  Deal inception",
+    "title": "A deal starts, and so does Covenchain.",
+    "body": "When a deal is signed in the parties’ wallets, its sealed fingerprints arrive. Covenchain recomputes them itself, and this is where its job begins."
+  },
+  {
+    "kicker": "06  ·  Matchers spawn and verify",
+    "title": "Matchers check the deal.",
+    "body": "Short-lived matchers start on several clouds. Their number, timing and placement come from the last quantum stamp’s seed. Each signs its verdict with a one-time key."
+  },
+  {
+    "kicker": "07  ·  Batch logged",
+    "title": "The deal joins the batch.",
+    "body": "The verified deal is written to the hash-chained ledger, and every app and MCP client keeps its own copy. Change one entry and the chain shows the break."
+  },
+  {
+    "kicker": "08  ·  Quantum stamp seals",
+    "title": "Physics seals it.",
+    "body": "At 10 million entries or 24 hours, whichever comes first, a Bell test on IBM quantum hardware seals the batch. It seals what’s there and doesn’t mint anything."
+  }
+];
 
   const stage = document.querySelector("[data-walk]");
   if (!stage) return;

@@ -1,5 +1,5 @@
-# Covenant
+# covenchain.xyz
 
-Public site for [covenchain.xyz](https://covenchain.xyz). Tagline: people agree.
+Public site for Covenchain — "People agree. Physics seals it." Covenchain is the product; Project Covenant is the name behind it. A TensorVerse project.
 
-This is a static site (HTML, CSS, and JavaScript). Bundled fonts are under the SIL Open Font License (see `fonts/OFL-NOTE.txt`).
+Static HTML, CSS and JS served by GitHub Pages. Pages carry `noindex` until the patent filing. Bundled fonts are SIL OFL (see `fonts/OFL-NOTE.txt`).

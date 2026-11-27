@@ -1,4 +1,4 @@
-/* Covenant — covenchain.xyz
+/* Covenchain — covenchain.xyz
    Warm ink, parchment, gold. Editorial and ceremonial. Mobile-first. */
 
 @font-face {
@@ -47,21 +47,21 @@
 }
 
 :root {
-  --ink: #0c0b0a;
-  --ink-2: #141210;
-  --ink-3: #1c1915;
-  --ink-4: #26221c;
-  --cream: #f3ead9;
-  --cream-dim: #c8bba6;
-  --cream-mute: #8f8678;
-  --gold: #d4a45a;
-  --gold-2: #f0d19a;
-  --gold-deep: #9a6f2e;
-  --teal: #7ec8c0;
-  --teal-dim: #3f7d77;
+  --ink: #000000;
+  --ink-2: #07070b;
+  --ink-3: #0d0d14;
+  --ink-4: #16161f;
+  --cream: #fdfdfd;
+  --cream-dim: #b4b6c6;
+  --cream-mute: #8b8ea3;
+  --gold: #00f9fd;
+  --gold-2: #7ffcff;
+  --gold-deep: #0a8f9a;
+  --teal: #fa01f6;
+  --teal-dim: #7a1a8c;
   --rose: #c47a6a;
-  --line: rgba(243, 234, 217, 0.11);
-  --line-strong: rgba(243, 234, 217, 0.2);
+  --line: rgba(253, 253, 253, 0.11);
+  --line-strong: rgba(253, 253, 253, 0.2);
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   --radius: 18px;
   --max: 1120px;
@@ -107,7 +107,7 @@ ul, ol { list-style: none; }
 
 /* —— Banner —— */
 .local-banner {
-  background: #1a140c;
+  background: #050508;
   color: var(--gold-2);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
@@ -123,7 +123,7 @@ ul, ol { list-style: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(12, 11, 10, 0.86);
+  background: rgba(0, 0, 0, 0.86);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
@@ -266,7 +266,7 @@ ul, ol { list-style: none; }
   height: 7px;
   background: var(--gold);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(212, 164, 90, 0.5);
+  box-shadow: 0 0 12px rgba(0, 249, 253, 0.5);
 }
 
 /* —— Buttons —— */
@@ -408,10 +408,10 @@ ul, ol { list-style: none; }
 .proof {
   margin: 1rem 0 0;
   padding: 1.5rem 1.35rem;
-  border: 1px solid rgba(212, 164, 90, 0.28);
+  border: 1px solid rgba(0, 249, 253, 0.28);
   border-radius: var(--radius);
   background:
-    radial-gradient(120% 80% at 100% 0%, rgba(212, 164, 90, 0.1), transparent 50%),
+    radial-gradient(120% 80% at 100% 0%, rgba(0, 249, 253, 0.1), transparent 50%),
     var(--ink-3);
 }
 .proof h2 {
@@ -495,7 +495,7 @@ ul, ol { list-style: none; }
   position: sticky;
   top: var(--header-h);
   z-index: 20;
-  background: rgba(12, 11, 10, 0.92);
+  background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   margin: 0 -1.25rem;
@@ -564,7 +564,7 @@ ul, ol { list-style: none; }
 }
 .walk-stage {
   background:
-    radial-gradient(80% 60% at 50% 0%, rgba(212, 164, 90, 0.08), transparent 55%),
+    radial-gradient(80% 60% at 50% 0%, rgba(0, 249, 253, 0.08), transparent 55%),
     var(--ink-2);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -682,7 +682,7 @@ ul, ol { list-style: none; }
   border-radius: 8px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(212, 164, 90, 0.3);
+  border: 1px solid rgba(0, 249, 253, 0.3);
   color: var(--gold);
   font-family: "Cormorant SC", serif;
   font-size: 0.8rem;

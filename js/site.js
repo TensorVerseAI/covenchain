@@ -48,3 +48,44 @@
   window.addEventListener("hashchange", applyHash);
   applyHash();
 })();
+
+/* Buttery layer: scroll progress, header state, staggered reveals. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar = document.querySelector(".progress");
+  var header = document.querySelector(".site-header");
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    if (bar) bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    if (header) header.classList.toggle("is-scrolled", h.scrollTop > 8);
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  var items = document.querySelectorAll(".reveal");
+  if (!items.length) return;
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("is-in"); });
+    return;
+  }
+  // stagger siblings that share a parent
+  var groups = new Map();
+  items.forEach(function (el) {
+    var list = groups.get(el.parentNode) || [];
+    el.style.setProperty("--d", Math.min(list.length * 0.08, 0.4) + "s");
+    list.push(el);
+    groups.set(el.parentNode, list);
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();

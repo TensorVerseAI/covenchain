@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0c0b0a"/>
-  <circle cx="32" cy="32" r="24" fill="none" stroke="#d4a45a" stroke-width="1.6"/>
-  <path d="M18 34c6-14 22-14 28 0" fill="none" stroke="#f3ead9" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M18 30c6 14 22 14 28 0" fill="none" stroke="#d4a45a" stroke-width="1.6" stroke-linecap="round"/>
-  <rect x="29.4" y="29.4" width="5.2" height="5.2" transform="rotate(45 32 32)" fill="#d4a45a"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="346 258 330 330" fill="none" role="img" aria-label="Covenant"><defs><linearGradient id="cvg" gradientUnits="userSpaceOnUse" x1="396" y1="352" x2="578" y2="540"><stop offset="0" stop-color="#00f9fd"/><stop offset=".3" stop-color="#2f8dfe"/><stop offset=".55" stop-color="#8537fd"/><stop offset=".8" stop-color="#d701f9"/><stop offset="1" stop-color="#fa01f6"/></linearGradient></defs><rect x="346" y="258" width="330" height="330" rx="66" fill="#000000"/><mask id="cvk" maskUnits="userSpaceOnUse" x="346" y="258" width="330" height="330"><rect x="346" y="258" width="330" height="330" fill="#fff"/><circle cx="417.5" cy="324.5" r="46" fill="#000"/><circle cx="607" cy="521" r="46" fill="#000"/></mask><path d="M396 358C395 360 364 555 574 535" stroke="url(#cvg)" stroke-width="42" stroke-linecap="round" mask="url(#cvk)"/><circle class="cv-dot" cx="417.5" cy="324.5" r="38" fill="#00f9fd"/><circle class="cv-dot" cx="607" cy="521" r="38" fill="#fa01f6"/></svg>
