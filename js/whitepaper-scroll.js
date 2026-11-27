@@ -580,7 +580,7 @@
   })();
 
   // toc current
-  const tocLinks = $$(".wp-toc a");
+  const tocLinks = $$("#site-nav a[href^='#']");
   const targets = tocLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
   const tocTick = () => {
     let cur = targets[0];
