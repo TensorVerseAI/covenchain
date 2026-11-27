@@ -425,6 +425,160 @@
     });
   }
 
+
+  // ---- opening explainer mocks ----
+  (() => {
+    const stamp = $("#stampMock");
+    if (stamp) {
+      let step = 0;
+      const happy = $("#stampHappy");
+      const paint = () => {
+        $$("[data-stamp-step]", stamp).forEach((el) => {
+          el.classList.toggle("on", Number(el.getAttribute("data-stamp-step")) <= step);
+        });
+        if (step === 0) {
+          stamp.classList.remove("is-on");
+          if (happy) happy.innerHTML = "";
+        } else if (step === 1) {
+          stamp.classList.add("is-on");
+          if (happy) happy.innerHTML = "<strong>Quantum stamp.</strong> Job dc3th2lhdvas73boi770 on ibm_kingston. CHSH S = 2.630, above the classical limit of 2. PASS.";
+        } else {
+          stamp.classList.add("is-on");
+          if (happy) happy.innerHTML = "<strong>The record is sealed.</strong> A quantum computer sat between the agreement and the record. Faking it is not an option. See <a href=\"#proof\">Proof it ran</a>.";
+        }
+      };
+      $("#stampGo")?.addEventListener("click", () => {
+        step = step >= 2 ? 0 : step + 1;
+        paint();
+      });
+    }
+
+    const phys = $("#physicsMock");
+    if (phys) {
+      phys.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-physics]");
+        if (!btn) return;
+        const which = btn.getAttribute("data-physics");
+        $$("[data-physics]", phys).forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        $$("[data-physics-pane]", phys).forEach((p) => p.classList.toggle("on", p.getAttribute("data-physics-pane") === which));
+      });
+    }
+
+    const kbBtn = $("#kbJoin");
+    if (kbBtn) {
+      kbBtn.addEventListener("click", () => {
+        const phone = d.querySelector(".kb-phone");
+        const size = $("#kbSize");
+        const sub = $("#kbSub");
+        const happy = $("#kbHappy");
+        phone?.classList.add("is-on");
+        if (size) size.textContent = "1.8 KB";
+        if (sub) sub.textContent = "You’re part of the verification.";
+        $("#kbMock")?.classList.add("is-on");
+        if (happy) happy.innerHTML = "<strong>You’re on the network.</strong> Every person carries less than two kilobytes and becomes part of the verification itself.";
+      });
+    }
+
+    const halfBtn = $("#halfGo");
+    if (halfBtn) {
+      halfBtn.addEventListener("click", () => {
+        ["halfTrade", "halfIn", "halfOut"].forEach((id, i) => {
+          const el = $("#" + id);
+          if (!el) return;
+          el.classList.remove("on");
+          setTimeout(() => el.classList.add("on"), 180 * (i + 1));
+        });
+        $$(".verifier", $("#halfVerifiers") || d).forEach((el, i) => {
+          el.classList.remove("on");
+          setTimeout(() => el.classList.add("on"), 700 + 140 * i);
+        });
+        const mock = $("#halfMock");
+        const happy = $("#halfHappy");
+        mock?.classList.add("is-on");
+        if (happy) happy.innerHTML = "<strong>Split across whoever verified.</strong> Half a percent on every trade, in and out. You earn just for being connected.";
+      });
+    }
+
+    const launch = $("#launchMock");
+    if (launch) {
+      const ranks = $("#launchRanks");
+      launch.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-place]");
+        if (!btn || !ranks) return;
+        $$("[data-place]", launch).forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        const mine = $("#launchMine");
+        if (mine && ranks.firstElementChild !== mine) ranks.insertBefore(mine, ranks.firstElementChild);
+        $$("#launchRanks li").forEach((li) => li.classList.toggle("up", li.id === "launchMine"));
+        if (mine) {
+          mine.querySelector(".rank-meta").textContent = "traffic rising";
+        }
+        // renumber labels visually via CSS? update names prefix
+        [...ranks.children].forEach((li, i) => {
+          const name = li.querySelector(".rank-name");
+          if (!name) return;
+          const ticker = name.textContent.replace(/^\d+\.\s*/, "");
+          name.textContent = (i + 1) + ". " + ticker.replace(/^\d+\.\s*/, "");
+        });
+        launch.classList.add("is-on");
+        const place = btn.getAttribute("data-place");
+        const happy = $("#launchHappy");
+        if (happy) happy.innerHTML = `<strong>#LANTR is at the top.</strong> You attached it to ${place}. Traffic to your page is traffic to your coin, and what’s getting attention rises in the rankings.`;
+      });
+    }
+
+    $("#buildCopy")?.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("npx covenchain"); } catch {}
+      const mock = $("#buildMock");
+      const happy = $("#buildHappy");
+      mock?.classList.add("is-on");
+      if (happy) happy.innerHTML = "<strong>Copied.</strong> One line — npx covenchain — and your IDE already knows how to build it.";
+    });
+    const tools = $("#buildTools");
+    if (tools) {
+      tools.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tool]");
+        if (!btn) return;
+        $$("[data-tool]", tools).forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        const mock = $("#buildMock");
+        const happy = $("#buildHappy");
+        mock?.classList.add("is-on");
+        const tool = btn.getAttribute("data-tool");
+        if (happy) happy.innerHTML = `<strong>${tool} can build it.</strong> You select what you want. No API keys to hunt down, nothing to configure. Add your own costs on top. Set your own percentage rates. It’s yours.`;
+      });
+    }
+
+    const pump = $("#pumpMock");
+    if (pump) {
+      const setPump = (which) => {
+        $$("[data-pump]", pump).forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-pump") === which ? "true" : "false"));
+        const happy = $("#pumpHappy");
+        pump.classList.add("is-on");
+        if (!happy) return;
+        if (which === "store") {
+          happy.innerHTML = "<strong>One website.</strong> That website decides who gets seen. Everyone’s competing inside somebody else’s storefront for the same eyeballs.";
+        } else {
+          happy.innerHTML = "<strong>A whole chain.</strong> Use your own media to be your own pump for coins. Pump your own coins with your own name behind them.";
+        }
+      };
+      pump.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pump]");
+        if (!btn) return;
+        setPump(btn.getAttribute("data-pump"));
+      });
+      setPump("chain");
+    }
+
+    const houseBtn = $("#houseGo");
+    if (houseBtn) {
+      houseBtn.addEventListener("click", () => {
+        const mock = $("#houseMock");
+        const happy = $("#houseHappy");
+        mock?.classList.add("is-on");
+        if (happy) happy.innerHTML = "<strong>The house won.</strong> On Covenchain, that half a percent doesn’t go to a company. It goes back to the people on the network who made the trade possible.";
+      });
+    }
+  })();
+
   // toc current
   const tocLinks = $$(".wp-toc a");
   const targets = tocLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
