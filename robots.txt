@@ -1,0 +1,14 @@
+# Indexing is blocked by the noindex, nofollow meta on every page
+# until the patent files. Do not Disallow here: Facebook Messenger
+# and other link previews need to fetch the page and the share image.
+User-agent: *
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /

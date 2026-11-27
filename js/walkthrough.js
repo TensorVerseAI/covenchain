@@ -26,9 +26,9 @@
     "body": "When a deal is signed in the parties’ wallets, its sealed fingerprints arrive. Covenchain recomputes them itself, and this is where its job begins."
   },
   {
-    "kicker": "06  ·  Matchers spawn and verify",
+    "kicker": "06  ·  Matchers verify",
     "title": "Matchers check the deal.",
-    "body": "Short-lived matchers start on several clouds. Their number, timing and placement come from the last quantum stamp’s seed. Each signs its verdict with a one-time key."
+    "body": "Matchers check the deal. Each signs its verdict with a one-time key."
   },
   {
     "kicker": "07  ·  Batch logged",
@@ -38,7 +38,7 @@
   {
     "kicker": "08  ·  Quantum stamp seals",
     "title": "Physics seals it.",
-    "body": "At 10 million entries or 24 hours, whichever comes first, a Bell test on IBM quantum hardware seals the batch. It seals what’s there and doesn’t mint anything."
+    "body": "A Bell test on IBM quantum hardware seals the batch. It seals what’s there and doesn’t mint anything."
   }
 ];
 

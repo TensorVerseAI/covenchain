@@ -6,6 +6,20 @@
   <title>White paper — Covenant</title>
   <meta name="description" content="The Covenchain white paper in three layers: simple, medium and deep.">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://covenchain.xyz/whitepaper.html">
+  <meta property="og:title" content="White paper — Covenant / Covenchain">
+  <meta property="og:description" content="People agree. Physics seals it. Sealed by quantum stamp.">
+  <meta property="og:url" content="https://covenchain.xyz/whitepaper.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Covenant">
+  <meta property="og:image" content="https://covenchain.xyz/img/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Covenant — People agree. Physics seals it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="White paper — Covenant / Covenchain">
+  <meta name="twitter:description" content="People agree. Physics seals it. Sealed by quantum stamp.">
+  <meta name="twitter:image" content="https://covenchain.xyz/img/og-share.png">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -66,10 +80,10 @@
           <p>Every record carries a fingerprint of the one before it, so nobody can quietly change, reorder or remove a record. Every app and every MCP client keeps its own small copy of the chain. If the main servers go dark, new deals pause, but nothing is erased.</p>
 
           <h2>Matchers check each deal</h2>
-          <p>When a deal starts, a few short-lived “matchers” appear to check it. They run on different clouds, they don’t know in advance which deal they’ll check, and each one signs its answer with a key it uses only once.</p>
+          <p>When a deal starts, matchers check it. Each one signs its answer with a key it uses only once.</p>
 
-          <h2>A daily quantum stamp</h2>
-          <p>Once a day, or sooner if the pile gets very big, a quantum test on IBM hardware seals the batch. The stamp seals what’s already there. It doesn’t create coins. If the stamp is late, the order of records is still safe.</p>
+          <h2>A quantum stamp</h2>
+          <p>Entries are grouped into batches, and each batch is sealed by a quantum stamp: a quantum test on IBM hardware. The stamp seals what’s already there. It doesn’t create coins. If the stamp is late, the order of records is still safe.</p>
 
           <h2>Fees</h2>
           <p>1.5% when a deal goes in and 1.5% when it goes out, so 3% for the round trip, with no cap. Covenchain keeps 2%. The other 1% is shared evenly by the matchers that checked that deal.</p>
@@ -95,18 +109,11 @@
           <h2>Hash-chained ledger with copies on every device</h2>
           <p>Each entry holds a hash of the entry before it. Editing, reordering or dropping an entry breaks the chain, and anyone can recompute it to see the break. The app and each MCP client carry a full copy, a few KB in size. If the cloud write path is down, writes pause and the copies stay whole.</p>
 
-          <h2>Matchers that can’t be planned around</h2>
-          <ul>
-            <li>Matchers spawn only when a deal starts, and they end when their check is done.</li>
-            <li>How many there are, when they start and where they run is drawn from the seed of the last quantum stamp. Nobody can know it ahead of time.</li>
-            <li>They run on more than one cloud and region.</li>
-            <li>A matcher doesn’t learn which deal it’s checking until it starts.</li>
-            <li>Each verdict is signed with a single-use key, and that key is recorded in the batch.</li>
-            <li>If a side batch fails and is retried, it gets a seed of its own. It never reuses the main seed.</li>
-          </ul>
+          <h2>Matchers check each deal</h2>
+          <p>Matchers check each deal and sign a verdict with a single-use key. That key is recorded in the batch.</p>
 
-          <h2>The daily IBM batch stamp</h2>
-          <p>Entries pile up until 10 million are waiting or 24 hours pass, whichever comes first. Then a Bell test on IBM quantum hardware stamps the batch. A run passes only above the classical limit. The stamp seals the pile. It doesn’t mint anything, so a delay of hours or even days changes nothing about order. If the main stamping path is dark, a second region or a fallback client can submit the stamp.</p>
+          <h2>The quantum stamp</h2>
+          <p>Entries are grouped into batches, and each batch is sealed by a quantum stamp. The stamp is a Bell test on IBM quantum hardware, and a run passes only above the classical limit. The stamp seals the pile. It doesn’t mint anything, so a delay changes nothing about order.</p>
 
           <h2>Fees, with a worked example</h2>
           <p>The fee is 1.5% in and 1.5% out, 3% for the round trip, with no cap. Of that, 2% goes to Covenchain (1% in plus 1% out) and 1% goes to matchers (0.5% in plus 0.5% out), split evenly among every matcher that verified the deal.</p>
@@ -146,23 +153,16 @@
           </ul>
 
           <h2>Chain copies and availability</h2>
-          <p>Each client holds a full chain copy and verifies it on sync. Copies are compared daily. Losing the cloud write path halts new appends but can’t rewrite history, because any honest copy exposes a fork. Off-site backups are kept separately.</p>
+          <p>Each client holds a full chain copy and verifies it on sync. Copies are compared against each other. Losing the cloud write path halts new appends but can’t rewrite history, because any honest copy exposes a fork. Off-site backups are kept separately.</p>
 
-          <h2>Matcher lifecycle</h2>
-          <ol>
-            <li><strong>Seed.</strong> Each batch draws its randomness from the previous quantum stamp’s seed. A failed side batch is re-seeded on its own and never reuses the main seed.</li>
-            <li><strong>Spawn.</strong> At deal inception, the seed sets the matcher count, start times and cloud/region placement.</li>
-            <li><strong>Hidden assignment.</strong> A matcher learns which deal it has only when it starts, so it can’t be targeted ahead of time.</li>
-            <li><strong>Verdict.</strong> Each matcher recomputes the fingerprints and signs its verdict with a single-use key. The public key goes into the batch record.</li>
-            <li><strong>Retire.</strong> The matcher shuts down and its key is never used again.</li>
-          </ol>
-          <p>The matcher fee share for a deal is split evenly among the matchers whose verdicts are recorded for it.</p>
+          <h2>Matchers</h2>
+          <p>Matchers verify each deal. Each matcher recomputes the fingerprints and signs its verdict with a single-use key. The public key goes into the batch record, and that key is never used again. The matcher fee share for a deal is split evenly among the matchers whose verdicts are recorded for it.</p>
 
           <h2>Why the fee split works without validators</h2>
           <p>On other systems, ordering and finality come from a validator set, and fees fund validators who are paid for staking. On Covenchain, the classical chain keeps order, matchers verify each deal and the quantum stamp seals the batch, so there’s no staking consensus to run. That frees the 1% matcher share to go to the clients that did the verification, and those clients are the same users who pay fees. A matcher is paid per verified deal, for work recorded under its single-use key. Holding COV or any coin doesn’t pay anything. This is a description of the fee rules, not a promise of earnings or returns.</p>
 
           <h2>Quantum stamp</h2>
-          <p>The stamp is a batch Bell test on IBM quantum hardware, and a run passes only above the classical limit. A batch closes at 10 million entries or 24 hours, whichever comes first, and its Merkle root is bound to the stamp. The stamp seals and doesn’t mint, and it stays off the request path, so a slow or late IBM queue only delays sealing. A second region or fallback stamper client can submit when the primary is unavailable. Covenchain isn’t affiliated with or endorsed by IBM.</p>
+          <p>The stamp is a batch Bell test on IBM quantum hardware, and a run passes only above the classical limit. Entries are grouped into batches, and each batch is sealed by a quantum stamp. The batch’s Merkle root is bound to the stamp. The stamp seals and doesn’t mint, so a late stamp only delays sealing. Covenchain isn’t affiliated with or endorsed by IBM.</p>
 
           <h2>COV parameters</h2>
           <ul>
