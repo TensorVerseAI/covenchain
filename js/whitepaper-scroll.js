@@ -581,12 +581,16 @@
 
   // toc current
 
-  // Hash links in the hamburger: close has already been handled in site.js.
-  // Prevent the default fragment scroll (a long overflow menu can steal it)
-  // and scroll the page to the section after the menu has closed.
-  $$("#site-nav a[href^='#']").forEach((link) => {
+  const hashId = (href) => {
+    const i = (href || "").indexOf("#");
+    return i >= 0 ? href.slice(i + 1) : "";
+  };
+
+  // Section links in the hamburger: close is handled in site.js.
+  // Scroll the page after the menu has closed.
+  $$("#site-nav .nav-drop-list a").forEach((link) => {
     link.addEventListener("click", (e) => {
-      const id = (link.getAttribute("href") || "").replace("#", "");
+      const id = hashId(link.getAttribute("href"));
       const el = document.getElementById(id);
       if (!el) return;
       e.preventDefault();
@@ -601,14 +605,27 @@
     });
   });
 
-  const tocLinks = $$("#site-nav a[href^='#']");
-  const targets = tocLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+  const jumpHash = () => {
+    const id = hashId(location.hash);
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    const header = d.querySelector(".site-header");
+    const band = header ? header.getBoundingClientRect().height : 0;
+    const y = el.getBoundingClientRect().top + scrollY - band - 8;
+    scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  };
+  addEventListener("load", () => { setTimeout(jumpHash, 50); setTimeout(jumpHash, 300); });
+  if (d.readyState === "complete") { setTimeout(jumpHash, 50); setTimeout(jumpHash, 300); }
+
+  const tocLinks = $$("#site-nav .nav-drop-list a");
+  const targets = tocLinks.map((a) => document.getElementById(hashId(a.getAttribute("href")))).filter(Boolean);
   const tocTick = () => {
     let cur = targets[0];
     for (const el of targets) {
       if (el.getBoundingClientRect().top < innerHeight * 0.35) cur = el;
     }
-    tocLinks.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + cur.id ? "true" : "false"));
+    if (!cur) return;
+    tocLinks.forEach((a) => a.setAttribute("aria-current", hashId(a.getAttribute("href")) === cur.id ? "true" : "false"));
   };
 
   const onScroll = () => { paintAccent(); tocTick(); };

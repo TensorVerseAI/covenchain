@@ -8,13 +8,28 @@
       toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
       nav.classList.toggle("is-open", !open);
     });
+    function closeMenu() {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+      nav.classList.remove("is-open");
+      var dropBtn = nav.querySelector(".nav-drop-toggle");
+      var dropList = nav.querySelector(".nav-drop-list");
+      if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
+      if (dropList) dropList.hidden = true;
+    }
     nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
-        nav.classList.remove("is-open");
-      });
+      link.addEventListener("click", closeMenu);
     });
+    var dropBtn = nav.querySelector(".nav-drop-toggle");
+    var dropList = nav.querySelector(".nav-drop-list");
+    if (dropBtn && dropList) {
+      dropBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var open = dropBtn.getAttribute("aria-expanded") === "true";
+        dropBtn.setAttribute("aria-expanded", String(!open));
+        dropList.hidden = open;
+      });
+    }
   }
 
   const tabs = document.querySelectorAll(".layer-btn");
@@ -88,4 +103,58 @@
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+
+/* Early-access waitlist. Posts to the covenant-sharelink worker when that
+   endpoint is live; otherwise shows a short "opening soon" note. */
+(function () {
+  var form = document.querySelector("#waitlistForm");
+  if (!form) return;
+  var status = document.querySelector("#waitlistStatus");
+  var endpoint = "https://go.covenchain.xyz/waitlist";
+  var soon = "Opening soon. The waitlist isn’t taking sign-ups just yet. Please check back shortly.";
+
+  function say(msg, kind) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = "waitlist-status" + (kind ? " " + kind : "");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    if ((data.get("company") || "").toString().trim()) {
+      say("Thanks. You’re on the list.");
+      form.reset();
+      return;
+    }
+    var email = (data.get("email") || "").toString().trim();
+    var name = (data.get("name") || "").toString().trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      say("Please enter a valid email.", "is-err");
+      return;
+    }
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    say("Sending…");
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ email: email, name: name }),
+      mode: "cors",
+      cache: "no-store",
+    }).then(function (res) {
+      if (!res.ok) throw new Error("not-live");
+      return res.json().catch(function () { return { ok: true }; });
+    }).then(function (body) {
+      if (!body || body.ok !== true) throw new Error("not-live");
+      say("Thanks. You’re on the list. We’ll only email you about Covenchain launch news.");
+      form.reset();
+    }).catch(function () {
+      say(soon, "is-soon");
+    }).then(function () {
+      if (btn) btn.disabled = false;
+    });
+  });
 })();

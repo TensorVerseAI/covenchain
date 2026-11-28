@@ -44,7 +44,32 @@
       </button>
       <nav class="site-nav" id="site-nav">
         <a href="index.html#how">How it works</a>
-        <a href="whitepaper.html">Covenant White Paper</a>
+        <a href="index.html#waitlist">Join the waitlist</a>
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="wp-sections">White paper</button>
+          <div class="nav-drop-list" id="wp-sections" hidden>
+          <a href="whitepaper.html#open">Open</a>
+          <a href="whitepaper.html#simple">Simple</a>
+          <a href="whitepaper.html#devices">Screens</a>
+          <a href="whitepaper.html#watch">Watch</a>
+          <a href="whitepaper.html#try">Try it</a>
+          <a href="whitepaper.html#stamp">Stamp</a>
+          <a href="whitepaper.html#physics">No validators</a>
+          <a href="whitepaper.html#two-kb">2 KB</a>
+          <a href="whitepaper.html#half">Half a percent</a>
+          <a href="whitepaper.html#launch">Launch</a>
+          <a href="whitepaper.html#build">Builders</a>
+          <a href="whitepaper.html#own-pump">Whole chain</a>
+          <a href="whitepaper.html#house">The house</a>
+          <a href="whitepaper.html#angles">Angles</a>
+          <a href="whitepaper.html#proof">Proof</a>
+          <a href="whitepaper.html#medium">Medium</a>
+          <a href="whitepaper.html#rules">Deal rules</a>
+          <a href="whitepaper.html#deep">Deep</a>
+          <a href="whitepaper.html#terms-explainer">Terms</a>
+          <a href="whitepaper.html#closing">Closing</a>
+          </div>
+        </div>
         <a href="walkthrough.html">Walkthrough</a>
         <a href="builders.html">Builders</a>
       </nav>
@@ -64,6 +89,7 @@
           <div class="cta-row reveal">
             <a class="btn btn-gold" href="#how">See how it works <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="walkthrough.html">8-step walkthrough</a>
+            <a class="btn btn-ghost" href="#waitlist">Get in early</a>
           </div>
         </div>
         <div class="mark-stage reveal" aria-hidden="true">
@@ -176,6 +202,33 @@
             <p class="fee-note">Fees are a charge for recording and verifying deals. They aren’t tied to the price or value of any coin.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="waitlist">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Get in early</p>
+          <h2>Join the waitlist</h2>
+          <p>Be first to hear when Covenchain is ready.</p>
+        </header>
+        <form class="waitlist-form reveal" id="waitlistForm" novalidate>
+          <label>
+            <span>Name <span class="opt">(optional)</span></span>
+            <input type="text" name="name" autocomplete="name" maxlength="120">
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" required maxlength="254">
+          </label>
+          <div class="waitlist-hp" aria-hidden="true">
+            <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <button class="btn btn-gold" type="submit">Join the waitlist</button>
+          <p class="waitlist-note">We’ll only email you about Covenchain launch news. Unsubscribe anytime.</p>
+          <p class="waitlist-status" id="waitlistStatus" role="status"></p>
+        </form>
       </div>
     </section>
 

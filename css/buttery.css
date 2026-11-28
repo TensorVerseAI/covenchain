@@ -336,3 +336,11 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
   .fee-split, .fee-example { padding: 2rem; }
 }
 .walk-kicker { font-family: "Instrument Sans", system-ui, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+
+
+/* Site-wide menu: solid panel so page content cannot show through. */
+.site-header { z-index: 60; }
+.site-nav,
+.site-nav.is-open {
+  background: #07070b !important;
+}
