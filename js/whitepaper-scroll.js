@@ -580,6 +580,27 @@
   })();
 
   // toc current
+
+  // Hash links in the hamburger: close has already been handled in site.js.
+  // Prevent the default fragment scroll (a long overflow menu can steal it)
+  // and scroll the page to the section after the menu has closed.
+  $$("#site-nav a[href^='#']").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = (link.getAttribute("href") || "").replace("#", "");
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      history.pushState(null, "", "#" + id);
+      const go = () => {
+        const header = d.querySelector(".site-header");
+        const band = header ? header.getBoundingClientRect().height : 0;
+        const y = el.getBoundingClientRect().top + scrollY - band - 8;
+        scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+      };
+      setTimeout(go, 60);
+    });
+  });
+
   const tocLinks = $$("#site-nav a[href^='#']");
   const targets = tocLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
   const tocTick = () => {
