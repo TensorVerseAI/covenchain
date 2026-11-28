@@ -344,3 +344,138 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
 .site-nav.is-open {
   background: #07070b !important;
 }
+
+
+/* —— Front page: what you get, copy blocks —— */
+.get-list {
+  list-style: none;
+  margin: 0 auto;
+  max-width: 38rem;
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+}
+.get-list li {
+  color: var(--cream);
+  padding: 0.95rem 1.15rem 0.95rem 2.4rem;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl, 28px);
+  background: var(--glass);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.get-list li::before {
+  content: "";
+  position: absolute;
+  left: 1.05rem;
+  top: 1.25rem;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--grad);
+}
+.get-list code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--gold-2);
+  font-size: 0.92em;
+}
+.get-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.65rem;
+  margin: 1.25rem auto 0;
+  max-width: 42rem;
+  padding: 0;
+}
+.get-pills li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  color: var(--cream);
+  font-size: 0.92rem;
+  background: var(--glass);
+}
+.copy-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.copy-block {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--glass);
+  padding: 1rem 1rem 0.9rem;
+}
+.copy-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.copy-where {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+  line-height: 1.3;
+}
+.btn-copy {
+  appearance: none;
+  flex: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-copy:hover,
+.btn-copy:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold-2);
+  outline: none;
+}
+.btn-copy.is-copied {
+  border-color: var(--magenta);
+  color: var(--magenta);
+}
+.copy-block pre.code {
+  margin: 0.45rem 0 0.55rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.copy-hint {
+  font-size: 0.82rem;
+  color: var(--cream-mute);
+  margin: 0;
+}
+.copy-hint a { color: var(--gold-2); }
+@media (min-width: 800px) {
+  .copy-grid { grid-template-columns: 1fr 1fr; }
+  .copy-block--wide { grid-column: 1 / -1; }
+}
+
+/* Keep in-page jumps clear of the sticky header */
+.section, .hero, .page-hero {
+  scroll-margin-top: calc(var(--header-h, 4.15rem) + 0.85rem);
+}
+.get-list code, .card code, p code {
+  white-space: nowrap;
+}
+.copy-block pre.code {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+

@@ -158,3 +158,57 @@
     });
   });
 })();
+
+
+/* One-tap copy blocks for npx covenchain and ready-to-paste prompts. */
+(function () {
+  function textFrom(btn) {
+    var t = btn.getAttribute("data-copy");
+    if (t) return t;
+    var block = btn.closest(".copy-block");
+    var code = block && block.querySelector("code");
+    return code ? code.textContent : "";
+  }
+  function write(text) {
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand("copy")) resolve();
+        else reject(new Error("copy"));
+      } catch (err) {
+        reject(err);
+      }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll(".btn-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = textFrom(btn);
+      if (!text) return;
+      write(text).then(function () {
+        var old = btn.getAttribute("data-label") || btn.textContent || "Copy";
+        btn.setAttribute("data-label", old);
+        btn.textContent = "Copied";
+        btn.classList.add("is-copied");
+        window.setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      }).catch(function () {
+        btn.textContent = "Copy failed";
+        window.setTimeout(function () {
+          btn.textContent = btn.getAttribute("data-label") || "Copy";
+        }, 1600);
+      });
+    });
+  });
+})();

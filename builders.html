@@ -43,6 +43,7 @@
         <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav class="site-nav" id="site-nav">
+        <a href="index.html#you-get">What you get</a>
         <a href="index.html#how">How it works</a>
         <a href="index.html#waitlist">Join the waitlist</a>
         <div class="nav-drop">
@@ -92,8 +93,14 @@
             <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14l-9 10 9 10M32 14l9 10-9 10M27 10l-6 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3>The MCP</h3>
             <p>The on-ramp from Cursor, Claude Code, ChatGPT and other MCP clients. It’s a thin pipe to the Covenchain service, and it carries a full chain copy of its own.</p>
-            <pre class="code"><code>npx covenchain</code></pre>
-            <p class="fine">Available now on <a href="https://www.npmjs.com/package/covenchain" rel="noopener">npm</a>. Use it to create coins, and to favorite and watch them.</p>
+            <div class="copy-block">
+              <div class="copy-block-head">
+                <p class="copy-where">Paste in your terminal or CLI</p>
+                <button type="button" class="btn-copy" data-copy="npx covenchain">Copy</button>
+              </div>
+              <pre class="code"><code>npx covenchain</code></pre>
+              <p class="copy-hint">Open a terminal and paste that line. Available now on <a href="https://www.npmjs.com/package/covenchain" rel="noopener">npm</a>.</p>
+            </div>
           </article>
           <article class="card reveal">
             <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="13" y="6" width="22" height="36" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="36" r="1.6" fill="currentColor"/></svg>
@@ -149,10 +156,10 @@ covenchain.xyz/c/ABC</code></pre>
         <div class="feature reveal">
           <div>
             <p class="eyebrow">Fees for builders</p>
-            <h2>One fixed Covenchain fee. Yours goes on top.</h2>
+            <h2>The chain fee is 1%. Yours goes on top.</h2>
           </div>
           <div class="feature-body">
-            <p>Covenchain charges 1.5% in and 1.5% out, 3% for the round trip, with no cap. 2% goes to Covenchain and 1% is split evenly among the matchers that verified the deal. Your site can add its own fees, shown separately. Fees are a service charge and aren’t tied to any coin’s price or value.</p>
+            <p>The chain fee is half a percent in and half a percent out, 1% for the round trip, with no cap. That 1% is split across whoever verified the deal. It doesn’t go to a company. Your site can add its own fee on top, shown separately. Fees are a service charge and aren’t tied to any coin’s price or value.</p>
             <p><a href="index.html#fees">See the worked example</a></p>
           </div>
         </div>
