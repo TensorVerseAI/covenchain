@@ -84,41 +84,89 @@
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    const viewH = () => (window.visualViewport && visualViewport.height) || innerHeight;
+    const view = () => {
+      const vv = window.visualViewport;
+      return {
+        top: vv ? vv.offsetTop : 0,
+        left: vv ? vv.offsetLeft : 0,
+        h: vv ? vv.height : innerHeight,
+        w: vv ? vv.width : innerWidth,
+      };
+    };
+    const viewH = () => view().h;
+    const stickH = () => view().h;
+    const pinRange = () => Math.max(1, jump.offsetHeight - stickH());
+    // Progress 0 when the bloom's center first meets the visual viewport's center.
+    const startTop = () => {
+      const v = view();
+      return v.top + v.h / 2 - stickH() / 2;
+    };
     const prog = () => {
       const r = jump.getBoundingClientRect();
-      return clamp(-r.top / Math.max(1, r.height - viewH()));
+      return clamp((startTop() - r.top) / pinRange());
     };
-    // Pin the canvas to the viewport for the same scroll range used by prog().
+    // Pin the canvas in the visual viewport for the same scroll range as prog().
     // CSS sticky is the no-JS fallback. While the track is active, the stick is
-    // moved onto document.body with position:fixed so it stays viewport-centered
-    // even if an ancestor (body overflow-x, a transform, etc.) breaks sticky.
+    // moved onto document.body with position:fixed, sized from visualViewport so
+    // it stays horizontally and vertically centered even if an ancestor breaks
+    // sticky or the mobile chrome address bar resizes the view.
     let pinState = "idle";
+    const clearPinStyle = () => {
+      st.style.top = "";
+      st.style.left = "";
+      st.style.right = "";
+      st.style.width = "";
+      st.style.height = "";
+      st.style.position = "";
+      st.style.margin = "";
+      st.style.transform = "";
+      st.style.maxWidth = "";
+    };
+    const pinToView = () => {
+      const v = view();
+      if (st.parentElement !== d.body) d.body.appendChild(st);
+      st.classList.add("is-pinned");
+      st.classList.remove("is-exited");
+      st.style.position = "fixed";
+      st.style.top = v.top + "px";
+      st.style.left = v.left + "px";
+      st.style.right = "auto";
+      st.style.width = v.w + "px";
+      st.style.height = v.h + "px";
+      st.style.maxWidth = "100%";
+      st.style.margin = "0";
+      st.style.transform = "none";
+    };
     const place = () => {
       if (reduce) {
         if (st.parentElement !== jump) jump.appendChild(st);
         st.classList.remove("is-pinned", "is-exited");
+        clearPinStyle();
         pinState = "idle";
         return;
       }
       const r = jump.getBoundingClientRect();
-      const vh = viewH();
+      const start = startTop();
+      const end = start - pinRange();
       let next;
-      if (r.top > 0.5) next = "idle";
-      else if (r.bottom >= vh - 0.5) next = "pinned";
+      if (r.top > start + 0.5) next = "idle";
+      else if (r.top > end - 0.5) next = "pinned";
       else next = "exited";
-      if (next === pinState) return;
       if (next === "pinned") {
-        if (st.parentElement !== d.body) d.body.appendChild(st);
-        st.classList.add("is-pinned");
-        st.classList.remove("is-exited");
-      } else {
+        const prev = st.getBoundingClientRect();
+        pinToView();
+        const now = st.getBoundingClientRect();
+        if (next !== pinState || Math.abs(now.width - prev.width) > 0.5 || Math.abs(now.height - prev.height) > 0.5) {
+          size();
+        }
+      } else if (next !== pinState) {
         if (st.parentElement !== jump) jump.appendChild(st);
         st.classList.toggle("is-pinned", false);
         st.classList.toggle("is-exited", next === "exited");
+        clearPinStyle();
+        size();
       }
       pinState = next;
-      size();
     };
     function petal(len, wid, curl) {
       ctx.beginPath();
@@ -306,7 +354,7 @@
       }
       const r = sec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
       const x = p * (dv.length - 1);
-      tr.style.transform = `translateX(${-x * 100}vw)`;
+      tr.style.transform = `translateX(${-x * 20}%)`;
       const i = Math.round(x);
       if (i !== cur) {
         cur = i;

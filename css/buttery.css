@@ -22,13 +22,21 @@
   --spring: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+html {
+  max-width: 100%;
+  overflow-x: hidden; /* fallback */
+  overflow-x: clip;   /* html is the scrolling element; body clip alone does not stop sideways pan */
+  overscroll-behavior-x: none;
+}
 body {
   background:
     radial-gradient(1100px 700px at 85% -10%, rgba(133, 55, 253, 0.12), transparent 60%),
     radial-gradient(900px 700px at -10% 35%, rgba(0, 249, 253, 0.05), transparent 60%),
     var(--ink);
+  max-width: 100%;
   overflow-x: hidden; /* fallback */
   overflow-x: clip;   /* clip does not create a scroll box, so sticky descendants keep working on mobile Chrome */
+  overscroll-behavior-x: none;
   font-size: 1.0625rem;
 }
 
@@ -293,7 +301,7 @@ h1, h2, h3,
 }
 
 @media (min-width: 760px) {
-  .footer-brand { flex: none; white-space: nowrap; }
+  .footer-brand { flex: none; min-width: 0; overflow-wrap: anywhere; }
   .footer-inner { gap: 2rem; }
 }
 
@@ -473,7 +481,9 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
   scroll-margin-top: calc(var(--header-h, 4.15rem) + 0.85rem);
 }
 .get-list code, .card code, p code {
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .copy-block pre.code {
   overflow-wrap: break-word;
@@ -817,3 +827,13 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
 .explain-block .creator-quote-side blockquote::before {
   margin-left: 0;
 }
+
+
+/* Keep mid-width grids, cards and copy blocks from widening the page */
+.grid-2, .grid-3, .copy-grid { min-width: 0; max-width: 100%; }
+.grid-2 > *, .grid-3 > *, .card, .host-item, .copy-block, .feature, .creator-quote {
+  min-width: 0;
+  max-width: 100%;
+}
+.copy-block-head { min-width: 0; flex-wrap: wrap; }
+.copy-where { min-width: 0; overflow-wrap: anywhere; }

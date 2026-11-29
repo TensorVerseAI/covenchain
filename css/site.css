@@ -73,9 +73,16 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden; /* fallback */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
 
 body {
+  max-width: 100%;
   background: var(--ink);
   color: var(--cream);
   font-family: "Instrument Sans", system-ui, sans-serif;
@@ -713,8 +720,8 @@ ul, ol { list-style: none; }
   }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .grid-2 { grid-template-columns: 1fr 1fr; }
-  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .grid-3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
@@ -760,6 +767,43 @@ ul, ol { list-style: none; }
   font-size: 0.78rem;
   line-height: 1.55;
   color: var(--cream-mute);
+}
+.footer-ownership {
+  max-width: var(--max);
+  margin: 1.35rem auto 0;
+  padding: 1.15rem 1.25rem 0;
+  border-top: 1px solid var(--line, rgba(253,253,253,0.11));
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--cream-mute);
+  box-sizing: border-box;
+}
+.footer-ownership .tv-wordmark {
+  margin: 0 auto 0.45rem;
+}
+.footer-ownership .tv-wordmark svg {
+  display: block;
+  margin: 0 auto;
+  height: 14px;
+  width: auto;
+  max-width: min(11rem, 100%);
+  overflow: visible;
+}
+.footer-ownership .tv-wordmark text {
+  font-family: "Outfit", "Instrument Sans", system-ui, sans-serif;
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.footer-ownership p {
+  margin: 0.18rem 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  max-width: 100%;
+}
+@media (min-width: 1020px) {
+  .footer-ownership { padding-inline: 2rem; }
 }
 @media (min-width: 1020px) {
   .footer-legal { padding-inline: 2rem; }

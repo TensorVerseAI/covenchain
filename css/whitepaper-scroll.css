@@ -12,7 +12,7 @@
   --cv-accent: var(--cv-cyan);
 }
 
-html { background: #000; }
+html { background: #000; max-width: 100%; overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
 body.wp-live { background: #000; color: #fdfdfd; }
 
 /* Scroll-driven page accent */
@@ -92,8 +92,12 @@ body.wp-live { background: #000; color: #fdfdfd; }
   left: 0;
   right: 0;
   width: 100%;
-  height: 100vh;
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
   height: 100svh;
+  margin: 0;
+  transform: none;
   z-index: 40; /* above .cv-bloom (z-index: 1), below .site-header (60) */
 }
 .cv-bloom-stick.is-exited {
@@ -120,17 +124,20 @@ body.wp-live { background: #000; color: #fdfdfd; }
 }
 
 /* ---------- devices carousel (botbar-site exact layout/math) ---------- */
-.devices { height: 500vh; position: relative; background: #000; }
+.devices { height: 500vh; position: relative; background: #000; overflow-x: clip; max-width: 100%; }
 .dv-stick {
   position: sticky;
   top: var(--header-h, 4.15rem);
   height: calc(100vh - var(--header-h, 4.15rem));
   height: calc(100svh - var(--header-h, 4.15rem));
   overflow: hidden;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   padding: 36px 0 48px;
   background: #000;
+  width: 100%;
+  max-width: 100%;
 }
 .dv-head { padding: 0 6vw; }
 .dv-head .wp-kicker { margin-bottom: .4rem; }
@@ -142,8 +149,8 @@ body.wp-live { background: #000; color: #fdfdfd; }
   margin: 0;
 }
 .dv-head p { color: #8b8ea3; font-size: 18px; margin: .35rem 0 0; }
-.dv-track { flex: 1; display: flex; width: 500vw; will-change: transform; }
-.dv { width: 100vw; display: grid; place-items: center; transition: transform .5s, opacity .5s; }
+.dv-track { flex: 1; display: flex; width: 500%; max-width: none; will-change: transform; }
+.dv { flex: 0 0 20%; width: 20%; box-sizing: border-box; display: grid; place-items: center; transition: transform .5s, opacity .5s; }
 .dv:not(.on) { transform: scale(.86); opacity: .35; }
 .dv-dots { display: flex; gap: 6px; justify-content: center; }
 .dv-dots i { width: 28px; height: 4px; border-radius: 3px; background: #2a2a32; }
