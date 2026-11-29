@@ -1,0 +1,460 @@
+
+/* .btn { display: inline-flex } otherwise wins over the hidden attribute. */
+.btn[hidden],
+.create-panel[hidden] {
+  display: none !important;
+}
+
+/* Covenchain — discover, create-a-coin, and wallet connect.
+   Mechanism first. Existing subject copy and quotes are untouched. */
+
+.chain-note {
+  color: var(--cream-dim);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 40rem;
+}
+.chain-note + .chain-note { margin-top: 0.7rem; }
+
+.discover-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin: 1.1rem 0 1.35rem;
+  font-size: 0.88rem;
+  color: var(--cream-mute);
+}
+.discover-legend strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+.discover-status {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--cream-mute);
+}
+.discover-status.is-live { color: var(--gold); }
+.discover-status.is-fallback { color: #f3d5c4; }
+
+.discover-group { margin-top: 1.4rem; }
+.discover-group h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+.discover-group .group-lead {
+  color: var(--cream-mute);
+  font-size: 0.92rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+
+.coin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+@media (min-width: 640px) {
+  .coin-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1020px) {
+  .coin-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.coin-card {
+  appearance: none;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  text-align: left;
+  width: 100%;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.05rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.coin-card:hover,
+.coin-card:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+  transform: translateY(-1px);
+}
+.coin-card-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--ink-4);
+  border: 1px solid var(--line);
+}
+.coin-card-fallback {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #101018;
+  color: var(--gold);
+  font-family: "Cormorant SC", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line-strong);
+}
+.coin-card-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+  color: var(--cream);
+}
+.coin-card-body .coin-sym {
+  color: var(--gold);
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-left: 0.35rem;
+}
+.coin-card-body p {
+  margin: 0.25rem 0 0;
+  color: var(--cream-dim);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.coin-badge {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream-mute);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+}
+.coin-badge.is-example { color: var(--gold); border-color: rgba(0, 249, 253, 0.35); }
+.coin-badge.is-live { color: var(--cream-dim); }
+
+/* Horizontal strip of linked pages */
+.page-strip {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.35rem 0 0.6rem;
+  margin: 0.4rem 0 0;
+  scroll-snap-type: x proximity;
+}
+.page-strip::-webkit-scrollbar { height: 6px; }
+.page-strip::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+.page-chip {
+  flex: none;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 10.5rem;
+  max-width: 16rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0a0a10;
+  text-decoration: none;
+  color: inherit;
+}
+.page-chip strong {
+  font-size: 0.82rem;
+  color: var(--cream);
+}
+.page-chip span {
+  font-size: 0.75rem;
+  color: var(--cream-mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-chip.is-home {
+  border-color: rgba(0, 249, 253, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(0, 249, 253, 0.12);
+}
+.page-chip.is-home strong::after {
+  content: " · Home";
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Create-a-coin wizard */
+.create-wizard {
+  margin-top: 0.6rem;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.25rem 1.15rem 1.4rem;
+}
+.create-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+.create-progress button {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--cream-mute);
+  font: inherit;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  cursor: pointer;
+}
+.create-progress button.is-on,
+.create-progress button[aria-current="step"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.create-progress button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.create-panel[hidden] { display: none !important; }
+.create-panel h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.45rem;
+  margin-bottom: 0.4rem;
+}
+.create-panel .step-lead {
+  color: var(--cream-dim);
+  line-height: 1.6;
+  margin-bottom: 1.05rem;
+  max-width: 38rem;
+}
+.create-fields {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 32rem;
+}
+.create-fields label,
+.create-extra label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+.create-fields .opt { color: var(--cream-mute); font-weight: 400; font-size: 0.85em; }
+.create-fields input[type="text"],
+.create-fields input[type="url"],
+.create-extra input[type="text"],
+.create-extra input[type="url"] {
+  appearance: none;
+  background: #000;
+  color: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  width: 100%;
+}
+.create-fields input:focus,
+.create-extra input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.create-error {
+  min-height: 1.3em;
+  margin: 0.7rem 0 0;
+  color: #f3d5c4;
+  font-size: 0.92rem;
+}
+.create-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.choice-row {
+  display: grid;
+  gap: 0.7rem;
+}
+@media (min-width: 640px) {
+  .choice-row { grid-template-columns: 1fr 1fr; }
+}
+.choice-card {
+  appearance: none;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 1rem 1.05rem;
+  cursor: pointer;
+}
+.choice-card strong { display: block; margin-bottom: 0.25rem; color: var(--cream); }
+.choice-card span { color: var(--cream-mute); font-size: 0.9rem; line-height: 1.45; }
+.choice-card.is-on {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(0, 249, 253, 0.18);
+}
+
+.image-picker input[type="file"] {
+  color: var(--cream-dim);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.image-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+.image-thumbs figure {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.image-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-thumbs button {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.create-extra {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  max-width: 36rem;
+}
+@media (min-width: 640px) {
+  .create-extra {
+    grid-template-columns: 1fr 1.4fr auto;
+    align-items: end;
+  }
+}
+.pages-empty {
+  color: var(--cream-mute);
+  font-size: 0.92rem;
+  margin-top: 0.7rem;
+}
+
+/* Coin page preview (end of create flow) */
+.preview-sheet {
+  background: #07070b;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+.preview-hero {
+  min-height: 8.5rem;
+  background:
+    radial-gradient(600px 160px at 20% 0%, rgba(0, 249, 253, 0.18), transparent 60%),
+    radial-gradient(500px 160px at 90% 100%, rgba(250, 1, 246, 0.16), transparent 60%),
+    #0a0a12;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1.2rem 1.2rem 1.1rem;
+}
+.preview-hero img,
+.preview-hero .coin-card-fallback {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 16px;
+  flex: none;
+}
+.preview-hero h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.6rem;
+  margin: 0;
+}
+.preview-hero .coin-sym { color: var(--gold); font-size: 1rem; }
+.preview-body { padding: 1.15rem 1.2rem 1.3rem; }
+.preview-hash {
+  display: inline-block;
+  color: var(--gold);
+  font-weight: 600;
+  margin: 0 0 0.7rem;
+}
+.soon-banner {
+  margin: 1rem 0 0;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: rgba(0, 249, 253, 0.08);
+  border: 1px solid rgba(0, 249, 253, 0.28);
+}
+.soon-banner strong { display: block; color: var(--gold); margin-bottom: 0.25rem; }
+.soon-banner p { margin: 0; color: var(--cream-dim); font-size: 0.95rem; line-height: 1.5; }
+
+/* Wallet */
+.wallet-panel {
+  margin-top: 0.5rem;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.25rem 1.15rem 1.4rem;
+  max-width: 40rem;
+}
+.wallet-panel h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+.wallet-status {
+  margin: 0.85rem 0 0;
+  color: var(--cream-dim);
+  line-height: 1.55;
+}
+.wallet-status code {
+  color: var(--gold);
+  font-size: 0.95em;
+}
+.wallet-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+
+/* Handoff dialog — no custody, no on-site buy */
+.handoff[open] {
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 0;
+  background: #07070b;
+  color: var(--cream);
+  max-width: 28rem;
+  width: calc(100% - 2rem);
+}
+.handoff::backdrop { background: rgba(0, 0, 0, 0.72); }
+.handoff-inner { padding: 1.25rem 1.2rem 1.3rem; }
+.handoff h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  margin: 0 0 0.45rem;
+}
+.handoff p { color: var(--cream-dim); line-height: 1.55; margin: 0 0 0.7rem; }
+.handoff-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.4rem; }
