@@ -581,3 +581,171 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
     font-size: clamp(1.22rem, 6.4vw, 1.55rem);
   }
 }
+
+/* —— Subject format + waitlist joined —— */
+.subject-benefit {
+  font-size: clamp(1.12rem, 2.3vw, 1.38rem);
+  line-height: 1.45;
+  color: var(--cream, #fdfdfd);
+  margin: 1.15rem auto 0;
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+.sec-head .subject-benefit { text-align: center; color: var(--cream, #fdfdfd); }
+.grid-2:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+.grid-2:has(> :only-child) > * {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+.subject-reinforce {
+  max-width: 42rem;
+  margin: 0 auto 2.4rem;
+}
+.subject-reinforce p {
+  color: var(--cream-dim, #b4b6c6);
+  font-size: 1.08rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+.subject-reinforce p:last-child { margin-bottom: 0; }
+.subject-details { margin-bottom: 1.75rem; }
+.subject-details-lead {
+  text-align: center;
+  color: var(--cream-dim, #b4b6c6);
+  margin: 0 auto 1.4rem;
+  max-width: 40rem;
+}
+.subject-deep { margin-bottom: 1.9rem; }
+.subject-signoff {
+  font-family: var(--display, "Outfit", "Instrument Sans", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3.4vw, 1.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  text-align: center;
+  color: #fff;
+  margin: 1.35rem auto 0;
+  max-width: 28rem;
+  text-wrap: balance;
+}
+.subject-signoff::before {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 2px;
+  margin: 0 auto 0.95rem;
+  background: var(--grad, linear-gradient(100deg, #00f9fd 0%, #8537fd 52%, #fa01f6 100%));
+}
+.subject-follow {
+  margin-top: 4rem;
+  padding-top: 2.6rem;
+  border-top: 1px solid var(--line, rgba(253,253,253,0.11));
+}
+
+.waitlist-form { position: relative; z-index: 1; }
+.waitlist-joined { margin-top: 2.6rem; }
+.joined-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(253, 253, 253, 0.035);
+  border: 1px solid var(--line, rgba(253,253,253,0.11));
+  border-radius: 28px;
+  padding: 2.1rem 1.35rem 2.3rem;
+}
+.joined-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(0,249,253,0.14), transparent 58%),
+    radial-gradient(ellipse 60% 50% at 95% 100%, rgba(250,1,246,0.12), transparent 58%);
+}
+.joined-card > * { position: relative; z-index: 1; }
+.joined-card .eyebrow { text-align: center; }
+.joined-card h3 {
+  font-family: var(--display, "Outfit", "Instrument Sans", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -0.03em;
+  text-align: center;
+  line-height: 1.1;
+  margin: 0.35rem 0 0.9rem;
+}
+.joined-lead {
+  text-align: center;
+  color: var(--cream-dim, #b4b6c6);
+  max-width: 34rem;
+  margin: 0 auto 1.6rem;
+}
+.joined-visuals {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1.6rem;
+}
+@media (min-width: 800px) {
+  .joined-visuals { grid-template-columns: 1fr 1fr; }
+}
+.joined-visuals figure { margin: 0; }
+.joined-visuals img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid var(--line, rgba(253,253,253,0.11));
+}
+.joined-facts {
+  max-width: 42rem;
+  margin: 0 auto 0.4rem;
+  color: var(--cream-dim, #b4b6c6);
+}
+.joined-facts p { margin: 0 0 0.8rem; }
+.joined-facts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.joined-facts li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.15rem;
+  border-top: 1px solid var(--line, rgba(253,253,253,0.11));
+}
+.joined-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--grad, linear-gradient(100deg, #00f9fd 0%, #8537fd 52%, #fa01f6 100%));
+}
+.closing-card .subject-benefit,
+.closing-card .subject-signoff,
+.closing-card .subject-reinforce { text-align: left; margin-left: 0; margin-right: 0; max-width: none; }
+.closing-card .subject-signoff::before { margin-left: 0; }
+
+.wp-chap .subject-benefit,
+.explain-block .subject-benefit {
+  text-align: left;
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: #fdfdfd;
+}
+.wp-chap .subject-reinforce,
+.explain-block .subject-reinforce { margin: 0 0 1.4rem; max-width: none; }
+.wp-chap .subject-reinforce p,
+.explain-block .subject-reinforce p { color: #c8cadd; }
+.wp-chap .subject-signoff,
+.explain-block .subject-signoff {
+  text-align: left;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  max-width: 36rem;
+}
+.wp-chap .subject-signoff::before,
+.explain-block .subject-signoff::before { margin-left: 0; }

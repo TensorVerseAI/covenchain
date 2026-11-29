@@ -121,6 +121,17 @@
     status.className = "waitlist-status" + (kind ? " " + kind : "");
   }
 
+
+  var joined = document.querySelector("#waitlistJoined");
+  function showJoined() {
+    if (!joined) return;
+    joined.hidden = false;
+    try { joined.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) {}
+  }
+  if (/(?:^|[?&])joined=1(?:&|$)/.test(location.search)) {
+    showJoined();
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var data = new FormData(form);
@@ -151,6 +162,7 @@
       if (!body || body.ok !== true) throw new Error("not-live");
       say("Thanks. You’re on the list. We’ll only email you about Covenchain launch news.");
       form.reset();
+      showJoined();
     }).catch(function () {
       say(soon, "is-soon");
     }).then(function () {
