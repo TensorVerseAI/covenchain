@@ -27,7 +27,8 @@ body {
     radial-gradient(1100px 700px at 85% -10%, rgba(133, 55, 253, 0.12), transparent 60%),
     radial-gradient(900px 700px at -10% 35%, rgba(0, 249, 253, 0.05), transparent 60%),
     var(--ink);
-  overflow-x: hidden;
+  overflow-x: hidden; /* fallback */
+  overflow-x: clip;   /* clip does not create a scroll box, so sticky descendants keep working on mobile Chrome */
   font-size: 1.0625rem;
 }
 
@@ -749,3 +750,70 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
 }
 .wp-chap .subject-signoff::before,
 .explain-block .subject-signoff::before { margin-left: 0; }
+
+/* —— In-flow / mid-paragraph pull quotes —— */
+.creator-quote-pull,
+.creator-quote-side {
+  margin: 1.35rem auto 1.5rem;
+  max-width: 34rem;
+}
+.creator-quote-pull blockquote p,
+.creator-quote-side blockquote p {
+  font-family: var(--display, "Outfit", "Instrument Sans", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: pretty;
+}
+.creator-quote-pull blockquote::before,
+.creator-quote-side blockquote::before {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  margin-bottom: 0.15rem;
+}
+.pull-row {
+  margin: 0 0 1rem;
+}
+@media (min-width: 900px) {
+  .pull-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14.5rem, 19rem);
+    gap: 0.4rem 2rem;
+    align-items: start;
+    max-width: 54rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .pull-row > .creator-quote-side {
+    margin: 0.15rem 0 0;
+    max-width: none;
+    text-align: left;
+  }
+  .pull-row > .creator-quote-side blockquote::before {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .wp-chap .pull-row,
+  .explain-block .pull-row,
+  .feature-body .pull-row,
+  .prose .pull-row { margin-left: 0; margin-right: 0; max-width: none; }
+  .wp-chap .pull-row > .creator-quote-side,
+  .explain-block .pull-row > .creator-quote-side {
+    text-align: left;
+  }
+}
+.wp-chap .creator-quote-pull,
+.explain-block .creator-quote-pull,
+.wp-chap .creator-quote-side,
+.explain-block .creator-quote-side {
+  margin-left: 0;
+  text-align: left;
+  max-width: 36rem;
+}
+.wp-chap .creator-quote-pull blockquote::before,
+.explain-block .creator-quote-pull blockquote::before,
+.wp-chap .creator-quote-side blockquote::before,
+.explain-block .creator-quote-side blockquote::before {
+  margin-left: 0;
+}

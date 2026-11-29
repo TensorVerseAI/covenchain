@@ -84,9 +84,41 @@
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    const viewH = () => (window.visualViewport && visualViewport.height) || innerHeight;
     const prog = () => {
       const r = jump.getBoundingClientRect();
-      return clamp(-r.top / Math.max(1, r.height - innerHeight));
+      return clamp(-r.top / Math.max(1, r.height - viewH()));
+    };
+    // Pin the canvas to the viewport for the same scroll range used by prog().
+    // CSS sticky is the no-JS fallback. While the track is active, the stick is
+    // moved onto document.body with position:fixed so it stays viewport-centered
+    // even if an ancestor (body overflow-x, a transform, etc.) breaks sticky.
+    let pinState = "idle";
+    const place = () => {
+      if (reduce) {
+        if (st.parentElement !== jump) jump.appendChild(st);
+        st.classList.remove("is-pinned", "is-exited");
+        pinState = "idle";
+        return;
+      }
+      const r = jump.getBoundingClientRect();
+      const vh = viewH();
+      let next;
+      if (r.top > 0.5) next = "idle";
+      else if (r.bottom >= vh - 0.5) next = "pinned";
+      else next = "exited";
+      if (next === pinState) return;
+      if (next === "pinned") {
+        if (st.parentElement !== d.body) d.body.appendChild(st);
+        st.classList.add("is-pinned");
+        st.classList.remove("is-exited");
+      } else {
+        if (st.parentElement !== jump) jump.appendChild(st);
+        st.classList.toggle("is-pinned", false);
+        st.classList.toggle("is-exited", next === "exited");
+      }
+      pinState = next;
+      size();
     };
     function petal(len, wid, curl) {
       ctx.beginPath();
@@ -160,6 +192,7 @@
       return { x, y, S, gr };
     }
     function draw(now) {
+      if (!reduce) place();
       if (!W) size();
       const p = reduce ? 1 : prog();
       const g = p;
@@ -235,12 +268,17 @@
     let vis = false, raf = 0;
     const loop = (now) => { raf = 0; draw(now); if (vis && !reduce) raf = requestAnimationFrame(loop); };
     size();
-    addEventListener("resize", () => { size(); draw(performance.now()); });
+    const onRelayout = () => { size(); draw(performance.now()); };
+    addEventListener("resize", onRelayout);
+    addEventListener("scroll", () => { if (!reduce) place(); if (reduce) draw(0); }, { passive: true });
+    if (window.visualViewport) {
+      visualViewport.addEventListener("resize", onRelayout);
+      visualViewport.addEventListener("scroll", () => { if (!reduce) place(); }, { passive: true });
+    }
     new IntersectionObserver((es) => {
       vis = es[0].isIntersecting;
       if (vis && !raf) raf = requestAnimationFrame(loop);
     }).observe(jump);
-    if (reduce) addEventListener("scroll", () => draw(0), { passive: true });
     d.fonts && d.fonts.ready.then(() => draw(performance.now()));
     draw(performance.now());
   })();

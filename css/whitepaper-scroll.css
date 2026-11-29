@@ -84,6 +84,25 @@ body.wp-live { background: #000; color: #fdfdfd; }
   display: grid;
   place-items: center;
 }
+/* JS pin: keep the bloom in the viewport even when an ancestor
+   (e.g. body overflow-x) breaks position: sticky on mobile Chrome. */
+.cv-bloom-stick.is-pinned {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  z-index: 40; /* above .cv-bloom (z-index: 1), below .site-header (60) */
+}
+.cv-bloom-stick.is-exited {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
 .cv-bloom-stick .sf-jline { display: none; }
 .sf-bloom2 { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 .cv-bloom-label {
@@ -95,7 +114,9 @@ body.wp-live { background: #000; color: #fdfdfd; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cv-bloom { height: auto; min-height: 80vh; }
-  .cv-bloom-stick { position: relative; height: 80vh; }
+  .cv-bloom-stick,
+  .cv-bloom-stick.is-pinned,
+  .cv-bloom-stick.is-exited { position: relative; top: auto; bottom: auto; height: 80vh; width: auto; left: auto; right: auto; }
 }
 
 /* ---------- devices carousel (botbar-site exact layout/math) ---------- */
