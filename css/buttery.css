@@ -479,3 +479,105 @@ pre.code { margin: 1rem 0 .6rem; padding: .9rem 1rem; border-radius: 14px; backg
   word-break: normal;
 }
 
+/* —— Covenchain creator pull-quotes —— */
+.creator-quote {
+  margin: 0 auto 2.75rem;
+  max-width: 46rem;
+  text-align: center;
+  padding: 0.2rem 0.15rem 0.15rem;
+}
+.creator-quote blockquote {
+  margin: 0;
+}
+.creator-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.2rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3.6rem, 9vw, 6rem);
+  line-height: 1;
+  background: var(--grad, linear-gradient(100deg, #00f9fd 0%, #8537fd 52%, #fa01f6 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 72;
+}
+.closing-card .creator-quote blockquote::before,
+.wp-chap .creator-quote blockquote::before,
+.explain-block .creator-quote blockquote::before {
+  margin-left: 0;
+  margin-right: 0;
+}
+.creator-quote blockquote p {
+  font-family: var(--display, "Outfit", "Instrument Sans", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4.8vw, 2.35rem);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.creator-quote figcaption {
+  margin-top: 1rem;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream-mute, #8b8ea3);
+}
+.creator-quote-lg blockquote p {
+  font-size: clamp(1.55rem, 5.4vw, 2.75rem);
+}
+.quote-band {
+  padding: 1.2rem 0 0.4rem;
+}
+.closing-card .creator-quote {
+  margin: 1.35rem auto 1.5rem;
+  text-align: left;
+  max-width: none;
+}
+.closing-card .creator-quote blockquote::before {
+  text-align: left;
+}
+.wp-chap .creator-quote,
+.explain-block .creator-quote {
+  margin: 0 0 1.6rem;
+  text-align: left;
+  max-width: 100%;
+  padding-right: .15rem;
+}
+.wp-chap .creator-quote blockquote p,
+.explain-block .creator-quote blockquote p {
+  font-size: clamp(1.28rem, 3.2vw, 1.95rem);
+  color: #fff;
+}
+.wp-chap .creator-quote blockquote::before,
+.explain-block .creator-quote blockquote::before {
+  text-align: left;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  margin-bottom: 0.55rem;
+}
+
+@media (max-width: 640px) {
+  .creator-quote {
+    margin-bottom: 2rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .creator-quote blockquote p,
+  .creator-quote-lg blockquote p {
+    font-size: clamp(1.28rem, 7.2vw, 1.7rem);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+  .wp-chap .creator-quote blockquote p,
+  .explain-block .creator-quote blockquote p {
+    font-size: clamp(1.22rem, 6.4vw, 1.55rem);
+  }
+}
