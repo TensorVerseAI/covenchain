@@ -147,6 +147,15 @@ h1, h2, h3,
   margin: 1.1rem 0 1.25rem;
   }
 .home .hero-tag .grad { padding-right: 0.08em; }
+.home .hero-kicker {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: -0.45rem 0 1.25rem;
+}
 .home .hero-lead { font-size: 1.15rem; max-width: 30rem; color: var(--cream-dim); text-wrap: pretty; }
 .home .cta-row { margin-top: 2rem; }
 .mark-stage { display: grid; place-items: center; position: relative; }
