@@ -77,12 +77,12 @@
     var disconnectBtn = $("#walletDisconnectBtn");
     if (!status) return;
     if (walletState.address) {
-      status.innerHTML = "Connected to " + escapeHtml(walletState.providerName || "your wallet") +
-        " as <code>" + escapeHtml(shortAddr(walletState.address)) + "</code>. Your keys stay in your wallet. Covenchain never holds them, and this site cannot buy or sell for you.";
+      status.innerHTML = "Connected to " + escapeHtml(walletState.providerName || "your connector") +
+        " as <code>" + escapeHtml(shortAddr(walletState.address)) + "</code>. Connectors go through Covenchain. Your keys stay with you. Covenchain does not offer a wallet, and this site cannot buy or sell for you.";
       if (connectBtn) connectBtn.hidden = true;
       if (disconnectBtn) disconnectBtn.hidden = false;
     } else {
-      status.textContent = "No wallet is connected. When you connect, the keys stay in your wallet. Covenchain never holds them. Any purchase happens only in your own wallet, or on a venue you choose.";
+      status.textContent = "Connect through Covenchain. Your keys stay with you. Covenchain does not offer a wallet and does not hold your keys. There is no buy or sell flow on this site.";
       if (connectBtn) connectBtn.hidden = false;
       if (disconnectBtn) disconnectBtn.hidden = true;
     }
@@ -93,7 +93,7 @@
     var found = getWalletProvider();
     if (!found) {
       if (status) {
-        status.textContent = "No wallet showed up in this browser. Install or open a wallet you already use (Phantom is one that works with Solana), then come back and connect. Buying still happens in that wallet or on a venue you choose — not on this site.";
+        status.textContent = "No connector showed up in this browser. Connect through Covenchain when you’re ready. Covenchain does not offer a wallet, and there is no buy or sell flow on this site.";
       }
       return;
     }
@@ -106,7 +106,7 @@
     }).catch(function (err) {
       if (status) {
         var msg = (err && err.code === 4001) ? "Connection was cancelled in your wallet." :
-          "Couldn’t connect. You can open your wallet app yourself — this site won’t buy or hold anything for you.";
+          "Couldn’t connect. Connect through Covenchain when you’re ready. This site won’t buy or hold anything for you.";
         status.textContent = msg;
       }
     });

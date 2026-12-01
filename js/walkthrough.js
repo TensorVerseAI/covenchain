@@ -16,14 +16,14 @@
     "body": "Paste links from a video, a post or your own site, and the coin page shows them. The real creator can flag a link that isn’t yours, and it comes down while it’s reviewed."
   },
   {
-    "kicker": "04  ·  Your wallet connects",
-    "title": "Your own wallet does the signing.",
-    "body": "Covenchain never holds your keys or funds. Signing happens in your wallet. People can favorite and watch coins without signing anything."
+    "kicker": "04  ·  You sign",
+    "title": "You sign. Connectors go through Covenchain.",
+    "body": "Covenchain does not offer a wallet and never holds your keys or funds. You sign, and Covenchain records the deal. People can favorite and watch coins without signing anything."
   },
   {
     "kicker": "05  ·  Deal inception",
     "title": "A deal starts, and so does Covenchain.",
-    "body": "When a deal is signed in the parties’ wallets, its sealed fingerprints arrive. Covenchain recomputes them itself, and this is where its job begins."
+    "body": "When a deal is signed, its sealed fingerprints arrive. Covenchain recomputes them itself, and this is where the Covenant notary begins."
   },
   {
     "kicker": "06  ·  Matchers verify",
@@ -38,7 +38,7 @@
   {
     "kicker": "08  ·  Quantum stamp seals",
     "title": "Physics seals it.",
-    "body": "A Bell test on IBM quantum hardware seals the batch. It seals what’s there and doesn’t mint anything."
+    "body": "A Bell test on IBM quantum hardware seals the batch. The Covenant notary writes a tamper-evident witness: Bell score, job ID, circuit, and participant context."
   }
 ];
 
