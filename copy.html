@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copy · Covenchain</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin:0; background:#000; color:#fdfdfd; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+    main { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    .word { margin:0 0 1.5rem; font-size: 1.6rem; letter-spacing: .18em; color:#00f9fd; font-weight:700; }
+    h1 { margin:0 0 .5rem; font-size: 1.35rem; }
+    .mute { color:#8b8ea3; font-size: .95rem; }
+    pre { margin: 1rem 0; padding: 1rem; background:#11111a; border:1px solid #2a2a2a; border-radius:8px;
+          color:#fdfdfd; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 Consolas, "Courier New", monospace; }
+    button { appearance:none; border:0; border-radius:999px; background:#00f9fd; color:#000; font:700 16px Arial,sans-serif;
+             padding:.75rem 1.25rem; cursor:pointer; }
+    button:focus { outline: 2px solid #7ffcff; outline-offset: 3px; }
+    button.ok { background:#7ffcff; }
+    .note { margin-top: 2rem; font-size: .85rem; color:#8b8ea3; }
+    a { color:#00f9fd; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="word">COVENCHAIN</p>
+    <h1 id="title">Copy this block</h1>
+    <p class="mute" id="status">Loading…</p>
+    <pre id="snippet" hidden></pre>
+    <p><button type="button" id="copy" hidden>Copy</button></p>
+    <p class="note">Covenchain · <a href="https://covenchain.xyz">covenchain.xyz</a> · People agree. Physics seals it.</p>
+  </main>
+  <script>
+    (function () {
+      var API = "https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/coins/";
+      var params = new URLSearchParams(location.search);
+      var rawB = (params.get("b") || "").trim();
+      var coinId = (params.get("c") || "").trim();
+      var kind = rawB;
+      // Legacy name-only ids from earlier drafts, e.g. ai-prompt-COVThunder
+      var legacy = /^(ai-prompt|tracker|hashtag)[-_](.+)$/i.exec(rawB);
+      if (legacy) {
+        kind = legacy[1].toLowerCase();
+      }
+      kind = kind.toLowerCase();
+      var title = document.getElementById("title");
+      var status = document.getElementById("status");
+      var el = document.getElementById("snippet");
+      var btn = document.getElementById("copy");
+
+      function fail() {
+        title.textContent = "Block not found";
+        status.textContent = "This copy link is missing or unknown. Open the block from your Covenchain email, or write us at hello@covenchain.xyz.";
+        el.hidden = true;
+        btn.hidden = true;
+      }
+
+      function uniqueHashtag(coin) {
+        var tags = coin.hashtags || [];
+        var name = String(coin.name || "").replace(/\s+/g, "");
+        var i, t, pref;
+        for (i = 0; i < tags.length; i++) {
+          t = String(tags[i] || "");
+          if (/^#COV/i.test(t) && t.toLowerCase() !== "#covenchain") return t;
+        }
+        if (name) return "#COV" + name;
+        if (coin.symbol) return "#COV" + String(coin.symbol);
+        return "";
+      }
+
+      function trackerSnippet(coin, tag) {
+        var id = coin.id;
+        var page = "https://covenchain.xyz/coin.html?id=" + id;
+        var api = API + id;
+        return "<!-- Covenchain tracker: " + tag + " -->\n" +
+          "<div id=\"cov-tracker\" style=\"display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:999px;background:#0b0f14;color:#e6f7ff;font:500 14px system-ui,sans-serif;border:1px solid #1de9f640\">\n" +
+          "  <a href=\"" + page + "\" target=\"_blank\" rel=\"noopener\" style=\"color:#1de9f6;text-decoration:none;font-weight:700\">" + tag + "</a>\n" +
+          "  <span id=\"cov-count\">…</span>\n" +
+          "  <span style=\"opacity:.6\">on Covenchain</span>\n" +
+          "</div>\n" +
+          "<script>\n" +
+          "(function () {\n" +
+          "  var API = \"" + api + "\";\n" +
+          "  var el = document.getElementById(\"cov-count\");\n" +
+          "  function load() {\n" +
+          "    Promise.all([\n" +
+          "      fetch(API).then(function (r) { return r.json(); }),\n" +
+          "      fetch(API + \"/activity\").then(function (r) { return r.json(); })\n" +
+          "    ]).then(function (res) {\n" +
+          "      var coin = res[0], act = res[1], total = 0;\n" +
+          "      (act.days || []).forEach(function (d) { total += (d.views||0)+(d.shares||0)+(d.favorites||0)+(d.socials||0)+(d.videos||0); });\n" +
+          "      var tags = coin.mentions || 0;\n" +
+          "      el.textContent = tags + \" hashtag posts · \" + total + \" app actions (30d)\";\n" +
+          "    }).catch(function () { el.textContent = \"sealed on the ledger\"; });\n" +
+          "  }\n" +
+          "  load(); setInterval(load, 60000);\n" +
+          "})();\n" +
+          "</scr" + "ipt>\n";
+      }
+
+      function aiPrompt(coin, tag) {
+        var site = (coin.siteUrl || coin.website || "").replace(/\/$/, "");
+        var where = site ? site.replace(/^https?:\/\//, "") : "your website";
+        var file = "cov-tracker-" + tag.replace(/^#/, "") + ".txt";
+        return "You are helping me add the Covenchain tracker to " + where + ".\n" +
+          "Open the attached file " + file + " and paste its contents into the site footer, right above the closing body tag, on every page. Don't change anything else.\n" +
+          "The coin's unique tracking hashtag is " + tag + ". A second email is coming with next steps.";
+      }
+
+      function show(text) {
+        el.hidden = false;
+        el.textContent = text;
+        btn.hidden = false;
+        status.textContent = "Tap Copy to put it on the clipboard.";
+        btn.addEventListener("click", function () {
+          var go = function () {
+            btn.textContent = "Copied";
+            btn.classList.add("ok");
+            status.textContent = "Copied. You can paste it now.";
+          };
+          var fallback = function () {
+            try {
+              var r = document.createRange();
+              r.selectNodeContents(el);
+              var s = window.getSelection();
+              s.removeAllRanges();
+              s.addRange(r);
+              document.execCommand("copy");
+              s.removeAllRanges();
+              go();
+            } catch (err) {
+              status.textContent = "Could not copy automatically. Select the text above and copy it.";
+            }
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(go).catch(fallback);
+          } else {
+            fallback();
+          }
+        });
+      }
+
+      var kinds = { "ai-prompt": 1, "tracker": 1, "hashtag": 1 };
+      if (!kinds[kind] || !coinId) {
+        // Only the three known Thunder legacy aliases may omit c= by resolving through a hardcoded id.
+        // That id is Thunder's real ledger id, not sample data.
+        if (!coinId && legacy && /^#?COVThunder$/i.test("#" + legacy[2].replace(/^#/, ""))) {
+          coinId = "dTbbp8PLxQsu";
+        }
+      }
+      if (!kinds[kind] || !coinId) { fail(); return; }
+
+      fetch(API + encodeURIComponent(coinId)).then(function (r) {
+        if (!r.ok) throw new Error("missing");
+        return r.json();
+      }).then(function (coin) {
+        if (!coin || !coin.id) throw new Error("missing");
+        var tag = uniqueHashtag(coin);
+        if (!tag) throw new Error("missing");
+        var text = "";
+        if (kind === "hashtag") text = tag;
+        else if (kind === "tracker") text = trackerSnippet(coin, tag);
+        else text = aiPrompt(coin, tag);
+        var labels = { "ai-prompt": "AI system prompt", "tracker": "HTML tracker code", "hashtag": "Tracking hashtag" };
+        title.textContent = "Copy " + (labels[kind] || "this block");
+        show(text);
+      }).catch(function () { fail(); });
+    })();
+  </script>
+</body>
+</html>
