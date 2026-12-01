@@ -18,7 +18,7 @@
       iconUrl: "",
       links: [{ label: "MoonBotz site", url: "", kind: "home", pending: true }],
       source: "example",
-      badge: "Example · launching soon",
+      badge: "Labeled example",
       example: true
     }
   ];
@@ -239,10 +239,10 @@
     if (!links || !links.length) return "";
     return '<div class="page-strip" role="list">' + links.map(function (l) {
       var cls = "page-chip" + (l.kind === "home" ? " is-home" : "");
-      var homeWord = l.homeKind === "facebook" ? "My Facebook first" : (l.kind === "home" ? "Primary home" : (l.pending ? "Launching soon" : linkLabel(l)));
+      var homeWord = l.homeKind === "facebook" ? "My Facebook first" : (l.kind === "home" ? "Primary home" : (l.pending ? "Link coming" : linkLabel(l)));
       var href = l.url ? ' href="' + escapeAttr(l.url) + '" target="_blank" rel="noopener noreferrer"' : "";
       var tag = l.url ? "a" : "div";
-      var host = l.pending ? "Not live yet" : (l.url ? hostOf(l.url) : "No link yet");
+      var host = l.pending ? "Link coming" : (l.url ? hostOf(l.url) : "No link yet");
       return "<" + tag + ' class="' + cls + '" role="listitem"' + href + ">" +
         "<strong>" + escapeHtml(l.label || homeWord) + "</strong>" +
         "<span>" + escapeHtml(l.kind === "home" ? homeWord + (host ? " · " + host : "") : host) + "</span>" +
@@ -320,11 +320,11 @@
   function openHandoff(coin) {
     var dialog = $("#buyHandoff");
     if (!dialog || !coin) return;
-    $("#handoffTitle").textContent = coin.example ? (coin.name + " isn’t live to buy") : ("Buy " + coin.name + " in your own wallet");
+    $("#handoffTitle").textContent = coin.example ? (coin.name + " is a labeled example") : ("Buy " + coin.name + " in your own wallet");
     var body = $("#handoffBody");
     var actions = $("#handoffActions");
     if (coin.example) {
-      body.innerHTML = "<p>This is a labeled example, not a live market. On-chain launch isn’t open yet, so there’s nothing to buy here. When a coin like this is live, any purchase will happen in your own wallet or on a venue you choose. Covenchain never holds your keys or your money.</p>";
+      body.innerHTML = "<p>This is a labeled example. There’s nothing to buy here. Any purchase will happen in your own wallet or on a venue you choose. Covenchain never holds your keys or your money.</p>";
       actions.innerHTML = '<button type="button" class="btn btn-ghost" data-close-handoff>Close</button>';
     } else {
       body.innerHTML = "<p>Covenchain doesn’t sell coins, and this site has no buy button. If you want to buy this Solana coin, do it in your own wallet or on a venue you choose — DexScreener is one place people already use. Covenchain never holds your keys or your money.</p>";
@@ -513,10 +513,10 @@
         "<p>This is a preview of the coin’s page. The primary home sits first in the strip, then any other pages you added.</p>" +
         pageStripHtml(draftLinks()) +
         extras +
-        '<div class="soon-banner"><strong>Launching soon</strong>' +
-        "<p>On-chain launch isn’t open yet, and this preview is not a live coin. Hashtag " +
+        '<div class="soon-banner"><strong>Walkthrough preview</strong>' +
+        "<p>This is a walkthrough of a coin page, not your minted founder coin. Hashtag " +
         (create.hashtag ? escapeHtml(create.hashtag) : "activity") +
-        " and the linked pages will help it show up in trending once the chain is live. Join the waitlist and we’ll tell you when you can launch for real.</p></div>" +
+        " and the linked pages will help it show up in trending. To mint your founder coin, join the waitlist and pay the founding creator fee.</p></div>" +
       "</div>";
   }
 

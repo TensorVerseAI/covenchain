@@ -62,7 +62,7 @@
         li.appendChild(a);
         links.appendChild(li);
       });
-      statusEl.textContent = data.status === "prelaunch" ? "Prelaunch — goes live when the app launches." : "";
+      statusEl.textContent = data.status === "prelaunch" ? "Founder coin — listed in the public app feed when the app launches." : "";
       body.hidden = false;
     })
     .catch(() => {
