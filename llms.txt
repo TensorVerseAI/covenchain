@@ -1,0 +1,35 @@
+# Covenchain
+
+Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.
+
+What chain is Covenchain on? Its own. Covenchain runs on Covenant, its own chain, with its own native coin, COV.
+
+Taglines: People agree. Physics seals it. True Web3. Quantum.
+
+## How it works
+
+Covenant’s consensus is a quantum stamp plus a 100% verifier gate. Deals seal only after every verifier’s fingerprint matches. Then qubits target the batch fingerprint and decohere. No key is created. Software can lie about what it did; it can’t fake a physical event, and the stamp is one.
+
+The ledger is held across multiple independent mirrors, with no single point of failure. Every device on the network can write into the chain. Phones, computers and MCP clients are all devices. Phones are low-level verifiers, not validators. Once the phone matcher role launches, a phone you already own can earn a per-deal cut when it’s picked to check a deal and does the work. Holding COV earns nothing; to run a verifier, you pay a COV fee, and that fee gets used up.
+
+## Coins and fees
+
+COV is the native coin, separate from the unlimited user-created coins people can launch on Covenchain. The chain fee is 1% — half a percent in and half a percent out — and it goes to the devices that verified the deal, not to a company. Payment is web only. There is no buy or sell flow for coins on this site, in the app, or in the MCP. Covenchain is a chain, not an exchange. You sign, and your keys stay with you. Connect through Covenchain with a chain-neutral wallet you already use, such as Phantom or MetaMask.
+
+## Quantum cybersecurity
+
+Covenant’s stamp never creates a key, which is part of how we’re helping with the future of quantum cybersecurity. We don’t call Covenant quantum-proof.
+
+Quantum Burn is a separate product whose only output is a burn address. It is not part of COV.
+
+## Builders
+
+The Covenant MCP is live on npm as covenchain. Run: npx covenchain. Ask your assistant for get_started. join_waitlist signs you up for launch updates, the same list as covenchain.xyz. The MCP never holds a key and never moves funds.
+
+## Official pages
+
+- https://covenchain.xyz/
+- https://covenchain.xyz/whitepaper.html
+- https://covenchain.xyz/builders.html
+- https://covenchain.xyz/walkthrough.html
+- https://covenchain.xyz/exchanges.html

@@ -59,14 +59,25 @@
   var walletState = { address: "", providerName: "" };
 
   function getWalletProvider() {
-    if (window.solana && (window.solana.isPhantom || window.solana.connect)) {
-      return { name: window.solana.isPhantom ? "Phantom" : "Solana wallet", provider: window.solana };
+    var phantom = window.phantom;
+    if (phantom) {
+      var phantomProvider = phantom.ethereum || phantom;
+      if (phantomProvider && phantomProvider.connect) {
+        return { name: "Phantom", provider: phantomProvider };
+      }
     }
-    if (window.solflare && window.solflare.connect) {
-      return { name: "Solflare", provider: window.solflare };
-    }
-    if (window.backpack && window.backpack.connect) {
-      return { name: "Backpack", provider: window.backpack };
+    var eth = window.ethereum;
+    if (eth && eth.isMetaMask) {
+      return {
+        name: "MetaMask",
+        provider: {
+          connect: function () {
+            return eth.request({ method: "eth_requestAccounts" }).then(function (accounts) {
+              return { publicKey: accounts && accounts[0] ? String(accounts[0]) : "" };
+            });
+          }
+        }
+      };
     }
     return null;
   }

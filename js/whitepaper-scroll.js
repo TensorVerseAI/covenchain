@@ -633,25 +633,25 @@
       });
     }
 
-    const pump = $("#pumpMock");
-    if (pump) {
-      const setPump = (which) => {
-        $$("[data-pump]", pump).forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-pump") === which ? "true" : "false"));
-        const happy = $("#pumpHappy");
-        pump.classList.add("is-on");
+    const compare = $("#compareMock");
+    if (compare) {
+      const setCompare = (which) => {
+        $$("[data-compare]", compare).forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-compare") === which ? "true" : "false"));
+        const happy = $("#compareHappy");
+        compare.classList.add("is-on");
         if (!happy) return;
         if (which === "store") {
           happy.innerHTML = "<strong>One website.</strong> That website decides who gets seen. Everyone’s competing inside somebody else’s storefront for the same eyeballs.";
         } else {
-          happy.innerHTML = "<strong>A whole chain.</strong> Use your own media to be your own pump for coins. Pump your own coins with your own name behind them.";
+          happy.innerHTML = "<strong>A whole chain.</strong> Use your own media and your own name to stand behind the coins you create.";
         }
       };
-      pump.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-pump]");
+      compare.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-compare]");
         if (!btn) return;
-        setPump(btn.getAttribute("data-pump"));
+        setCompare(btn.getAttribute("data-compare"));
       });
-      setPump("chain");
+      setCompare("chain");
     }
 
     const houseBtn = $("#houseGo");

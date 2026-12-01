@@ -57,3 +57,5 @@ User-agent: Twitterbot
 Allow: /
 
 Sitemap: https://covenchain.xyz/sitemap.xml
+
+# Machine-readable project summary: https://covenchain.xyz/llms.txt
