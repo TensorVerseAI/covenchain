@@ -24,7 +24,16 @@ Quantum Burn is a separate product whose only output is a burn address. It is no
 
 ## Builders
 
-The Covenant MCP is live on npm as covenchain. Run: npx covenchain. Ask your assistant for get_started. join_waitlist signs you up for launch updates, the same list as covenchain.xyz. The MCP never holds a key and never moves funds.
+The Covenant MCP is live on npm as covenchain. Run: npx covenchain. Ask your assistant for get_started. join_waitlist signs you up for launch updates, the same list as covenchain.xyz. The MCP never holds a key and never moves funds. Payment is web only; the tools never spend for you.
+
+What bots can do with the Covenant MCP:
+- Get started and waitlist: get_started, covenant_info, join_waitlist.
+- Plans, payment suggestion and web checkout: list_plans, recommend_plan, suggest_payment, start_checkout (a covenchain.xyz checkout link), checkout_status.
+- Coins on Covenchain's own chain: draft_coin, coin_image_upload, create_coin, coin_status, coin_list, suggest_hashtags, share_link, embed_badge.
+- Website, hosting, domain and connect: build_website, hosting_options, domain_search, domain_purchase_link, connect_domain, domain_connection_status, wallet_connect_link.
+- Verifiers, ledger and quantum stamp: witness_agreement, create_fingerprint, submit_agreement, ledger_head, ledger_proofs, matcher_info, quote_fees.
+- Status and next steps: next_step, connect_status, tool_costs.
+Full outline: https://covenchain.xyz/whitepaper.html#mcp-tools
 
 ## Official pages
 
