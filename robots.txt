@@ -1,7 +1,50 @@
-# Indexing is blocked by the noindex, nofollow meta on every page
-# until the patent files. Do not Disallow here: Facebook Messenger
-# and other link previews need to fetch the page and the share image.
+# covenchain.xyz public site.
+# Search engines and AI assistants are welcome to read and summarize these pages.
+# Do not Disallow here: link previews and assistants need to fetch the page and the share image.
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: meta-externalagent
 Allow: /
 
 User-agent: facebookexternalhit
@@ -12,3 +55,5 @@ Allow: /
 
 User-agent: Twitterbot
 Allow: /
+
+Sitemap: https://covenchain.xyz/sitemap.xml
