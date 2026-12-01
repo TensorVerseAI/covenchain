@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44" role="img" aria-label="Live on Covenchain">
+  <rect width="220" height="44" rx="10" fill="#0b0b10"/>
+  <rect x="1" y="1" width="218" height="42" rx="9" fill="none" stroke="#d4b562" stroke-width="2"/>
+  <circle cx="22" cy="22" r="6" fill="#d4b562"/>
+  <text x="36" y="27" fill="#f4f1ea" font-family="Georgia, 'Times New Roman', serif" font-size="16">Live on Covenchain</text>
+</svg>

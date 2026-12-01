@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout — Covenchain</title>
+  <meta name="description" content="Pay the founding creator fee and start your prelaunch Covenchain coin.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://covenchain.xyz/checkout.html">
+  <meta property="og:title" content="Checkout — Covenchain">
+  <meta property="og:description" content="Pay the founding creator fee and start your prelaunch Covenchain coin.">
+  <meta property="og:url" content="https://covenchain.xyz/checkout.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Covenant">
+  <meta property="og:image" content="https://covenchain.xyz/img/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Covenant — People agree. Physics seals it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Checkout — Covenchain">
+  <meta name="twitter:description" content="Pay the founding creator fee and start your prelaunch Covenchain coin.">
+  <meta name="twitter:image" content="https://covenchain.xyz/img/og-share.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/buttery.css">
+  <link rel="stylesheet" href="css/build-pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
+        <span class="brand-name">Covenant</span>
+        <span class="brand-tag">People agree. Physics seals it.</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html#discover">Discover</a>
+        <a href="index.html#create-coin">Create a coin</a>
+        <a href="index.html#waitlist">Join the waitlist</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="builders.html">Builders</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="section-kicker">Founding creator</p>
+        <h1>Make your coin</h1>
+        <p class="lede">You can make your coin now. It costs a dollar. After you pay, we’ll email your coin key. This checkout is in test mode until launch is approved.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap build-card">
+        <div id="paid-panel" class="status-panel" hidden>
+          <h2>You're paid up</h2>
+          <p>Check your email for your coin key. Then open the build page and paste it there. We never put the key in this link.</p>
+          <p><a class="btn btn-gold" href="build.html">Open the build page</a></p>
+        </div>
+
+        <form id="checkout-form" class="build-form" novalidate>
+          <label>
+            Waitlist code
+            <input type="text" id="code" name="code" autocomplete="off" spellcheck="false" required minlength="20" maxlength="48">
+          </label>
+
+          <div class="amount-block">
+            <label>
+              Starting amount
+              <span class="amount-input">
+                <span aria-hidden="true">$</span>
+                <input type="number" id="starting_amount_usd" name="starting_amount_usd" inputmode="decimal" min="1" step="0.01" value="1">
+              </span>
+            </label>
+            <p class="amount-help">Want your coin to be more attractive? Start with a higher amount.</p>
+            <p class="amount-min">$1 minimum</p>
+          </div>
+
+          <div class="fee-line" id="fee-line">
+            <p class="fee-price">$1.34</p>
+            <p class="fee-label">Founding creator fee, includes processing.</p>
+          </div>
+
+          <p id="checkout-status" class="form-status" role="status"></p>
+          <button class="btn btn-gold" type="submit" id="pay-btn">Pay and get your key</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Covenchain · <em>People agree. Physics seals it.</em></p>
+      <p>Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.</p>
+    </div>
+    <div class="wrap footer-ownership">
+      <p class="tv-wordmark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 20" width="168" height="20" role="img" aria-labelledby="tvWordmarkTitle" focusable="false">
+          <title id="tvWordmarkTitle">TensorVerse</title>
+          <defs>
+            <linearGradient id="tvWordmarkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#00f9fd"/>
+              <stop offset="0.52" stop-color="#8537fd"/>
+              <stop offset="1" stop-color="#fa01f6"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="15.5" fill="url(#tvWordmarkGrad)">TensorVerse</text>
+        </svg>
+      </p>
+      <p>Powered by TensorVerse</p>
+      <p>Covenchain™ and Project Covenant™ are trademarks of TensorVerse</p>
+      <p>© 2025–2026 TensorVerse. All rights reserved.</p>
+    </div>
+    <div class="wrap footer-legal">
+      <p>Covenchain is not a commissioned notary and doesn’t give legal, tax or financial advice. Nothing here is an offer to sell, or a solicitation to buy, any security, token or coin, and nothing here promises price, value or return. The founding creator fee is a one-time setup fee paid to Covenchain on the web. There is no buy or sell flow for coins on this site, in the app or in the MCP. Covenchain doesn’t hold keys or funds and isn’t a broker, exchange or money transmitter.</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

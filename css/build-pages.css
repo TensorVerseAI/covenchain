@@ -1,0 +1,70 @@
+/* Checkout, build, and coin pages */
+.build-card {
+  max-width: 36rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+.build-form {
+  display: grid;
+  gap: 1rem;
+}
+.build-form label,
+.build-card label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--cream, #f4f1ea);
+}
+.build-form .opt { color: var(--cream-mute, #8b8ea3); font-weight: 400; font-size: 0.85em; }
+.build-form input,
+.build-form textarea,
+.build-form select,
+.build-card textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  background: rgba(255,255,255,0.04);
+  color: inherit;
+  font: inherit;
+}
+.build-form input:focus,
+.build-form textarea:focus,
+.build-form select:focus {
+  outline: 2px solid var(--gold, #d4b562);
+  outline-offset: 1px;
+}
+.amount-block { display: grid; gap: 0.45rem; }
+.amount-input {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.35rem;
+}
+.amount-input input { font-size: 1.35rem; max-width: 12rem; }
+.amount-help { margin: 0; font-weight: 500; }
+.amount-min { margin: 0; color: var(--cream-mute, #8b8ea3); font-size: 0.95rem; }
+.fee-line { margin-top: 0.4rem; }
+.fee-price { font-size: 1.8rem; margin: 0; font-weight: 700; }
+.fee-label { margin: 0.15rem 0 0; color: var(--cream-mute, #8b8ea3); }
+.form-status { min-height: 1.4em; margin: 0; }
+.form-status.is-err { color: #f3d5c4; }
+.form-status.is-ok { color: var(--gold-2, #e6d08a); }
+.status-panel { display: grid; gap: 0.75rem; }
+.code-block {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(244, 241, 234, 0.12);
+}
+.check { display: flex !important; align-items: center; gap: 0.5rem; font-weight: 500; }
+.check input { width: auto; }
+.ticker { letter-spacing: 0.06em; color: var(--gold, #d4b562); font-weight: 700; }
+.starting-amount { color: var(--cream-mute, #8b8ea3); }
+#coin-icon { border-radius: 1rem; object-fit: cover; background: rgba(255,255,255,0.04); }
+#coin-links { padding-left: 1.1rem; }
+@media (max-width: 640px) {
+  .amount-input input { max-width: 100%; }
+}

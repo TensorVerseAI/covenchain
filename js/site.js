@@ -106,14 +106,13 @@
 })();
 
 
-/* Early-access waitlist. Posts to the covenant-sharelink worker when that
-   endpoint is live; otherwise shows a short "opening soon" note. */
+/* Early-access waitlist. Posts to the Covenchain ledger waitlist API. */
 (function () {
   var form = document.querySelector("#waitlistForm");
   if (!form) return;
   var status = document.querySelector("#waitlistStatus");
-  var endpoint = "https://go.covenchain.xyz/waitlist";
-  var soon = "Opening soon. The waitlist isn’t taking sign-ups just yet. Please check back shortly.";
+  var endpoint = "https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/waitlist";
+  var soon = "Sorry, that didn’t go through. Please try again in a moment.";
 
   function say(msg, kind) {
     if (!status) return;
@@ -160,7 +159,7 @@
       return res.json().catch(function () { return { ok: true }; });
     }).then(function (body) {
       if (!body || body.ok !== true) throw new Error("not-live");
-      say("Thanks. You’re on the list. We’ll only email you about Covenchain launch news.");
+      say("Thanks. You’re on the list. Check your email to make your coin.");
       form.reset();
       showJoined();
     }).catch(function () {
