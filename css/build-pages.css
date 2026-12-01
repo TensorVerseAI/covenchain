@@ -62,7 +62,13 @@
 .check { display: flex !important; align-items: center; gap: 0.5rem; font-weight: 500; }
 .check input { width: auto; }
 .ticker { letter-spacing: 0.06em; color: var(--gold, #d4b562); font-weight: 700; }
-.starting-amount { color: var(--cream-mute, #8b8ea3); }
+.starting-amount {
+  color: var(--gold, #00f9fd);
+  font-weight: 600;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.35rem 0 0.7rem;
+}
 #coin-icon { border-radius: 1rem; object-fit: cover; background: rgba(255,255,255,0.04); }
 #coin-links { padding-left: 1.1rem; }
 @media (max-width: 640px) {

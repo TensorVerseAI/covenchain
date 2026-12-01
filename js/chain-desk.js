@@ -1,52 +1,10 @@
-/* Covenchain — discover, guided create-a-coin, and wallet connect.
-   No custody. No on-site buy. No invented market numbers. */
+/* Covenchain — guided create-a-coin walkthrough and wallet connect.
+   The public site does not list coins. No sample coins. No invented market numbers. No custody. No on-site buy. */
 (function () {
   "use strict";
 
-  var PROFILES = "https://api.dexscreener.com/token-profiles/latest/v1";
-  var BOOSTS = "https://api.dexscreener.com/token-boosts/top/v1";
-  var TOKEN_META = "https://api.dexscreener.com/tokens/v1/solana/";
-  var TIMEOUT_MS = 8000;
-  var FORBIDDEN = ["priceUsd", "fdv", "liquidity", "volume", "marketCap", "priceNative", "priceChange", "txns"];
-
-  var EXAMPLE_COINS = [
-    {
-      id: "example-moonbotz",
-      name: "MoonBotz",
-      symbol: "",
-      tagline: "Example Covenchain coin. Click through and the MoonBotz site would be its home, once that site is up.",
-      iconUrl: "",
-      links: [{ label: "MoonBotz site", url: "", kind: "home", pending: true }],
-      source: "example",
-      badge: "Labeled example",
-      example: true
-    }
-  ];
-
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-
-  function stripForbidden(obj) {
-    if (!obj || typeof obj !== "object") return obj;
-    FORBIDDEN.forEach(function (k) { if (k in obj) delete obj[k]; });
-    return obj;
-  }
-
-  function fetchJson(url) {
-    var ctrl = new AbortController();
-    var t = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
-    return fetch(url, { signal: ctrl.signal, cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    }).finally(function () { clearTimeout(t); });
-  }
-
-  function iconSrc(icon) {
-    if (!icon) return "";
-    if (/^https?:\/\//i.test(icon)) return icon;
-    return "https://cdn.dexscreener.com/cms/images/" + encodeURIComponent(icon) +
-      "?width=64&height=64&fit=crop&quality=95&format=auto";
-  }
 
   function linkLabel(link) {
     if (link.label) return link.label;
@@ -74,165 +32,12 @@
     return id.slice(0, 4) + "…" + id.slice(-4);
   }
 
-  function nameFromProfile(p) {
-    var desc = (p.description || "").trim();
-    var symbol = "";
-    var name = "";
-    if (desc) {
-      symbol = (desc.split(/\s+/)[0] || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 8).toUpperCase();
-      name = desc.split(/[.!\n]/)[0].trim().slice(0, 48) || desc.slice(0, 48);
-    }
-    if (!name) name = "Solana token " + shortAddr(p.tokenAddress || "");
-    return { name: name, symbol: symbol, tagline: desc || "Solana coin via DexScreener. Not on Covenchain yet." };
-  }
-
-  function mapDex(profiles, boosts) {
-    var list = Array.isArray(profiles) ? profiles : [];
-    var boostList = Array.isArray(boosts) ? boosts : [];
-    var boostOrder = boostList
-      .filter(function (b) { return b.chainId === "solana" && b.tokenAddress; })
-      .map(function (b) { return b.tokenAddress; });
-    var boosted = {};
-    boostOrder.forEach(function (addr, i) { boosted[addr] = i; });
-
-    var coins = list.filter(function (p) { return p.chainId === "solana" && p.tokenAddress; }).map(function (p) {
-      var meta = nameFromProfile(p);
-      var links = (p.links || []).filter(function (l) { return l && l.url; }).map(function (l) {
-        return { label: linkLabel(l), url: l.url, kind: (l.type || "page") };
-      });
-      if (p.url) links.unshift({ label: "DexScreener", url: p.url, kind: "venue" });
-      var coin = {
-        id: p.tokenAddress,
-        name: meta.name,
-        symbol: meta.symbol,
-        tagline: meta.tagline,
-        iconUrl: iconSrc(p.icon),
-        links: links,
-        source: "dexscreener",
-        badge: "Solana · DexScreener · not on Covenchain yet",
-        example: false,
-        venueUrl: p.url || "",
-        boosted: Object.prototype.hasOwnProperty.call(boosted, p.tokenAddress)
-      };
-      return stripForbidden(coin);
-    });
-
-    coins.sort(function (a, b) {
-      var am = a.boosted ? 0 : 1;
-      var bm = b.boosted ? 0 : 1;
-      if (am !== bm) return am - bm;
-      return a.name.localeCompare(b.name);
-    });
-    return coins;
-  }
-
-  function enrichNames(coins) {
-    var need = coins.filter(function (c) { return !c.example; }).slice(0, 18);
-    if (!need.length) return Promise.resolve(coins);
-    return Promise.all(need.map(function (coin) {
-      return fetchJson(TOKEN_META + encodeURIComponent(coin.id)).then(function (data) {
-        var row = Array.isArray(data) ? data[0] : data;
-        var base = row && row.baseToken;
-        if (base && (base.name || base.symbol)) {
-          if (base.name) coin.name = String(base.name).slice(0, 48);
-          if (base.symbol) coin.symbol = String(base.symbol).slice(0, 12);
-        }
-      }).catch(function () { /* keep description fallback */ });
-    })).then(function () { return coins; });
-  }
-
-  /* —— Discover —— */
-  var discoverState = { solana: [], status: "loading", error: false };
-
-  function coinIconHtml(coin) {
-    if (coin.iconUrl) {
-      return '<img class="coin-card-icon" src="' + escapeAttr(coin.iconUrl) + '" alt="" width="48" height="48">';
-    }
-    var letters = (coin.symbol || coin.name || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "?";
-    return '<div class="coin-card-fallback" aria-hidden="true">' + escapeHtml(letters) + "</div>";
-  }
-
   function escapeHtml(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
   function escapeAttr(s) { return escapeHtml(s); }
-
-  function renderCoinCard(coin) {
-    var same = coin.symbol && coin.name && coin.symbol.toLowerCase() === coin.name.toLowerCase();
-    var sym = (coin.symbol && !same) ? '<span class="coin-sym">' + escapeHtml(coin.symbol) + "</span>" : "";
-    var badgeClass = coin.example ? "is-example" : "is-live";
-    return (
-      '<button type="button" class="coin-card" data-coin-id="' + escapeAttr(coin.id) + '">' +
-        coinIconHtml(coin) +
-        '<div class="coin-card-body">' +
-          "<h3>" + escapeHtml(coin.name) + sym + "</h3>" +
-          "<p>" + escapeHtml(coin.tagline) + "</p>" +
-          '<span class="coin-badge ' + badgeClass + '">' + escapeHtml(coin.badge) + "</span>" +
-        "</div>" +
-      "</button>"
-    );
-  }
-
-  function allCoins() {
-    return EXAMPLE_COINS.concat(discoverState.solana || []);
-  }
-
-  function findCoin(id) {
-    var list = allCoins();
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
-    return null;
-  }
-
-  function renderDiscover() {
-    var status = $("#discoverStatus");
-    var covenGrid = $("#discoverCovenGrid");
-    var solGrid = $("#discoverSolGrid");
-    var solWrap = $("#discoverSolGroup");
-    if (covenGrid) {
-      covenGrid.innerHTML = EXAMPLE_COINS.map(renderCoinCard).join("");
-    }
-    if (status) {
-      status.className = "discover-status";
-      if (discoverState.status === "loading") {
-        status.textContent = "Loading live Solana coins from DexScreener…";
-      } else if (discoverState.error) {
-        status.classList.add("is-fallback");
-        status.textContent = "Couldn’t load live Solana coins. Showing labeled example data only — no live market figures.";
-      } else {
-        status.classList.add("is-live");
-        status.textContent = "Live Solana coins via DexScreener. These are not on Covenchain yet. No prices are shown here.";
-      }
-    }
-    if (solGrid && solWrap) {
-      if (discoverState.solana.length) {
-        solWrap.hidden = false;
-        solGrid.innerHTML = discoverState.solana.map(renderCoinCard).join("");
-      } else if (discoverState.status !== "loading") {
-        solWrap.hidden = true;
-        solGrid.innerHTML = "";
-      }
-    }
-  }
-
-  function loadDiscover() {
-    renderDiscover();
-    return Promise.all([fetchJson(PROFILES), fetchJson(BOOSTS)]).then(function (pair) {
-      var coins = mapDex(pair[0], pair[1]);
-      return enrichNames(coins).then(function (enriched) {
-        discoverState.solana = enriched;
-        discoverState.status = "live";
-        discoverState.error = false;
-        renderDiscover();
-      });
-    }).catch(function () {
-      discoverState.solana = [];
-      discoverState.status = "fallback";
-      discoverState.error = true;
-      renderDiscover();
-    });
-  }
 
   /* —— Page strip —— */
   function pageStripHtml(links) {
@@ -315,61 +120,6 @@
     walletState.address = "";
     walletState.providerName = "";
     renderWallet();
-  }
-
-  function openHandoff(coin) {
-    var dialog = $("#buyHandoff");
-    if (!dialog || !coin) return;
-    $("#handoffTitle").textContent = coin.example ? (coin.name + " is a labeled example") : ("Buy " + coin.name + " in your own wallet");
-    var body = $("#handoffBody");
-    var actions = $("#handoffActions");
-    if (coin.example) {
-      body.innerHTML = "<p>This is a labeled example. There’s nothing to buy here. Any purchase will happen in your own wallet or on a venue you choose. Covenchain never holds your keys or your money.</p>";
-      actions.innerHTML = '<button type="button" class="btn btn-ghost" data-close-handoff>Close</button>';
-    } else {
-      body.innerHTML = "<p>Covenchain doesn’t sell coins, and this site has no buy button. If you want to buy this Solana coin, do it in your own wallet or on a venue you choose — DexScreener is one place people already use. Covenchain never holds your keys or your money.</p>";
-      var bits = '<button type="button" class="btn btn-ghost" data-close-handoff>Close</button>';
-      if (coin.venueUrl) {
-        bits += '<a class="btn btn-gold" href="' + escapeAttr(coin.venueUrl) + '" target="_blank" rel="noopener noreferrer">Open DexScreener</a>';
-      }
-      actions.innerHTML = bits;
-    }
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-  }
-
-  function openCoin(coin) {
-    var dialog = $("#coinDetail");
-    if (!dialog || !coin) return;
-    var home = (coin.links || []).filter(function (l) { return l.kind === "home" || l.kind === "venue" || l.url; });
-    // Put a pending home first for examples; venue/pages after.
-    $("#coinDetailTitle").textContent = coin.name + (coin.symbol ? " · " + coin.symbol : "");
-    $("#coinDetailBody").innerHTML =
-      "<p>" + escapeHtml(coin.tagline) + "</p>" +
-      '<p><span class="coin-badge ' + (coin.example ? "is-example" : "is-live") + '">' + escapeHtml(coin.badge) + "</span></p>" +
-      pageStripHtml(coin.links) +
-      (coin.example
-        ? "<p>When the MoonBotz site is up, this card will take you there.</p>"
-        : "<p>Hashtags and linked pages on Covenchain coins help them show up in trending. This Solana listing is from DexScreener, not from Covenchain.</p>");
-    var actions = $("#coinDetailActions");
-    var bits = '<button type="button" class="btn btn-ghost" data-close-detail>Close</button>';
-    if (coin.example) {
-      bits += '<button type="button" class="btn btn-gold" data-handoff-id="' + escapeAttr(coin.id) + '">Buy in your wallet</button>';
-    } else {
-      bits += '<button type="button" class="btn btn-gold" data-handoff-id="' + escapeAttr(coin.id) + '">Buy in your wallet</button>';
-      if (coin.venueUrl) {
-        bits += '<a class="btn btn-ghost" href="' + escapeAttr(coin.venueUrl) + '" target="_blank" rel="noopener noreferrer">Open venue</a>';
-      }
-    }
-    actions.innerHTML = bits;
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-  }
-
-  function closeDialog(el) {
-    if (!el) return;
-    if (typeof el.close === "function") el.close();
-    else el.removeAttribute("open");
   }
 
   /* —— Create-a-coin wizard —— */
@@ -656,32 +406,6 @@
     showStep(start, false);
   }
 
-  function bindDiscover() {
-    var desk = $("#discover");
-    if (desk) {
-      desk.addEventListener("click", function (e) {
-        var card = e.target.closest("[data-coin-id]");
-        if (!card) return;
-        var coin = findCoin(card.getAttribute("data-coin-id"));
-        if (coin) openCoin(coin);
-      });
-    }
-    document.addEventListener("click", function (e) {
-      if (e.target.closest("[data-close-detail]")) { e.preventDefault(); closeDialog($("#coinDetail")); }
-      if (e.target.closest("[data-close-handoff]")) { e.preventDefault(); closeDialog($("#buyHandoff")); }
-      var handoff = e.target.closest("[data-handoff-id]");
-      if (handoff) {
-        e.preventDefault();
-        closeDialog($("#coinDetail"));
-        openHandoff(findCoin(handoff.getAttribute("data-handoff-id")));
-      }
-    });
-    ["coinDetail", "buyHandoff"].forEach(function (id) {
-      var d = $("#" + id);
-      if (d) d.addEventListener("click", function (e) { if (e.target === d) closeDialog(d); });
-    });
-  }
-
   function bindWallet() {
     var connectBtn = $("#walletConnectBtn");
     var disconnectBtn = $("#walletDisconnectBtn");
@@ -690,10 +414,8 @@
     renderWallet();
   }
 
-  if ($("#discover") || $("#create-coin") || $("#connect-wallet")) {
-    bindDiscover();
+  if ($("#create-coin") || $("#connect-wallet")) {
     bindCreate();
     bindWallet();
-    if ($("#discover")) loadDiscover();
   }
 })();

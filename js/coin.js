@@ -21,12 +21,14 @@
       document.getElementById("coin-name").textContent = data.name || "Coin";
       document.getElementById("coin-tagline").textContent = data.tagline || data.description || "";
       document.getElementById("coin-ticker").textContent = data.symbol ? "$" + data.symbol : "";
-      const start = data.starting_amount_usd;
+      const start = data.starting_amount_usd != null ? data.starting_amount_usd : data.startingAmountUsd;
       if (start != null && start !== "") {
-        const el = document.getElementById("starting-amount");
         const n = Number(start);
-        el.hidden = false;
-        el.textContent = "Starting amount: $" + (Number.isFinite(n) ? n.toFixed(2) : start);
+        if (Number.isFinite(n)) {
+          const el = document.getElementById("starting-amount");
+          el.hidden = false;
+          el.textContent = "Starting amount: $" + n.toFixed(2);
+        }
       }
       document.getElementById("coin-story").textContent = data.story || "";
       if (data.iconUrl) {

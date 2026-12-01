@@ -137,6 +137,30 @@
 .coin-badge.is-example { color: var(--gold); border-color: rgba(0, 249, 253, 0.35); }
 .coin-badge.is-live { color: var(--cream-dim); }
 
+.coin-card-body .coin-funded {
+  margin: 0.2rem 0 0;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.coin-empty {
+  margin: 0.4rem 0 0;
+  padding: 1.6rem 1.1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--ink-3);
+  text-align: center;
+}
+.coin-empty p {
+  margin: 0;
+  color: var(--cream-dim);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+
 /* Horizontal strip of linked pages */
 .page-strip {
   max-width: 100%;

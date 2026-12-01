@@ -46,7 +46,7 @@
       </button>
       <nav class="site-nav" id="site-nav">
         <a href="index.html#you-get">What you get</a>
-        <a href="index.html#discover">Discover</a>
+        <a href="index.html#discover">The app</a>
         <a href="index.html#create-coin">Create a coin</a>
         <a href="index.html#connect-wallet">Connect wallet</a>
         <a href="index.html#how">How it works</a>
@@ -97,7 +97,7 @@
           <div class="cta-row reveal">
             <a class="btn btn-gold" href="#you-get">See what you get <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="walkthrough.html">8-step walkthrough</a>
-            <a class="btn btn-ghost" href="#discover">Discover coins</a>
+            <a class="btn btn-ghost" href="#discover">Get the app</a>
             <a class="btn btn-ghost" href="#create-coin">Create a coin</a>
             <a class="btn btn-ghost" href="#waitlist">Get in early</a>
           </div>
@@ -156,31 +156,16 @@
 <section class="section subject" id="discover">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">Discover</p>
-          <h2>See what’s on the chain, and what’s trending.</h2>
-          <p class="subject-benefit">Look up coins, see what’s getting attention, then open a coin’s home page — or start one of your own.</p>
+          <p class="eyebrow">The app</p>
+          <h2>Get the app to see and make coins.</h2>
+          <p class="subject-benefit">This site is the front door: the story, the waitlist, and paying for founder setup. Seeing coins, making coins, and using them happens in the Covenchain app.</p>
         </header>
-        <p class="chain-note reveal">Covenchain is for people who want to make their own stuff on the chain and get found, and for people who want to look up coins, connect a wallet, and trade in that wallet. Buying does not happen on this site. Any purchase happens in your own wallet, or on a venue you choose. Covenchain never holds your keys or your money.</p>
-        <p class="chain-note reveal">On Covenchain, a coin’s hashtag and the pages linked to it help it show up in trending. Live Solana listings below come from DexScreener so you can see what’s already out there. They are not Covenchain coins, and we don’t show prices or other market figures here.</p>
-        <p class="discover-status" id="discoverStatus" role="status">Loading live Solana coins from DexScreener…</p>
-
-        <div class="discover-group reveal" id="discoverCovenGroup">
-          <h3>On Covenchain</h3>
-          <p class="group-lead">Example coins, clearly labeled. They don’t carry market numbers, and there’s nothing to buy here.</p>
-          <div class="coin-grid" id="discoverCovenGrid"></div>
-        </div>
-
-        <div class="discover-group reveal" id="discoverSolGroup">
-          <h3>Trending on Solana</h3>
-          <p class="group-lead">Live listings via DexScreener, not on Covenchain yet. Boosted tokens are listed first when DexScreener marks them that way. Click a coin to see its pages, then buy only in your own wallet or venue.</p>
-          <div class="coin-grid" id="discoverSolGrid"></div>
-        </div>
-
+        <p class="chain-note reveal">The app isn’t in the stores yet. Join the waitlist and we’ll tell you when it’s ready to download. There is no coin listing on this site, and nothing to buy here.</p>
         <div class="cta-row center reveal">
-          <a class="btn btn-gold" href="#create-coin">Create a coin</a>
-          <a class="btn btn-ghost" href="#connect-wallet">Connect wallet</a>
+          <a class="btn btn-gold" href="#app">See the app</a>
+          <a class="btn btn-ghost" href="#waitlist">Join the waitlist</a>
         </div>
-        <p class="subject-signoff reveal">Find it. Open its home. Trade where you already sign.</p>
+        <p class="subject-signoff reveal">Get the app for coins. This site stays the front door.</p>
       </div>
     </section>
 
@@ -313,11 +298,11 @@
             <div class="create-fields">
               <label>
                 Coin name
-                <input type="text" id="coinName" name="coinName" maxlength="48" autocomplete="off" placeholder="Harbor Light">
+                <input type="text" id="coinName" name="coinName" maxlength="48" autocomplete="off" placeholder="Your coin name">
               </label>
               <label>
                 Ticker <span class="opt">(optional)</span>
-                <input type="text" id="coinTicker" name="coinTicker" maxlength="12" autocomplete="off" placeholder="HARBOR">
+                <input type="text" id="coinTicker" name="coinTicker" maxlength="12" autocomplete="off" placeholder="TICKER">
               </label>
             </div>
             <p class="create-error" role="status"></p>
@@ -358,7 +343,7 @@
             <div class="create-fields">
               <label>
                 Hashtag
-                <input type="text" id="coinHashtag" name="coinHashtag" maxlength="48" autocomplete="off" placeholder="#HarborLight">
+                <input type="text" id="coinHashtag" name="coinHashtag" maxlength="48" autocomplete="off" placeholder="#YourCoin">
               </label>
             </div>
             <p class="create-error" role="status"></p>
@@ -482,7 +467,7 @@
           <h2>Connect your wallet. Keep the keys.</h2>
           <p class="subject-benefit">Look up a coin, connect the wallet you already use, and buy or sell only in that wallet or on a venue you choose.</p>
         </header>
-        <p class="chain-note reveal">There is no buy button on this site. Covenchain records deals. It doesn’t hold your money or your keys, and it isn’t where you check out. If you want to buy a coin you found in Discover, we’ll hand you off to your own wallet or to a venue like DexScreener.</p>
+        <p class="chain-note reveal">There is no buy button on this site. Covenchain records deals. It doesn’t hold your money or your keys, and it isn’t where you check out.</p>
 
         <div class="wallet-panel reveal">
           <h3>Your wallet</h3>
@@ -490,7 +475,7 @@
           <div class="wallet-actions">
             <button type="button" class="btn btn-gold" id="walletConnectBtn">Connect wallet</button>
             <button type="button" class="btn btn-ghost" id="walletDisconnectBtn" hidden>Disconnect</button>
-            <a class="btn btn-ghost" href="#discover">Discover coins</a>
+            <a class="btn btn-ghost" href="#discover">Get the app</a>
           </div>
         </div>
         <p class="subject-signoff reveal">You sign. You hold. We never take the keys.</p>
@@ -968,20 +953,6 @@
       <p>Covenchain is not a commissioned notary and doesn’t give legal, tax or financial advice. Nothing here is an offer to sell, or a solicitation to buy, any security, token or coin, and nothing here promises price, value or return. The founding creator fee is a one-time setup fee paid to Covenchain on the web. There is no buy or sell flow for coins on this site, in the app or in the MCP. Covenchain doesn’t hold keys or funds and isn’t a broker, exchange or money transmitter. IBM, AWS, Phantom, Pump.fun, Kraken, Coinbase, Bitget, KuCoin, MEXC, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named only to describe compatibility. Covenchain isn’t affiliated with or endorsed by any of them.</p>
     </div>
   </footer>
-  <dialog class="handoff" id="coinDetail" aria-labelledby="coinDetailTitle">
-    <div class="handoff-inner">
-      <h3 id="coinDetailTitle">Coin</h3>
-      <div id="coinDetailBody"></div>
-      <div class="handoff-actions" id="coinDetailActions"></div>
-    </div>
-  </dialog>
-  <dialog class="handoff" id="buyHandoff" aria-labelledby="handoffTitle">
-    <div class="handoff-inner">
-      <h3 id="handoffTitle">Buy in your own wallet</h3>
-      <div id="handoffBody"></div>
-      <div class="handoff-actions" id="handoffActions"></div>
-    </div>
-  </dialog>
 
   <script src="js/site.js"></script>
   <script src="js/chain-desk.js"></script>
