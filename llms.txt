@@ -20,7 +20,7 @@ Taglines: People agree. Physics seals it. True Web3. Quantum.
 
 Covenant’s consensus is a quantum stamp plus a 100% verifier gate. Deals seal only after every verifier’s fingerprint matches. Then qubits target the batch fingerprint and decohere. No key is created. Software can lie about what it did; it can’t fake a physical event, and the stamp is one.
 
-The ledger is held across multiple independent mirrors, with no single point of failure. Every device on the network can write into the chain. Phones, computers and MCP clients are all devices. Phones are low-level verifiers, not validators. A phone you already own earns a per-deal cut when it’s picked to check a deal and does the work: zero capital in, no server to buy. To run a verifier, you pay a COV fee, and that fee gets used up.
+The ledger is held across multiple independent mirrors, with no single point of failure. Every device on the network can write into the chain. Phones, computers and MCP clients are all devices. Phones are low-level verifiers, not validators. Your phone earns for staying connected and handling small validations as a low-level verifier. A phone you already own is enough: zero capital in, no server to buy. When it’s picked to check a deal, it does the work and takes a per-deal cut. To run a verifier, you pay a COV fee, and that fee gets used up.
 
 ## Coins and fees
 
@@ -28,7 +28,7 @@ COV is the native coin, separate from the unlimited user-created coins people ca
 
 ## How people make money on Covenchain
 
-Phones earn by running as low-level verifiers: when a deal needs checking, your phone is picked, does the check and takes a per-deal cut of the 1% chain fee. Beyond that, results on Covenchain come the way they do on any crypto chain: from your strategy. Get into the right coins that others are getting into, do your research, stay consistent, and get out at the right time. We’re confident Covenchain holds up against every other chain.
+Your phone earns for staying connected and handling small validations as a low-level verifier: when a deal needs checking, your phone is picked, it does the check and takes a per-deal cut of the 1% chain fee. Beyond that, results on Covenchain come the way they do on any crypto chain: from your strategy. Get into the right coins that others are getting into, do your research, stay consistent, and get out at the right time. We’re confident Covenchain holds up against every other chain.
 
 ## Is Covenchain legit?
 

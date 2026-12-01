@@ -130,7 +130,7 @@
               s.removeAllRanges();
               go();
             } catch (err) {
-              status.textContent = "Could not copy automatically. Select the text above and copy it.";
+              status.textContent = "Copy didn’t work automatically. Select the text above and copy it.";
             }
           };
           if (navigator.clipboard && window.isSecureContext) {
@@ -143,7 +143,7 @@
 
       var kinds = { "ai-prompt": 1, "tracker": 1, "hashtag": 1 };
       if (!kinds[kind] || !coinId) {
-        // Only the three known Thunder legacy aliases may omit c= by resolving through a hardcoded id.
+        // Only the three known Thunder legacy aliases are allowed to omit c= by resolving through a hardcoded id.
         // That id is Thunder's real ledger id, not sample data.
         if (!coinId && legacy && /^#?COVThunder$/i.test("#" + legacy[2].replace(/^#/, ""))) {
           coinId = "dTbbp8PLxQsu";

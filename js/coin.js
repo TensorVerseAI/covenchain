@@ -68,7 +68,7 @@
       body.hidden = false;
     })
     .catch(() => {
-      statusEl.textContent = "Could not load this coin.";
+      statusEl.textContent = "This coin didn’t load.";
       statusEl.classList.add("is-err");
     });
 })();

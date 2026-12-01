@@ -73,13 +73,13 @@
         return;
       }
       if (!res.ok || !body.url) {
-        setStatus(body.error || "Could not start checkout.", true);
+        setStatus(body.error || "Checkout didn’t start.", true);
         btn.disabled = false;
         return;
       }
       location.href = body.url;
     } catch (err) {
-      setStatus("Could not start checkout.", true);
+      setStatus("Checkout didn’t start.", true);
       btn.disabled = false;
     }
   });

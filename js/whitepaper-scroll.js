@@ -581,7 +581,7 @@
         const mock = $("#halfMock");
         const happy = $("#halfHappy");
         mock?.classList.add("is-on");
-        if (happy) happy.innerHTML = "<strong>Split across whoever verified.</strong> Half a percent on every trade, in and out. You earn just for being connected.";
+        if (happy) happy.innerHTML = "<strong>Split across whoever verified.</strong> Half a percent on every trade, in and out. Your phone earns for staying connected and handling small validations as a low-level verifier.";
       });
     }
 

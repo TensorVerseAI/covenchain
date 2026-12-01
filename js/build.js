@@ -60,7 +60,7 @@
     try {
       const signed = await api("/coins/upload-url", { contentType: file.type, contentLength: file.size });
       if (!signed.ok) {
-        setStatus(coinStatus, signed.data.error || "Could not upload picture.", true);
+        setStatus(coinStatus, signed.data.error || "The picture didn’t upload.", true);
         return;
       }
       const form = new FormData();
@@ -69,13 +69,13 @@
       form.append("file", file);
       const put = await fetch(signed.data.url, { method: "POST", body: form });
       if (!put.ok) {
-        setStatus(coinStatus, "Could not upload picture.", true);
+        setStatus(coinStatus, "The picture didn’t upload.", true);
         return;
       }
       imageKey = signed.data.key;
       setStatus(coinStatus, "Picture added.");
     } catch (err) {
-      setStatus(coinStatus, "Could not upload picture.", true);
+      setStatus(coinStatus, "The picture didn’t upload.", true);
     }
   });
 
@@ -110,7 +110,7 @@
       return;
     }
     if (!got.ok) {
-      setStatus(coinStatus, got.data.error || "Could not create the coin.", true);
+      setStatus(coinStatus, got.data.error || "The coin didn’t get created.", true);
       return;
     }
     coinForm.hidden = true;
