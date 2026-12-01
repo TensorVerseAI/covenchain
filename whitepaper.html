@@ -65,11 +65,14 @@
           <a href="whitepaper.html#build">Builders</a>
           <a href="whitepaper.html#own-pump">Whole chain</a>
           <a href="whitepaper.html#house">The house</a>
+          <a href="whitepaper.html#costs">Costs</a>
           <a href="whitepaper.html#angles">Angles</a>
           <a href="whitepaper.html#proof">Proof</a>
+          <a href="whitepaper.html#architecture">Architecture</a>
           <a href="whitepaper.html#medium">Medium</a>
           <a href="whitepaper.html#rules">Deal rules</a>
           <a href="whitepaper.html#deep">Deep</a>
+          <a href="whitepaper.html#status">Status</a>
           <a href="whitepaper.html#terms-explainer">Terms</a>
           <a href="whitepaper.html#closing">Closing</a>
           </div>
@@ -112,12 +115,17 @@
           <figcaption>— Covenchain creators</figcaption>
         </figure>
         <div class="subject-reinforce">
-          <p>Every device that runs the app or the MCP can hold its own copy. If the main servers go dark, new deals pause, but the record you already have isn’t erased.</p>
+          <p>Every device that runs the app or the MCP can hold its own copy. After every batch seals, the updated copy goes out to more than one place, so no single machine holds the record.</p>
           <p>That’s the simple idea: a ledger with a fingerprint on every step, light enough to carry with you.</p>
         </div>
-        <p>Every record carries a fingerprint of the one before it, so nobody can quietly change, reorder or remove a record. Every app and every MCP client keeps its own small copy of the chain. If the main servers go dark, new deals pause, but nothing is erased.</p>
+        <p>Every record carries a fingerprint of the one before it, so nobody can quietly change, reorder or remove a record. Every app and every MCP client keeps its own small copy of the chain, and an always-on mirror keeps one more. There’s no single point of failure for the record.</p>
         <p>Every person on the network carries less than two kilobytes and becomes part of the verification itself. That’s the copy you keep, small enough for a phone. There’s more in <a href="#two-kb">Under two kilobytes</a>.</p>
         <p class="subject-signoff">A small copy. A chain you can check.</p>
+
+        <h2>Your device goes first</h2>
+        <p class="subject-benefit">The phone or computer that starts a deal is its first witness. Everything after it has to match what it saw.</p>
+        <p>Your device’s fingerprint of the deal is the seed. AWS puts deals in order and batches them. The quantum stamp witnesses the batch. Phones carry the copies. But the source of truth starts on your device, saying “this is what I agreed to.”</p>
+        <p class="subject-signoff">Your device says what you agreed.</p>
 
         <h2>Matchers check each deal</h2>
         <p class="subject-benefit">A deal only moves if every matcher that checked it says yes.</p>
@@ -132,12 +140,13 @@
           <figcaption>— Covenchain creators</figcaption>
         </figure>
         <p>Every matcher has to say yes. If even one says no, the deal stops.</p>
+        <p>Matchers are spawned fresh for each deal, so nobody can line up their own machines ahead of time. There’s no waiting room where a deal sits and can be swapped. It seals, or it doesn’t happen.</p>
         <p class="subject-signoff">Every yes, or it doesn’t go.</p>
 
         <h2>A quantum stamp</h2>
         <p class="subject-benefit">Batches of records are sealed by a quantum stamp you can look at, not just take on faith.</p>
         <div class="subject-reinforce">
-          <p>The stamp seals what’s already there. It doesn’t create coins. If the stamp is late, the order of records is still safe.</p>
+          <p>The stamp seals what’s already there. It doesn’t create coins. The chain proves the order. The stamp proves the witness was physical.</p>
         </div>
         <p>Entries are grouped into batches, and each batch is sealed by a quantum stamp: a quantum test on IBM hardware. The stamp seals what’s already there. It doesn’t create coins.</p>
         <figure class="creator-quote creator-quote-pull reveal">
@@ -146,7 +155,7 @@
           </blockquote>
           <figcaption>— Covenchain creators</figcaption>
         </figure>
-        <p>If the stamp is late, the order of records is still safe.</p>
+        <p>The stamp certifies that a batch of sealed fingerprints went through a real entanglement test at a real moment. It doesn’t judge whether a deal is fair. It proves physics witnessed it.</p>
         <p>A quantum computer sits between every agreement and the record of it, and this ensures that faking it is not an option. The stamp that already ran on IBM hardware is in <a href="#proof">Proof it ran</a>.</p>
         <p class="subject-signoff">The stamp seals it. You can check it.</p>
 
@@ -171,9 +180,9 @@
           </blockquote>
           <figcaption>— Covenchain creators</figcaption>
         </figure>
-        <p>The quantum stamp is what makes that possible. It does the job that other chains need a big validator setup for. Matcher fees pay for work, not for holding anything, and nothing here promises anyone will make money.</p>
+        <p>The quantum stamp is what makes that possible. Your device sets the terms, every matcher has to match, the chain keeps order and the stamp witnesses each batch, so there’s no staked validator setup to pay for. Matcher fees pay for work, not for holding anything, and nothing here promises anyone will make money.</p>
         </div>
-        <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the consensus.</p>
+        <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the witness.</p>
         <p class="subject-signoff">The fee follows the work, not a company.</p>
 
         <h2>COV, the gas token</h2>
@@ -339,13 +348,13 @@
           <div class="mocks">
             <div class="mock" id="stampMock">
               <h3>From agreement to record</h3>
-              <p>Click through a deal. A quantum computer sits in the middle. The record is written only once the stamp has passed.</p>
+              <p>Click through a deal. Your device fixes what was agreed. A quantum computer witnesses the batch. The record is written only once the stamp has passed, then copied out.</p>
               <div class="flow-steps" role="list">
-                <div class="flow-step on" data-stamp-step="0" role="listitem">1. People agree</div>
+                <div class="flow-step on" data-stamp-step="0" role="listitem">1. Your device attests</div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
-                <div class="flow-step" data-stamp-step="1" role="listitem">2. Quantum stamp</div>
+                <div class="flow-step" data-stamp-step="1" role="listitem">2. Quantum stamp witnesses</div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
-                <div class="flow-step" data-stamp-step="2" role="listitem">3. The record</div>
+                <div class="flow-step" data-stamp-step="2" role="listitem">3. The record, on many copies</div>
               </div>
               <button class="ack-btn" type="button" id="stampGo">Seal the record</button>
               <div class="mock-happy" id="stampHappy" role="status"></div>
@@ -365,9 +374,10 @@
             <figcaption>— Covenchain creators</figcaption>
           </figure>
           <div class="subject-reinforce">
-            <p>Physics is the consensus: the classical chain keeps order, people on the network check each deal, and the quantum stamp seals the batch. The 1% chain fee can go to whoever did the checking, not to a company. That pay is for work, and earnings are not guaranteed.</p>
+            <p>Physics is the witness: your device says what you agreed, the classical chain keeps order, low-level verifiers on the network match each deal, and the quantum stamp seals the batch. The 1% chain fee can go to whoever did the checking, not to a company. That pay is for work, and earnings are not guaranteed.</p>
           </div>
-          <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the consensus. The classical chain keeps order, people on the network check each deal, and the quantum stamp seals the batch. There’s no stake vote to pay for.</p>
+          <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the witness. Your device says what you agreed, the classical chain keeps order, people on the network match each deal, and the quantum stamp seals the batch. There’s no stake vote to pay for.</p>
+          <p>The phones on the network are low-level verifiers, not validators. They don’t decide what goes in the chain. They hold full copies, spread the record across places and times, and check that the seals match. They prove presence and distribution, not honesty. A matcher can’t tell a person from a script. It only sees whether the seals match. That’s why the stamp, not a vote, seals the batch.</p>
           <div class="mocks">
             <div class="mock" id="physicsMock">
               <h3>What keeps the lights on</h3>
@@ -393,7 +403,7 @@
           <div class="subject-reinforce">
             <p>That’s the point of keeping the record light: a phone can hold it, and you can be part of verification without a warehouse of machines.</p>
           </div>
-          <p>Every person on the network carries less than two kilobytes and becomes part of the verification itself. That’s the whole copy you need to help check a deal — small enough for a phone.</p>
+          <p>Every person on the network carries less than two kilobytes and becomes part of the verification itself. That’s the whole copy you need to help check a deal — small enough for a phone. Your phone is a low-level verifier: it holds the full chain copy and shows up when a deal needs it.</p>
           <figure class="creator-quote creator-quote-pull reveal">
             <blockquote>
               <p>Small enough for a phone, and you’re still part of the check.</p>
@@ -597,6 +607,51 @@
       </div>
     </section>
 
+    <section class="wp-chap" id="costs">
+      <div class="wrap">
+        <p class="wp-kicker">Costs</p>
+        <h2>No node layer to pay for, so the verifiers get paid</h2>
+        <p class="subject-benefit">Deleting the node layer saves money. Those savings pay the verifiers. That payout is what lets regular people in.</p>
+        <div class="subject-reinforce">
+          <p>Three separate stories about the same idea: the phone you already own, a side-by-side example, and a side note. Each one stands on its own.</p>
+        </div>
+
+        <article class="explain-block" id="cost-phone">
+          <p class="wp-kicker">Story · The phone you already own</p>
+          <h2>Earn with a phone, not a server</h2>
+          <p>Some chains make you buy a five-figure dedicated server just to earn pennies, and even then the rewards flow to stake pools, not the person running the box. Covenant lets you earn with a phone you already own. Zero capital in, an actual per-deal cut out.</p>
+          <p>Your phone is a low-level verifier. When it’s picked as a matcher for a deal and shows up, it shares that deal’s chain fee. Earnings are not guaranteed; see <a href="#terms-explainer">Plain-words terms</a>.</p>
+          <p class="subject-signoff">A phone in your pocket, not a server in a rack.</p>
+        </article>
+
+        <article class="explain-block" id="cost-compare">
+          <p class="wp-kicker">Story · A side-by-side example</p>
+          <h2>The same $1M a day, through both systems</h2>
+          <p><strong>This is an example, not a projection or a promise.</strong> The numbers are picked to show how the fee math works. Earnings are not guaranteed; see <a href="#terms-explainer">Plain-words terms</a>.</p>
+          <p>Say $1M a day in trades flows through each system.</p>
+          <ul>
+            <li><strong>Some chains.</strong> Validators split the fees, but each one already burned $50–100K a year just staying alive. The individual operator nets very little, and phone users get nothing.</li>
+            <li><strong>Covenant.</strong> The 1% chain fee to verifiers is $10K a day, split across the active pool. With 500 phones online and picked evenly, that’s $20 a day per phone, with zero capital in.</li>
+          </ul>
+          <p>The other chain’s operator needs the machine just to break even. Ours doesn’t need one.</p>
+          <h3>What a validator costs on some chains</h3>
+          <dl class="facts">
+            <dt>Total per year</dt><dd>About $62K–$128K</dd>
+            <dt>Protocol vote fees</dt><dd>About $50K a year</dd>
+            <dt>Bare-metal hosting</dt><dd>About $9–17K a year</dd>
+            <dt>Also required</dt><dd>A testnet node, plus 15–30 hours a month of DevOps labor</dd>
+            <dt>Power draw</dt><dd>425–650 W, around the clock</dd>
+          </dl>
+          <p class="subject-signoff">No machine to pay off before the first cut.</p>
+        </article>
+
+        <aside class="callout" id="cost-zero">
+          <strong>Story · Side note, technically true</strong>
+          Some chains pay phone users zero. Covenant pays a nonzero per-deal cut. Any nonzero number divided by zero is infinite.
+        </aside>
+      </div>
+    </section>
+
     <section class="wp-chap" id="angles">
       <div class="wrap">
         <p class="wp-kicker">Five angles</p>
@@ -633,6 +688,7 @@
         </div>
         <p>On November 25, 2026, Penny ran the official Covenchain CHSH ceremony on IBM Quantum. One job. It passed above the classical limit. The timestamp on the ledger is a local stub (OpenTimestamps anchoring coming).</p>
         <p>That run is the quantum computer sitting between the agreement and the record. People agreed. Physics sealed it.</p>
+        <p>What it certifies: a specific set of sealed fingerprints went through a real entanglement test at a real moment, and the score is recorded so anyone can re-derive it. Software can lie about what it did. It can’t produce a Bell score of 2.630 on real IBM hardware without the physical interaction happening. The stamp doesn’t say a deal is fair or that anyone is honest. It says physics was the witness.</p>
         <div class="gauge-wrap">
           <svg class="bell-gauge" id="bellGauge" viewBox="0 0 320 200" role="img" aria-labelledby="bellTitle bellDesc">
             <title id="bellTitle">CHSH score 2.630 versus the classical limit of 2</title>
@@ -680,12 +736,67 @@
         </div>
         <p>Correlators: E[0,0]=0.610, E[0,2]=−0.690, E[2,0]=0.700, E[2,2]=0.630. The raw IBM bit-order counts are in the downloadable witness record, next to these ingested counts.</p>
         <h3>How the v1-freshness seed is derived</h3>
-        <p>The official ceremony repo is tagged <code>v1-freshness</code>. The seed for a run is derived with HKDF. Each run writes a sidecar that is hashed and chained to the previous reveal sidecar, so a later stamp can show it came after the last one. The seed material itself is not published.</p>
+        <p>The official ceremony repo is tagged <code>v1-freshness</code>. The seed for a run is derived with HKDF, which stops anyone from pre-computing a run or cherry-picking a good IBM Quantum job. Each run writes a sidecar that is hashed and chained to the previous reveal sidecar, so a later stamp can show it came after the last one. The seed material itself is not published.</p>
         <p class="dl-row"><a href="records/official_qpu_chsh_witness.json" download>Download the witness JSON</a></p>
         <p>The file is the official public witness (schema covenant-witness-2). It has no keys, salts or seed material. The SHA-256 of the file is <code>af471aafdc7a43708bc3147808554a5312e46961c7ee91f87b5cc427c8a3f3ee</code>.</p>
         <p>Covenchain isn’t affiliated with or endorsed by IBM.</p>
         <p class="subject-signoff">The stamp already ran. Look at it.</p>
 
+      </div>
+    </section>
+
+    <section class="wp-chap" id="architecture">
+      <div class="wrap">
+        <p class="wp-kicker">Architecture</p>
+        <h2>How a deal becomes a record</h2>
+        <p class="subject-benefit">Five steps, and each one has one job. The source of truth starts on the device that made the deal.</p>
+        <div class="subject-reinforce">
+          <p>The write path doesn’t start at a server. It starts at your device saying “this is what I agreed to.” AWS orders and batches. The quantum stamp witnesses. The phones distribute.</p>
+        </div>
+        <ol>
+          <li><strong>Your device attests.</strong> The phone or computer that starts a deal is its first attestor. Its fingerprint of the deal is the seed everything downstream has to match.</li>
+          <li><strong>Every matcher matches.</strong> Matchers are spawned fresh for the deal. Every one of them has to say yes. One no kills the deal.</li>
+          <li><strong>AWS orders and batches.</strong> Matched deals are put in order and grouped into a batch. There’s no open pending pool. A deal seals, or it doesn’t happen.</li>
+          <li><strong>The quantum stamp witnesses.</strong> The batch of sealed fingerprints goes through a real entanglement test on IBM hardware, and the score is recorded.</li>
+          <li><strong>The copies spread out.</strong> The updated chain goes to phones, MCP clients and an always-on mirror, so no single machine holds the record.</li>
+        </ol>
+        <p class="subject-signoff">Your device says what you agreed. Everything after it has to match.</p>
+
+        <h2>Origin attestation</h2>
+        <p>The device that originates a trade is the first attestor. It computes the deal’s fingerprint from the terms the user agreed to, and that fingerprint is the seed every later step must match: the matchers, the batch, the stamp and every copy. AWS doesn’t decide what the deal says. It orders and batches what the origin device already fixed.</p>
+
+        <h2>Low-level verifiers, not validators</h2>
+        <p>Phones on Covenchain are low-level verifiers. They don’t decide what goes in the chain. The quantum stamp does. Each phone holds a full chain copy, under two kilobytes, and gives the record geographic and temporal spread for its timestamps. When a phone is spawned as a matcher and shows up, it shares the chain fee, half a percent in and half a percent out, for that work.</p>
+        <p>Verifiers prove presence and distribution, not honesty. A matcher can’t tell a real person from a script. It only sees whether the seals match. That’s why we call them low-level verifiers and not validators.</p>
+
+        <h2>No mempool, no replace-by-fee</h2>
+        <p>There is no open pending pool where a transaction sits waiting to be swapped. A deal is seal-or-nothing. If someone tries to swap a recipient before sealing, the fingerprint no longer matches what the origin device attested, the 100% matcher rule catches the mismatch, and the re-consent flow makes both parties review the changed terms. The two-click re-agree, with the diff in front of you, is the escrow protection. The full rules are in <a href="#rules">Deal rules</a>.</p>
+
+        <h2>Ephemeral matchers</h2>
+        <p>Matchers are spawned at deal inception. Their count, timing and placement are randomized from the prior quantum seed, so nobody can pre-position machines they control. The pool is a moving target. Deals that fail go to a side batch with its own seed, never the main one.</p>
+
+        <h2>What the stamp certifies, and what it doesn’t</h2>
+        <p>The stamp certifies that a specific set of sealed fingerprints went through a real entanglement test at a real moment. The score is recorded so anyone can re-derive it later. It does not say a deal is fair or that the parties are honest.</p>
+        <p>Software can lie about what it did. It can’t produce a Bell score of 2.630 on real IBM hardware, like the ibm_kingston run on November 25, 2026, without the physical interaction happening. The chain proves order and continuity. The stamp proves the witness was physical.</p>
+
+        <h2>Never measured into a key</h2>
+        <p>In a Covenant stamp, the quantum state is never measured into a key. It’s left to decohere on its own. The only output is the timestamped ledger entry certifying that the ceremony happened. Quantum Burn is the sole decoherence event.</p>
+
+        <h2>Where the record lives</h2>
+        <p>After each batch seals, the MCP pushes the updated chain copy to more than one place:</p>
+        <ul>
+          <li><strong>Sensai</strong>, an always-on local mirror running in Docker over Tailscale.</li>
+          <li><strong>Every MCP client that was online</strong>, plus the phones holding their own copies.</li>
+          <li><strong>A GCP free-tier storage copy</strong>, which is parked for later and not active now.</li>
+        </ul>
+        <p>That’s no single point of failure for the record. Today the cloud write path is the one writer. Once phone and MCP submission is built, it becomes one writer among many. That’s the remaining build item, and it’s in <a href="#status">Status</a>.</p>
+
+        <h2>Wallet scope boundary</h2>
+        <p>Covenchain isn’t security software for your computer. If someone’s machine is hacked, that’s outside our perimeter. Users sign with their own wallets. We never hold keys or funds. There’s no buy button and no custody.</p>
+
+        <h2>Seed chaining with HKDF</h2>
+        <p>Each stamp run’s freshness seed is derived with HKDF and chained to the previous run’s reveal sidecar. That stops anyone from pre-computing a run or cherry-picking a good IBM Quantum job, and it lets a later stamp show it came after the last one.</p>
+        <p class="subject-signoff">Device first. Every matcher. Physics as the witness. Copies everywhere.</p>
       </div>
     </section>
 
@@ -703,7 +814,7 @@
         <div class="subject-reinforce">
           <p>That’s the whole split. Order on one side, a seal you can check on the other. The sections after this get more technical, on purpose, and they keep the paper’s original wording.</p>
         </div>
-        <p>The classical chain keeps order. The quantum stamp seals batches of that chain. Covenchain starts when a deal’s sealed fingerprint arrives and ends when its batch is checked. Wallet signing happens before that, in the user’s own wallet.</p>
+        <p>The classical chain keeps order. The quantum stamp seals batches of that chain. Covenchain starts when the origin device’s sealed fingerprint arrives and ends when its batch is checked and copied out. Wallet signing happens before that, in the user’s own wallet.</p>
         <p class="subject-signoff">Order, then a seal. Two halves, one record.</p>
 
         <h2>Hash-chained ledger with copies on every device</h2>
@@ -714,11 +825,11 @@
           </blockquote>
           <figcaption>— Covenchain creators</figcaption>
         </figure>
-        <p>The app and each MCP client carry a full copy, less than two kilobytes in size. If the cloud write path is down, writes pause and the copies stay whole.</p>
+        <p>The app and each MCP client carry a full copy, less than two kilobytes in size. Today the cloud write path is the one writer. If it’s down, new writes pause and every copy stays whole. Once phone and MCP submission is built, the cloud becomes one writer among many.</p>
         <p>Every person on the network carries less than two kilobytes and becomes part of the verification itself.</p>
 
         <h2>Matchers check each deal</h2>
-        <p>Matchers check each deal and sign a verdict with a single-use key. That key is recorded in the batch. The deal is not matched unless every one of those matchers says yes.</p>
+        <p>Matchers are spawned fresh for each deal. They check it and sign a verdict with a single-use key. That key is recorded in the batch. The deal is not matched unless every one of those matchers says yes.</p>
         <figure class="creator-quote creator-quote-pull reveal">
           <blockquote>
             <p>No majority. No “good enough.” Every yes, or it stops.</p>
@@ -728,7 +839,7 @@
         <p>There is no majority vote and no “good enough” quorum.</p>
 
         <h2>The quantum stamp</h2>
-        <p>Entries are grouped into batches, and each batch is sealed by a quantum stamp. The stamp is a Bell test on IBM quantum hardware, and a run passes only above the classical limit. The stamp seals the pile. It doesn’t mint anything, so a delay changes nothing about order. Batch size is just the pile waiting for a seal. How big a pile gets, or how long it waits, is an operations choice, not something this paper spells out as a limit.</p>
+        <p>Entries are grouped into batches, and each batch is sealed by a quantum stamp. The stamp is a Bell test on IBM quantum hardware, and a run passes only above the classical limit. The stamp seals the pile. It doesn’t mint anything. A deal is seal-or-nothing: nothing waits in an open pool where it could be swapped. Batch size is just the pile of matched deals waiting for a seal. How big a pile gets, or how long it waits, is an operations choice, not something this paper spells out as a limit.</p>
         <p>A quantum computer sits between every agreement and the record of it. The official run is in <a href="#proof">Proof it ran</a>.</p>
 
         <h2>Fees, with a worked example</h2>
@@ -736,8 +847,8 @@
         <p>For a 1,000 COV deal verified by 5 people, the chain’s round-trip fee is 10 COV (5 COV in and 5 COV out), split across the five, so each gets 2 COV. If the builder also sets a fee on top, that amount is separate and is set by them. Fees are a charge for the service. They aren’t tied to any coin’s price or value.</p>
 
         <h2>Users do the work, so users get the chain fee</h2>
-        <p>On other systems, users pay fees that fund validators, and those validators get paid for staking. On Covenchain, the users who pay fees are also the users who run matchers, through the app or the MCP. The 1% chain fee (half a percent in and half a percent out) goes to whoever actually verified the deal. It doesn’t go to a company. That split works because the quantum layer replaces the consensus overhead other chains need validators for. There’s no stake vote to pay for, just verification work. Matcher fees are pay for that work. They aren’t a return on anything, they aren’t guaranteed, and they aren’t tied to any coin’s price.</p>
-        <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the consensus.</p>
+        <p>On other systems, users pay fees that fund validators, and those validators get paid for staking. On Covenchain, the users who pay fees are also the users who run matchers, through the app or the MCP. The 1% chain fee (half a percent in and half a percent out) goes to whoever actually verified the deal. It doesn’t go to a company. That split works because there’s no stake vote to run: the origin device sets the terms, every matcher has to match, the chain keeps order and the stamp witnesses each batch. The fee pays for verification work. Matcher fees are pay for that work. They aren’t a return on anything, they aren’t guaranteed, and they aren’t tied to any coin’s price.</p>
+        <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the witness.</p>
 
         <h2>COV</h2>
         <p>COV is the genesis gas token. It pays fees, launches coins and runs matchers. It has 18 decimals and a floating price, and it is not a stablecoin. The Quantum Burn address (q-burn) is a separate, one-way burn mechanism. It isn’t part of COV.</p>
@@ -767,11 +878,12 @@
         <div class="subject-reinforce">
           <p>If even one says no, the deal is killed. The rules below are the paper’s full version of that idea, including what happens when a price drifts and when people re-agree.</p>
         </div>
-        <p>All matchers spawned for a deal have to return a yes. If even one says no, the deal is killed. Somebody trying to cheat would have to get past all of them, not most of them.</p>
+        <p>All matchers spawned for a deal have to return a yes. If even one says no, the deal is killed. Somebody trying to cheat would have to get past all of them, not most of them. It’s our strongest anti-fraud rule.</p>
         <p class="subject-signoff">All yes, or it stops.</p>
 
         <h2>A little room for price, none for the important stuff</h2>
-        <p>Once people have agreed, some numbers can move a little and some can’t. The default bands are 2% for a volatile price and 1% for a volatile fee. Wallet addresses, contract terms and the other fixed facts of the deal can’t move at all. Bands are set when the deal starts and can’t be quietly widened later. If anything moves past its band, the deal does not slide through. It goes to a re-agree.</p>
+        <p>Once people have agreed, some numbers can move a little and some can’t. The default bands are 2% for a volatile price and 1% for a volatile fee. Wallet addresses, contract terms and the other fixed facts of the deal can’t move at all. Bands are set when the deal starts and can’t be quietly widened later. If anything moves past its band, the deal does not slide through. It goes to a re-agree, and the person who changed it is named on the diff screen.</p>
+        <p>That’s also why there’s no replace-by-fee. If someone tries to swap the recipient before sealing, the fingerprint no longer matches what the origin device attested, a matcher says no, and both sides have to review the changed terms. The two-click re-agree is the escrow protection.</p>
 
         <h2>Two clicks to re-agree, with the diff in front of you</h2>
         <p>The person who showed up first keeps their spot. If the other side is late and a number moved too far, the late person waits. The first person gets a fresh look at the new terms. The warning is specific: it shows what changed (old vs new), who changed it, and that the wait is why they’re seeing it. It never just says “terms updated.”</p>
@@ -815,14 +927,14 @@
         <div class="subject-reinforce">
           <p>The notes below are the technical boundary, kept in the paper’s own words. Signing stays with the user’s wallet. Covenchain doesn’t hold keys or funds.</p>
         </div>
-        <p>Covenchain’s scope runs from deal inception to batch validation. The user’s wallet does all transaction signing.</p>
+        <p>Covenchain’s scope runs from deal inception to the check of its batch. The user’s wallet does all transaction signing.</p>
         <figure class="creator-quote creator-quote-pull reveal">
           <blockquote>
             <p>Signing stays in your wallet. We record the deal.</p>
           </blockquote>
           <figcaption>— Covenchain creators</figcaption>
         </figure>
-        <p>Covenchain only accepts message signatures (EIP-712, EIP-4361, EIP-1271/6492, SIWS, CAIP-122) and never transaction or permit signatures. A compromised origin device is outside the model. A receipt proves possession of a fingerprint at a time, not authorship.</p>
+        <p>Covenchain only accepts message signatures (EIP-712, EIP-4361, EIP-1271/6492, SIWS, CAIP-122) and never transaction or permit signatures. Covenchain isn’t security software for your computer. A compromised origin device is outside our perimeter. We never hold keys or funds, there’s no buy button, and there’s no custody. A receipt proves possession of a fingerprint at a time, not authorship.</p>
         <p class="subject-signoff">We record the deal. You hold the keys.</p>
 
         <h2>Ledger entries</h2>
@@ -835,20 +947,20 @@
         </ul>
 
         <h2>Chain copies and availability</h2>
-        <p>Each client holds a full chain copy and verifies it on sync. Copies are compared against each other. Losing the cloud write path halts new appends but can’t rewrite history, because any honest copy exposes a fork. Off-site backups are kept separately. Every person on the network carries less than two kilobytes and becomes part of the verification itself.</p>
+        <p>Each client holds a full chain copy and verifies it on sync. Copies are compared against each other. Losing the cloud write path halts new appends but can’t rewrite history, because any honest copy exposes a fork. After each batch seals, the MCP pushes the updated copy to the Sensai mirror (Docker over Tailscale) and to every MCP client that was online. A GCP free-tier storage copy is parked for later and not active now. Today the cloud is the one writer. Phone and MCP submission, so it becomes one writer among many, is the remaining build item. Every person on the network carries less than two kilobytes and becomes part of the verification itself.</p>
 
         <h2>Matchers</h2>
-        <p>Matchers verify each deal. Each matcher recomputes the fingerprints and signs its verdict with a single-use key. The public key goes into the batch record, and that key is never used again. The chain fee — half a percent in and half a percent out, 1% for the round trip — is split evenly among the matchers whose verdicts are recorded for it. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. A deal moves to matched only if every spawned matcher returns yes. There is no quorum and no majority. A band failure is not an automatic kill: it opens a re-agree. An integrity no — a bad open, a fingerprint mismatch, a changed commitment, a policy mismatch or a matcher that times out — kills the deal.</p>
+        <p>Matchers are low-level verifiers. They’re spawned at deal inception with a randomized count, timing and placement derived from the prior quantum seed, so nobody can pre-position machines in the pool. Deals that fail go to a side batch with its own seed, never the main one. Each matcher recomputes the fingerprints, checks them against the origin device’s fingerprint, and signs its verdict with a single-use key. The public key goes into the batch record, and that key is never used again. The chain fee — half a percent in and half a percent out, 1% for the round trip — is split evenly among the matchers whose verdicts are recorded for it. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. A deal moves to matched only if every spawned matcher returns yes. There is no quorum and no majority. A band failure is not an automatic kill: it opens a re-agree. An integrity no — a bad open, a fingerprint mismatch, a changed commitment, a policy mismatch or a matcher that times out — kills the deal.</p>
 
         <h2>Drift bands and two-click re-agree</h2>
         <p>Default bands are 2% relative for a volatile price and 1% relative for a volatile fee. Stable terms (wallet address, chain id, contract text, counterparty) have a band of zero: they must be byte-identical. Deviation is <code>|new − ref| / |ref|</code>, computed in fixed-point decimal strings. Bands are fixed at inception; their policy id is part of the commitment-set digest, so a band can’t be widened mid-deal. A party may tighten a band. Loosening a default has to be shown to both parties before the first commitment.</p>
         <p>If a later submission is out of band, the first party keeps priority. The app shows a specific diff (old vs new, who changed it, and the wait). Click 1 logs that the first party viewed the diff. Click 2 is a signed acknowledgment of a fixed ack text, bound to the digest of that diff, and that acknowledgment is what the next round’s commitment set, witness entry and reveal point back to. A fresh matcher set is spawned for the new round. The late side can’t sneak in a stale or rigged price, because matchers check their number against what the first person agreed to and against a live outside price.</p>
 
         <h2>Why the fee split works without validators</h2>
-        <p>On other systems, ordering and finality come from a validator set, and fees fund validators who are paid for staking. On Covenchain, the classical chain keeps order, matchers verify each deal and the quantum stamp seals the batch, so there’s no staking consensus to run. That frees the 1% chain fee (half a percent in and half a percent out) to go to the clients that did the verification, and those clients are the same users who pay fees. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. A matcher is paid per verified deal, for work recorded under its single-use key. Holding COV or any coin doesn’t pay anything. This is a description of the fee rules, not a promise of earnings or returns.</p>
+        <p>On other systems, ordering and finality come from a validator set, and fees fund validators who are paid for staking. On Covenchain, the origin device attests, matchers match each deal, the classical chain keeps order and the quantum stamp witnesses the batch, so there’s no staking vote to run. That frees the 1% chain fee (half a percent in and half a percent out) to go to the clients that did the verification, and those clients are the same users who pay fees. It doesn’t go to a company. Builders and creators set their own fee on top, any amount they want. A matcher is paid per verified deal, for work recorded under its single-use key. Holding COV or any coin doesn’t pay anything. This is a description of the fee rules, not a promise of earnings or returns.</p>
 
         <h2>Quantum stamp</h2>
-        <p>The stamp is a batch Bell test on IBM quantum hardware, and a run passes only above the classical limit. Entries are grouped into batches, and each batch is sealed by a quantum stamp. The batch’s Merkle root is bound to the stamp. The stamp seals and doesn’t mint, so a late stamp only delays sealing. Covenchain isn’t affiliated with or endorsed by IBM. The official CHSH run that already completed is in <a href="#proof">Proof it ran</a>.</p>
+        <p>The stamp is a batch Bell test on IBM quantum hardware, and a run passes only above the classical limit. Entries are grouped into batches, and each batch is sealed by a quantum stamp. The batch’s Merkle root is bound to the stamp. The stamp seals and doesn’t mint. It certifies that this set of sealed fingerprints went through a real entanglement test at a real moment, and records the score for re-derivation. It doesn’t certify that a deal is fair. The state is never measured into a key and is left to decohere on its own. Each run’s HKDF freshness seed is chained to the previous run’s reveal sidecar, so runs can’t be pre-computed or cherry-picked. Covenchain isn’t affiliated with or endorsed by IBM. The official CHSH run that already completed is in <a href="#proof">Proof it ran</a>.</p>
 
         <h2>COV parameters</h2>
         <ul>
@@ -870,12 +982,43 @@
         <p>A coin page stores soft links (URLs) and displays the linked content. The content stays where it lives. An ownership flag with proof pulls a link pending review. Front-page order is computed from attention signals (activity, unique visitors and time on page), with no editorial input.</p>
 
         <h2>Clients</h2>
-        <p>The app and the MCP call the same backend with the same rules. The MCP is a thin pipe between clients and the cloud service. ChatGPT, Claude, Muse, Codex, anything you use to build: you select what you want. No API keys to hunt down, nothing to configure. The AI handoff is a URL redirect that carries the coin’s context as a query parameter into the user’s own ChatGPT or Claude session, with no API call and no shared account.</p>
+        <p>The app and the MCP call the same backend with the same rules. Today the MCP is the pipe between clients and the cloud service. The MCP spine build adds QVault key serving, Black Box Engine routing, the ephemeral matcher role, backup pushes after each seal, and affiliate plumbing for connectors. ChatGPT, Claude, Muse, Codex, anything you use to build: you select what you want. No API keys to hunt down, nothing to configure. The AI handoff is a URL redirect that carries the coin’s context as a query parameter into the user’s own ChatGPT or Claude session, with no API call and no shared account.</p>
 
         <div class="callout">
           <strong>Out of scope</strong>
-          Custody, transaction signing, order routing and device security. There’s no buy or sell flow in the app or the MCP.
+          Custody, transaction signing, order routing and the security of a user’s own device. There’s no buy or sell flow in the app or the MCP.
         </div>
+      </div>
+    </section>
+    <section class="wp-chap" id="status">
+      <div class="wrap">
+        <p class="wp-kicker">Status</p>
+        <h2>Working now, and in development</h2>
+        <p class="subject-benefit">Nothing here is hidden. The working parts are working, and the build items are named.</p>
+        <h3>Working now</h3>
+        <ul>
+          <li><strong>The IBM run.</strong> Job <code>dc3th2lhdvas73boi770</code> on ibm_kingston, November 25, 2026. CHSH S = 2.630, above the classical limit of 2. It’s in <a href="#proof">Proof it ran</a>.</li>
+          <li><strong>The MCP package.</strong> One line, <code>npx covenchain</code>, in your own IDE.</li>
+          <li><strong>The site.</strong> covenchain.xyz, with founder coins live.</li>
+        </ul>
+        <h3>In development</h3>
+        <table class="diff-table">
+          <thead><tr><th>Item</th><th>Today</th><th>Next</th></tr></thead>
+          <tbody>
+            <tr><td>Timestamp anchoring</td><td>Local stub on the ledger</td><td>OpenTimestamps anchoring</td></tr>
+            <tr><td>COV supply and distribution</td><td>Not set yet</td><td>Published before any launch</td></tr>
+            <tr><td>Phone and MCP write path</td><td>The cloud is the only writer</td><td>Phones and MCP clients submit too, so the cloud is one writer among many</td></tr>
+            <tr><td>Trading engine</td><td>None. Users trade in their own external wallets</td><td>In development</td></tr>
+            <tr><td>GCP backup copy</td><td>Parked, not active</td><td>Later</td></tr>
+          </tbody>
+        </table>
+        <h3>Build order</h3>
+        <ol>
+          <li><strong>The MCP spine.</strong> QVault key serving, Black Box Engine routing, the ephemeral matcher role, backup pushes after each seal, and affiliate plumbing for connectors.</li>
+          <li><strong>The live chain on AWS</strong>, with Sensai as its always-on mirror.</li>
+          <li><strong>Phone and MCP write-path submission</strong>, so the cloud isn’t the only writer.</li>
+        </ol>
+        <p class="subject-signoff">Built parts, shown. Build items, named.</p>
       </div>
     </section>
     <section class="wp-chap" id="terms-explainer">
@@ -887,15 +1030,18 @@
           <p>Founder coins are live on Covenchain now. The full network rolls out next. When a full Terms of Service is published, it will sit with this paper, not in place of it.</p>
         </div>
         <p>This note explains the lines you’ve already read and does not change them. A full Terms of Service will sit with this paper as the network grows.</p>
-        <p>Earnings are not guaranteed. Being connected alone pays nothing. A matcher that checks a deal can share that deal’s chain fee. That is pay for the checking work, not a return. Holding COV pays nothing.</p>
+        <p>Earnings are not guaranteed. Being connected means your device is on the network as a low-level verifier. When it’s spawned as a matcher for a deal and shows up, it shares that deal’s chain fee. That is pay for showing up and matching, not a return. Holding COV pays nothing.</p>
         <p>Memecoins are risky. Most people who trade them lose money. Prices can swing fast and go to zero. You can lose everything you put in.</p>
         <p>Your wallet stays yours. Covenchain never holds your keys or your funds. There is no buy button on this site, in the app, or in the MCP. Any trade happens only in your own wallet or on a venue you choose, and you sign it there.</p>
         <p>The chain fee is half a percent when a deal goes in and half a percent when it goes out, so 1% for the round trip. That fee is paid to the matchers who checked the deal, for that work. Builders and creators set their own fees on top, shown before you sign. When they sell coins, they are the sellers, not Covenchain. Some links on this site are referral links. The Covenchain team may earn a referral fee if you sign up. That fee has nothing to do with any coin’s value.</p>
         <p>Rankings show attention, such as activity, visitors, and time on page, not value. A high rank is not a recommendation.</p>
-        <p>A quantum stamp is a record of a run on a quantum computer that seals a batch of records. It helps show if a record was later faked or changed. It does not prove that a coin is valuable, legitimate, or safe, or that a deal is fair.</p>
+        <p>A quantum stamp certifies that a batch of sealed fingerprints went through a real entanglement test at a real moment. It helps show if a record was later faked or changed. It does not prove that a coin is valuable, legitimate, or safe, or that a deal is fair.</p>
         <h3>What we mean when we say…</h3>
         <ul>
-          <li><strong>“You earn just for being connected” and “they get paid for it.”</strong> Being connected alone pays nothing. Only a matcher that checks a deal is paid for that work.</li>
+          <li><strong>“You earn just for being connected” and “they get paid for it.”</strong> Being connected puts your device on the network as a low-level verifier. It’s paid when it’s picked as a matcher for a deal and shows up to match it. How much depends on the deals it verifies, and no amount is guaranteed.</li>
+          <li><strong>“No validators.”</strong> Phones on the network are low-level verifiers. They hold copies and check that seals match. They don’t decide what goes in the chain.</li>
+          <li><strong>“Physics seals it.”</strong> The stamp proves the witness on each batch was physical. The chain proves order. Neither one says a deal is fair.</li>
+          <li><strong>“Covenchain is a whole chain.”</strong> The record is hash-chained and copied to many places. Today the cloud is the one writer. Phone and MCP submission is in development.</li>
           <li><strong>“Pump your own coins” and “be your own pump.”</strong> This means promote your coins openly, under your own name, on your own channels. It does not mean market manipulation. Tricks like pump-and-dump schemes or fake volume are not allowed.</li>
           <li><strong>“Think about what that means in real money.”</strong> This compares fees reported about another site. It is not a forecast of what you will earn or what any coin is worth.</li>
           <li><strong>“Faking it is not an option.”</strong> If someone fakes or changes a record, it shows up when anyone checks it. The stamp does not stop scams or bad deals.</li>

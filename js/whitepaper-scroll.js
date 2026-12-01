@@ -527,10 +527,10 @@
           if (happy) happy.innerHTML = "";
         } else if (step === 1) {
           stamp.classList.add("is-on");
-          if (happy) happy.innerHTML = "<strong>Quantum stamp.</strong> Job dc3th2lhdvas73boi770 on ibm_kingston. CHSH S = 2.630, above the classical limit of 2. PASS.";
+          if (happy) happy.innerHTML = "<strong>Quantum stamp.</strong> Your device’s fingerprint went into the batch. Job dc3th2lhdvas73boi770 on ibm_kingston witnessed it. CHSH S = 2.630, above the classical limit of 2. PASS.";
         } else {
           stamp.classList.add("is-on");
-          if (happy) happy.innerHTML = "<strong>The record is sealed.</strong> A quantum computer sat between the agreement and the record. Faking it is not an option. See <a href=\"#proof\">Proof it ran</a>.";
+          if (happy) happy.innerHTML = "<strong>The record is sealed.</strong> A quantum computer sat between the agreement and the record, and the copy goes out to every mirror. Faking it is not an option. See <a href=\"#proof\">Proof it ran</a>.";
         }
       };
       $("#stampGo")?.addEventListener("click", () => {
