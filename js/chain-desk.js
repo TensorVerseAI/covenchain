@@ -275,9 +275,9 @@
         pageStripHtml(draftLinks()) +
         extras +
         '<div class="soon-banner"><strong>Walkthrough preview</strong>' +
-        "<p>This is a walkthrough of a coin page, not your minted founder coin. Hashtag " +
+        "<p>This is a walkthrough of your coin page, previewed before you mint. Hashtag " +
         (create.hashtag ? escapeHtml(create.hashtag) : "activity") +
-        " and the linked pages will help it show up in trending. To mint your founder coin, join the waitlist and pay the founding creator fee.</p></div>" +
+        " and the linked pages help it show up in trending. To mint your founder coin, join the waitlist and pay the founding creator fee.</p></div>" +
       "</div>";
   }
 
