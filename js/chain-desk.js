@@ -78,7 +78,7 @@
     if (!status) return;
     if (walletState.address) {
       status.innerHTML = "Connected to " + escapeHtml(walletState.providerName || "your connector") +
-        " as <code>" + escapeHtml(shortAddr(walletState.address)) + "</code>. Connectors link from Covenchain to your own exchange account. Your keys stay with you. Covenchain does not offer a wallet, and this site cannot buy or sell for you.";
+        " as <code>" + escapeHtml(shortAddr(walletState.address)) + "</code>. Your keys stay with you. Covenchain does not offer a wallet, and this site cannot buy or sell for you.";
       if (connectBtn) connectBtn.hidden = true;
       if (disconnectBtn) disconnectBtn.hidden = false;
     } else {
