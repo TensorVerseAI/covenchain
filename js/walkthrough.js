@@ -17,7 +17,7 @@
   },
   {
     "kicker": "04  ·  You sign",
-    "title": "You sign. Connectors go through Covenchain.",
+    "title": "You sign. Connectors link from Covenchain to your own exchange account.",
     "body": "Covenchain does not offer a wallet and never holds your keys or funds. You sign, and Covenchain records the deal. People can favorite and watch coins without signing anything."
   },
   {
