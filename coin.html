@@ -71,6 +71,15 @@
           <img id="coin-icon" alt="" width="96" height="96" hidden>
           <p class="ticker" id="coin-ticker"></p>
           <p class="starting-amount" id="starting-amount" hidden></p>
+          <p class="preview-hash" id="coin-hashtag" hidden></p>
+          <div id="coin-share-block" class="coin-share-block" hidden>
+            <p class="hashtag-label">Share text</p>
+            <pre class="hashtag-box" id="coin-share-text"></pre>
+            <p><button type="button" class="btn btn-gold" id="coin-share-copy">Copy share text</button></p>
+            <p class="hashtag-label">Team invite</p>
+            <pre class="hashtag-box" id="coin-team-text"></pre>
+            <p><button type="button" class="btn btn-ghost" id="coin-team-copy">Copy team invite</button></p>
+          </div>
           <div class="story" id="coin-story"></div>
           <div id="coin-posts"></div>
           <p id="coin-live" hidden></p>
@@ -108,6 +117,7 @@
     </div>
   </footer>
   <script src="js/site.js"></script>
+  <script src="js/hashtags.js"></script>
   <script src="js/coin.js"></script>
 </body>
 </html>

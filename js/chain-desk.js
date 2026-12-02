@@ -146,10 +146,42 @@
   };
   var MAX_IMAGES = 6;
 
-  function normalizeHash(raw) {
-    var t = String(raw || "").trim().replace(/^#+/, "");
-    t = t.replace(/\s+/g, "");
-    return t ? "#" + t : "";
+  function signatureHashtag(name) {
+    if (window.CovenchainHashtags && window.CovenchainHashtags.coinHashtag) {
+      return window.CovenchainHashtags.coinHashtag(name);
+    }
+    var slug = String(name || "").split(/[^A-Za-z0-9]+/).filter(Boolean).map(function (part) {
+      if (part === part.toUpperCase() || part === part.toLowerCase()) {
+        return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+      }
+      return part.charAt(0).toUpperCase() + part.slice(1);
+    }).join("").replace(/COV$/i, "");
+    return slug ? "#" + slug + "COV" : "";
+  }
+
+  function shareBits(name, tag) {
+    var H = window.CovenchainHashtags;
+    var url = "https://covenchain.xyz";
+    if (H && H.shareText) {
+      return {
+        share: H.shareText({ name: name, hashtag: tag, url: url }),
+        team: H.teamInviteText({ name: name, hashtag: tag, url: url })
+      };
+    }
+    var line = (tag || "") + "\n#covenchain #covenant #crypto #web3 #blockchain #quantum\n" + url;
+    return { share: line.trim(), team: line.trim() };
+  }
+
+  function syncSignatureHashtag() {
+    var tag = signatureHashtag(create.name);
+    create.hashtag = tag;
+    var field = $("#coinHashtag");
+    if (field) field.value = tag;
+    var bits = shareBits(create.name, tag);
+    var shareEl = $("#hashtagShareText");
+    var teamEl = $("#hashtagTeamText");
+    if (shareEl) shareEl.textContent = tag ? bits.share : "";
+    if (teamEl) teamEl.textContent = tag ? bits.team : "";
   }
 
   function validUrl(value) {
@@ -182,7 +214,7 @@
     if (name) create.name = name.value.trim();
     if (ticker) create.ticker = ticker.value.trim().replace(/^\$/, "").toUpperCase().slice(0, 12);
     if (url) create.homeUrl = url.value.trim();
-    if (tag) create.hashtag = normalizeHash(tag.value);
+    syncSignatureHashtag();
   }
 
   function syncFieldsToDom() {
@@ -193,7 +225,7 @@
     if (name) name.value = create.name;
     if (ticker) ticker.value = create.ticker;
     if (url) url.value = create.homeUrl;
-    if (tag) tag.value = create.hashtag;
+    syncSignatureHashtag();
     $$(".choice-card").forEach(function (btn) {
       btn.classList.toggle("is-on", btn.getAttribute("data-home-kind") === create.homeKind);
     });
@@ -261,6 +293,11 @@
     var title = escapeHtml(create.name || "Untitled coin") +
       (create.ticker ? ' <span class="coin-sym">$' + escapeHtml(create.ticker) + "</span>" : "");
     var tag = create.hashtag ? '<p class="preview-hash">' + escapeHtml(create.hashtag) + "</p>" : "";
+    var bits = shareBits(create.name, create.hashtag);
+    var shareBox = create.hashtag
+      ? '<p class="hashtag-label">Share text</p><pre class="hashtag-box">' + escapeHtml(bits.share) + "</pre>" +
+        '<p class="hashtag-label">Team invite</p><pre class="hashtag-box">' + escapeHtml(bits.team) + "</pre>"
+      : "";
     var extras = "";
     if (create.images.length > 1) {
       extras = '<div class="image-thumbs">' + create.images.map(function (im) {
@@ -270,14 +307,14 @@
     sheet.innerHTML =
       '<div class="preview-hero">' + icon + "<div><h3>" + title + "</h3></div></div>" +
       '<div class="preview-body">' +
-        tag +
+        tag + shareBox +
         "<p>This is a preview of the coin’s page. The primary home sits first in the strip, then any other pages you added.</p>" +
         pageStripHtml(draftLinks()) +
         extras +
         '<div class="soon-banner"><strong>Walkthrough preview</strong>' +
-        "<p>This is a walkthrough of your coin page, previewed before you mint. Hashtag " +
+        "<p>This is a walkthrough of your coin page, previewed before you mint. Signature hashtag " +
         (create.hashtag ? escapeHtml(create.hashtag) : "activity") +
-        " and the linked pages help it show up in trending. To mint your founder coin, join the waitlist and pay the founding creator fee.</p></div>" +
+        " travels with the share text and the team invite, and the linked pages help it show up in trending. To mint your founder coin, join the waitlist and pay the founding creator fee.</p></div>" +
       "</div>";
   }
 
@@ -323,8 +360,8 @@
       create.homeUrl = href;
     }
     if (n === 3) {
-      create.hashtag = normalizeHash(create.hashtag);
-      if (!create.hashtag || create.hashtag.length < 2) return "Add a hashtag. Hashtags help the coin show up in trending.";
+      syncSignatureHashtag();
+      if (!create.hashtag) return "Use a name with letters or numbers so we can build the signature hashtag.";
     }
     return "";
   }

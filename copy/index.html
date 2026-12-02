@@ -21,6 +21,7 @@
     .note { margin-top: 2rem; font-size: .85rem; color:#8b8ea3; }
     a { color:#00f9fd; }
   </style>
+  <script src="/js/hashtags.js"></script>
 </head>
 <body>
   <main>
@@ -57,15 +58,18 @@
       }
 
       function uniqueHashtag(coin) {
+        if (window.CovenchainHashtags && window.CovenchainHashtags.resolveCoinHashtag) {
+          return window.CovenchainHashtags.resolveCoinHashtag(coin);
+        }
         var tags = coin.hashtags || [];
         var name = String(coin.name || "").replace(/\s+/g, "");
-        var i, t, pref;
+        var i, t;
         for (i = 0; i < tags.length; i++) {
           t = String(tags[i] || "");
-          if (/^#COV/i.test(t) && t.toLowerCase() !== "#covenchain") return t;
+          if (/COV$/i.test(t) && t.toLowerCase() !== "#covenchain") return t;
         }
-        if (name) return "#COV" + name;
-        if (coin.symbol) return "#COV" + String(coin.symbol);
+        if (name) return "#" + name + "COV";
+        if (coin.symbol) return "#" + String(coin.symbol) + "COV";
         return "";
       }
 

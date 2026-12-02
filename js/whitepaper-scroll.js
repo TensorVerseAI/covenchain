@@ -472,10 +472,13 @@
     const tagEl = $("#hashTag");
     const boom = $("#hashBoom");
     const tagFor = (raw) => {
-      const s = (raw || "").replace(/[^A-Za-z0-9]/g, "");
-      if (s.length < 2) return "";
-      if (s.length <= 5) return "#" + s.toUpperCase();
-      return "#COV" + s;
+      if (window.CovenchainHashtags && window.CovenchainHashtags.coinHashtag) {
+        return window.CovenchainHashtags.coinHashtag(raw);
+      }
+      const s = (raw || "").replace(/[^A-Za-z0-9]+/g, "");
+      if (!s) return "";
+      const slug = s.replace(/COV$/i, "");
+      return slug ? "#" + slug[0].toUpperCase() + slug.slice(1) + "COV" : "";
     };
     const refresh = () => { tagEl.textContent = tagFor(input.value) || "#…"; };
     input.addEventListener("input", refresh);

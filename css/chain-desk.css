@@ -483,3 +483,36 @@
 }
 .handoff p { color: var(--cream-dim); line-height: 1.55; margin: 0 0 0.7rem; }
 .handoff-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.4rem; }
+
+
+/* Signature hashtag, share text, and team invite */
+.hashtag-label {
+  margin: 1.1rem 0 .4rem;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #00f9fd;
+  font-weight: 700;
+}
+.hashtag-box,
+pre.hashtag-box {
+  margin: 0 0 .75rem;
+  padding: .85rem 1rem;
+  background: #11111a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  color: #fdfdfd;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 14px/1.5 Consolas, "Courier New", monospace;
+}
+#coinHashtag[readonly] {
+  cursor: default;
+  opacity: 1;
+}
+.coin-share-block {
+  margin: 1.25rem 0 1.5rem;
+}
+.coin-share-block .btn {
+  margin: 0 0 .5rem;
+}

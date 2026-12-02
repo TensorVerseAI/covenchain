@@ -8,7 +8,7 @@
   {
     "kicker": "02  ·  Hashtag and share",
     "title": "It gets a hashtag and a share string.",
-    "body": "A 2–5 letter ticker becomes a tag like #COVABC, and a longer name becomes #COV plus the name. Up to 4 aliases are checked for collisions. One tap makes a share string."
+    "body": "Every coin gets a signature hashtag from its name, in one tight word, with COV on the end — Thundr becomes #ThundrCOV. One tap builds share text and a team invite that lead with that tag, then #covenchain #covenant #crypto #web3 #blockchain #quantum."
   },
   {
     "kicker": "03  ·  Promote anywhere",

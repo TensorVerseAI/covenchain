@@ -572,9 +572,9 @@
         <header class="sec-head reveal">
           <p class="eyebrow">Create a coin</p>
           <h2>Build it step by step, then preview the page.</h2>
-          <p class="subject-benefit">Tell us the home page, the hashtag, the images, and the other pages that travel with it.</p>
+          <p class="subject-benefit">Tell us the home page, the images, and the other pages that travel with it. The coin gets its own signature hashtag from the name, with COV on the end.</p>
         </header>
-        <p class="chain-note reveal">The first page you pick is the coin’s fixed home — your website, or a Facebook page first. Other pages sit with it in a scroll strip. The hashtag and those linked pages are what help the coin show up in trending on the chain.</p>
+        <p class="chain-note reveal">The first page you pick is the coin’s fixed home — your website, or a Facebook page first. Other pages sit with it in a scroll strip. The signature hashtag and those linked pages are what help the coin show up in trending on the chain.</p>
         <p class="chain-note reveal">This walkthrough shows how a coin page looks. To mint your own founder coin, join the waitlist and pay the founding creator fee.</p>
 
         <div class="create-wizard reveal" id="createWizard">
@@ -633,14 +633,18 @@
           </div>
 
           <div class="create-panel" data-step="3" hidden>
-            <h3>What’s your hashtag?</h3>
-            <p class="step-lead">This hashtag helps the coin show up in trending on the chain. Pick one people can actually use when they talk about it.</p>
+            <h3>Your signature hashtag.</h3>
+            <p class="step-lead">Every coin gets its own hashtag: the name, in one tight word, with COV on the end. Thundr becomes #ThundrCOV. It fills in from the name you already chose, and it travels with the share text and the team invite.</p>
             <div class="create-fields">
               <label>
-                Hashtag
-                <input type="text" id="coinHashtag" name="coinHashtag" maxlength="48" autocomplete="off" placeholder="#YourCoin">
+                Signature hashtag
+                <input type="text" id="coinHashtag" name="coinHashtag" maxlength="48" autocomplete="off" readonly aria-readonly="true" placeholder="#ThundrCOV">
               </label>
             </div>
+            <p class="hashtag-label">Share text</p>
+            <pre class="hashtag-box" id="hashtagShareText"></pre>
+            <p class="hashtag-label">Team invite</p>
+            <pre class="hashtag-box" id="hashtagTeamText"></pre>
             <p class="create-error" role="status"></p>
             <div class="create-nav">
               <button type="button" class="btn btn-ghost" data-prev-step>Back</button>
@@ -1340,6 +1344,7 @@
   </footer>
 
   <script src="js/site.js"></script>
+  <script src="js/hashtags.js"></script>
   <script src="js/chain-desk.js"></script>
 </body>
 </html>

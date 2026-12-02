@@ -518,18 +518,18 @@
         <p class="subject-signoff">COV runs the chain.</p>
 
         <h2>Coins, hashtags and links</h2>
-        <p class="subject-benefit">You can create a coin, give it a hashtag, and let it live on pages you already have.</p>
+        <p class="subject-benefit">You can create a coin, it gets a signature hashtag, and it lives on pages you already have.</p>
         <div class="subject-reinforce">
           <p>The front page ranks coins by attention, not by anyone’s picks. A coin page can show links from a video, a post, or your own site.</p>
         </div>
-        <p>You can create a coin, give it a hashtag, and favorite or watch coins. A coin page can show links from anywhere, like a video, a post or your own site.</p>
+        <p>You can create a coin, it gets a signature hashtag, and you can favorite or watch coins. A coin page can show links from anywhere, like a video, a post or your own site.</p>
         <figure class="creator-quote creator-quote-pull reveal">
           <blockquote>
             <p>Your coin, your tag, your page.</p>
           </blockquote>
           <figcaption>— Covenchain creators</figcaption>
         </figure>
-        <p>The front page ranks coins by attention, not by anyone’s picks. Tickers of 2–5 letters use the ticker only, like <code>#ABC</code>. Names of 6 or more letters use #COV plus the name, like <code>#COVLantern</code>.</p>
+        <p>The front page ranks coins by attention, not by anyone’s picks. Every coin gets a signature hashtag from its name, in one tight word, with COV on the end, like <code>#ThundrCOV</code>.</p>
         <p>Crypto belongs in the places people already are — in social media and in daily life — not stuck on one chain or one website. That’s what true Web 3 means, and Covenant is built for it. You can launch a coin for anything — a cause, a meme, a product, a person. Attach it to a website, a YouTube video, a TikTok, a Facebook page, a GoDaddy page — anything. Traffic to your page is traffic to your coin, and the system surfaces what’s getting attention to the top of the rankings.</p>
 
         <div class="callout">
@@ -616,10 +616,10 @@
 
           <div class="mock" id="hashFlow">
             <h3>Copy the hashtag, and boom</h3>
-            <p>2–5 letters become a ticker tag. 6 or more get #COV plus the name. Copy it and it’s ready to paste.</p>
+            <p>The coin’s name becomes a signature hashtag with COV on the end. Thundr becomes #ThundrCOV. Copy it and it’s ready to paste.</p>
             <div class="hash-box">
-              <input id="hashName" type="text" value="Lantern" maxlength="32" aria-label="Coin name or ticker">
-              <span id="hashTag" class="mono">#COVLantern</span>
+              <input id="hashName" type="text" value="Thundr" maxlength="32" aria-label="Coin name">
+              <span id="hashTag" class="mono">#ThundrCOV</span>
               <button class="cta-copy" id="hashCopy" type="button">Copy hashtag</button>
             </div>
             <p class="boom" id="hashBoom" role="status"></p>
@@ -1254,8 +1254,7 @@
 
         <h2>Hashtags and aliases</h2>
         <ul>
-          <li>A 2–5 letter ticker gets the ticker only: <code>#ABC</code>.</li>
-          <li>A name of 6 or more letters gets #COV plus the name: <code>#COVLantern</code>.</li>
+          <li>Every coin gets a signature hashtag from its name, with COV on the end: <code>#ThundrCOV</code>.</li>
           <li>Each coin can hold 3–4 aliases, checked for collisions when the coin is minted.</li>
           <li>The registry updates itself at mint with the ticker, the creator link and the launch wallet. Nobody curates it by hand.</li>
         </ul>
@@ -1371,7 +1370,7 @@
 
         <h2>Hashtag registry</h2>
         <ul>
-          <li>Tickers of 2–5 letters map to the ticker only, for example <code>#ABC</code>. Names of 6+ letters map to <code>#COV</code> + name, for example <code>#COVLantern</code>.</li>
+          <li>Every coin gets a signature hashtag from its name, with COV on the end, for example <code>#ThundrCOV</code>.</li>
           <li>Each coin can have 3–4 aliases, normalized and checked for collisions against all tags and aliases at mint.</li>
           <li>At mint, the registry writes the ticker, creator link and launch wallet automatically. There’s no manual curation step.</li>
           <li>The app and MCP generate a one-tap share string from the registry entry.</li>
@@ -1570,6 +1569,7 @@
     </div>
   </footer>
   <script src="js/site.js"></script>
+  <script src="js/hashtags.js"></script>
   <script src="js/whitepaper-scroll.js"></script>
 </body>
 </html>

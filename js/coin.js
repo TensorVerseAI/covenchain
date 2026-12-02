@@ -21,6 +21,40 @@
       document.getElementById("coin-name").textContent = data.name || "Coin";
       document.getElementById("coin-tagline").textContent = data.tagline || data.description || "";
       document.getElementById("coin-ticker").textContent = data.symbol ? "$" + data.symbol : "";
+      (function () {
+        var H = window.CovenchainHashtags;
+        var tag = H && H.resolveCoinHashtag ? H.resolveCoinHashtag(data) : "";
+        var page = "https://covenchain.xyz/coin.html?id=" + encodeURIComponent(data.id);
+        var share = H && H.shareText ? H.shareText({ name: data.name, hashtag: tag, url: page }) : tag;
+        var team = H && H.teamInviteText ? H.teamInviteText({ name: data.name, hashtag: tag, url: page }) : tag;
+        var tagEl = document.getElementById("coin-hashtag");
+        var block = document.getElementById("coin-share-block");
+        var shareEl = document.getElementById("coin-share-text");
+        var teamEl = document.getElementById("coin-team-text");
+        if (tag && tagEl) {
+          tagEl.hidden = false;
+          tagEl.textContent = tag;
+        }
+        if (tag && block && shareEl && teamEl) {
+          block.hidden = false;
+          shareEl.textContent = share;
+          teamEl.textContent = team;
+          function bindCopy(btnId, text) {
+            var btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.addEventListener("click", function () {
+              var done = function () { btn.textContent = "Copied"; };
+              if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {});
+              } else {
+                done();
+              }
+            });
+          }
+          bindCopy("coin-share-copy", share);
+          bindCopy("coin-team-copy", team);
+        }
+      })();
       const start = data.starting_amount_usd != null ? data.starting_amount_usd : data.startingAmountUsd;
       if (start != null && start !== "") {
         const n = Number(start);
