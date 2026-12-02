@@ -7,6 +7,13 @@
   const coinStatus = document.getElementById("coin-status");
   const already = document.getElementById("already");
   const done = document.getElementById("done");
+  const ideBox = document.getElementById("ide-open-prompt");
+  function setIdePrompt(coin) {
+    const H = window.CovenchainHashtags;
+    if (!ideBox || !H || !H.ideOpenPrompt) return;
+    ideBox.value = H.ideOpenPrompt({ name: coin && coin.name, id: coin && coin.id });
+  }
+  setIdePrompt(null);
   let coinKey = "";
   let imageKey = "";
 
@@ -122,6 +129,10 @@
     document.getElementById("covenant").value = got.data.covenantTxt || "";
     document.getElementById("meta-tag").value = got.data.metaTag || "";
     if (got.data.prompt) document.getElementById("prompt").value = got.data.prompt;
+    if (ideBox) {
+      if (got.data.idePrompt) ideBox.value = got.data.idePrompt;
+      else setIdePrompt(coin);
+    }
     setStatus(coinStatus, "Your coin is set.");
   });
 })();

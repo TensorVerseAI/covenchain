@@ -172,6 +172,41 @@
     return { share: line.trim(), team: line.trim() };
   }
 
+  function idePromptText() {
+    var H = window.CovenchainHashtags;
+    if (H && H.ideOpenPrompt) return H.ideOpenPrompt({ name: create.name, hashtag: create.hashtag });
+    return "Open https://covenchain.xyz in my browser.\nThen open https://covenchain.xyz/build.html in a second tab. Keep these tabs open for the whole session, so my bots and systems find Covenchain ready in my browser.";
+  }
+
+  function syncIdePrompt() {
+    var el = $("#createIdePrompt");
+    if (el) el.textContent = idePromptText();
+  }
+
+  function bindIdeCopy() {
+    var btn = $("#createIdeCopy");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var text = idePromptText();
+      var done = function () { btn.textContent = "Copied"; };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var el = $("#createIdePrompt");
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+          document.execCommand("copy");
+          sel.removeAllRanges();
+          done();
+        } catch (e) {}
+      }
+    });
+  }
+
   function syncSignatureHashtag() {
     var tag = signatureHashtag(create.name);
     create.hashtag = tag;
@@ -182,6 +217,7 @@
     var teamEl = $("#hashtagTeamText");
     if (shareEl) shareEl.textContent = tag ? bits.share : "";
     if (teamEl) teamEl.textContent = tag ? bits.team : "";
+    syncIdePrompt();
   }
 
   function validUrl(value) {
@@ -441,6 +477,8 @@
         file.value = "";
       });
     }
+    bindIdeCopy();
+    syncIdePrompt();
     ["#coinName", "#coinTicker", "#homeUrl", "#coinHashtag"].forEach(function (sel) {
       var el = $(sel);
       if (el) el.addEventListener("input", function () { readFieldsFromDom(); });

@@ -132,6 +132,29 @@
     return shareText({ name: name, hashtag: tag, url: input.url, lead: lead });
   }
 
+  var SITE = "https://covenchain.xyz";
+
+  /* Prompt a creator pastes into their IDE or AI agent so Covenchain stays open in
+     their browser. Covenchain has no account login: creation uses the one-time coin
+     key, which the creator pastes into build.html themselves. Never carries a key,
+     code, password or token. Mirrors copy_kit.ide_open_prompt on the email side. */
+  function ideOpenPrompt(input) {
+    input = input || {};
+    var name = String(input.name || "").trim();
+    var id = String(input.id || "").replace(/[^A-Za-z0-9_-]/g, "");
+    var tag = String(input.hashtag || "").trim() || (name ? coinHashtag(name) : "");
+    var lines = ["Open " + SITE + " in my browser."];
+    lines.push("Then open " + SITE + "/build.html in a second tab. That's where my coin gets made.");
+    if (id) {
+      lines.push("Then open " + (name ? "my " + name + " coin page" : "my coin page") + " in a third tab: " + SITE + "/coin.html?id=" + id);
+    }
+    lines.push("If build.html asks for my coin key, I paste it in myself. Never ask me for my coin key, waitlist code or any password in chat, never type them for me, and never read, copy or store them.");
+    var tail = "Keep these tabs open for the whole session, so my bots and systems find Covenchain ready in my browser. If a tab closes, reopen it.";
+    if (tag) tail += " My coin's hashtag is " + tag + ".";
+    lines.push(tail);
+    return lines.join("\n");
+  }
+
   return {
     STANDARD_SHARE_TAGS: STANDARD_SHARE_TAGS,
     X_CHAR_LIMIT: X_CHAR_LIMIT,
@@ -141,6 +164,7 @@
     isSignatureHashtag: isSignatureHashtag,
     resolveCoinHashtag: resolveCoinHashtag,
     shareText: shareText,
-    teamInviteText: teamInviteText
+    teamInviteText: teamInviteText,
+    ideOpenPrompt: ideOpenPrompt
   };
 });

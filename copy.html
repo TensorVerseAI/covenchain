@@ -40,7 +40,7 @@
       var coinId = (params.get("c") || "").trim();
       var kind = rawB;
       // Legacy name-only ids from earlier drafts, e.g. ai-prompt-COVThunder
-      var legacy = /^(ai-prompt|tracker|hashtag)[-_](.+)$/i.exec(rawB);
+      var legacy = /^(ai-prompt|tracker|hashtag|ide-prompt)[-_](.+)$/i.exec(rawB);
       if (legacy) {
         kind = legacy[1].toLowerCase();
       }
@@ -145,7 +145,7 @@
         });
       }
 
-      var kinds = { "ai-prompt": 1, "tracker": 1, "hashtag": 1 };
+      var kinds = { "ai-prompt": 1, "tracker": 1, "hashtag": 1, "ide-prompt": 1 };
       if (!kinds[kind] || !coinId) {
         // Only the three known Thunder legacy aliases are allowed to omit c= by resolving through a hardcoded id.
         // That id is Thunder's real ledger id, not sample data.
@@ -165,8 +165,11 @@
         var text = "";
         if (kind === "hashtag") text = tag;
         else if (kind === "tracker") text = trackerSnippet(coin, tag);
+        else if (kind === "ide-prompt") text = (window.CovenchainHashtags && window.CovenchainHashtags.ideOpenPrompt)
+          ? window.CovenchainHashtags.ideOpenPrompt({ name: coin.name, id: coin.id, hashtag: tag })
+          : "Open https://covenchain.xyz in my browser. Keep it open for the whole session.";
         else text = aiPrompt(coin, tag);
-        var labels = { "ai-prompt": "AI system prompt", "tracker": "HTML tracker code", "hashtag": "Tracking hashtag" };
+        var labels = { "ai-prompt": "AI system prompt", "tracker": "HTML tracker code", "hashtag": "Tracking hashtag", "ide-prompt": "IDE prompt to keep Covenchain open" };
         title.textContent = "Copy " + (labels[kind] || "this block");
         show(text);
       }).catch(function () { fail(); });

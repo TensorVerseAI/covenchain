@@ -53,6 +53,12 @@
           }
           bindCopy("coin-share-copy", share);
           bindCopy("coin-team-copy", team);
+          var ideEl = document.getElementById("coin-ide-text");
+          if (ideEl && H && H.ideOpenPrompt) {
+            var idePrompt = H.ideOpenPrompt({ name: data.name, id: data.id, hashtag: tag });
+            ideEl.textContent = idePrompt;
+            bindCopy("coin-ide-copy", idePrompt);
+          }
         }
       })();
       const start = data.starting_amount_usd != null ? data.starting_amount_usd : data.startingAmountUsd;
