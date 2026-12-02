@@ -38,5 +38,7 @@
     try { localStorage.removeItem(FALLBACK); } catch (e) {}
     hint(false);
   }
-  window.CCAccount = { call: call, signedIn: signedIn, logout: logout, hint: hint };
+  // After a password change the old session ends: keep the new token if this browser relies on the fallback.
+  function adopt(token) { if (token && fallback()) { try { localStorage.setItem(FALLBACK, token); } catch (e) {} } }
+  window.CCAccount = { call: call, signedIn: signedIn, logout: logout, hint: hint, adopt: adopt };
 })();

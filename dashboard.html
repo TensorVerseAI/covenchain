@@ -53,6 +53,7 @@
       </div>
       <div class="dash-tools">
         <button class="btn btn-gold" type="button" id="new-coin">Make a new coin</button>
+        <button class="btn btn-gold" type="button" id="several-coins">Make several coins</button>
         <button class="btn btn-ghost" type="button" id="claim-open">Add a coin I made</button>
         <button class="btn btn-ghost" type="button" id="theme-toggle" aria-pressed="false">Light mode</button>
         <a class="btn btn-ghost" href="index.html?info=1">About Covenchain</a>
@@ -81,6 +82,14 @@
             <div class="stat"><b id="st-coins">…</b><span>Coins on the market</span></div>
             <div class="stat"><b id="st-mine">…</b><span>Coins on my account</span></div>
           </div>
+        </section>
+        <section class="panel" aria-labelledby="security-h">
+          <h2 id="security-h">Sign-in &amp; security</h2>
+          <div class="sec-row">
+            <span id="pw-state">Checking your sign-in options…</span>
+            <button class="btn btn-ghost" type="button" id="pw-open" hidden>Set a password</button>
+          </div>
+          <p class="empty" style="margin-bottom:0">The one-time code we email you always works too. Changing your password signs you out on your other devices.</p>
         </section>
         <section class="panel" aria-labelledby="wallets-h">
           <h2 id="wallets-h">Wallets</h2>

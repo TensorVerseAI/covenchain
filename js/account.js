@@ -38,9 +38,9 @@
     bar.className = "app-banner";
     bar.setAttribute("aria-label", "Get the Covenchain app");
     var ios = links.ios ? '<a class="btn btn-gold" href="' + links.ios + '" rel="noopener">App Store</a>'
-                        : '<a class="btn btn-gold" href="index.html#waitlist" data-store="ios">App Store: spring launch, join the waitlist</a>';
+                        : '<a class="btn btn-gold" href="index.html#waitlist" data-store="ios">App Store: join the waitlist</a>';
     var and = links.android ? '<a class="btn btn-ghost" href="' + links.android + '" rel="noopener">Google Play</a>'
-                            : '<a class="btn btn-ghost" href="index.html#waitlist" data-store="android">Google Play: spring launch</a>';
+                            : '<a class="btn btn-ghost" href="index.html#waitlist" data-store="android">Google Play: join the waitlist</a>';
     bar.innerHTML =
       '<div class="app-banner-inner">' +
       '<img src="img/icon-192.png" alt="" width="44" height="44">' +

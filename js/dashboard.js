@@ -66,7 +66,7 @@
     else head.appendChild(el("span", "coin-ph"));
     var t = el("div");
     t.appendChild(el("h3", "", c.name || "Coin"));
-    t.appendChild(el("span", "sym", "$" + (c.symbol || "") + " · " + (c.status === "prelaunch" ? "Founder coin, live in the app at spring launch" : "Live")));
+    t.appendChild(el("span", "sym", "$" + (c.symbol || "") + " · " + (c.status === "prelaunch" ? "Founder coin, waiting for delivery day" : "Live")));
     head.appendChild(t);
     card.appendChild(head);
     var tag = hashtagOf(c);
@@ -80,6 +80,7 @@
     var actions = el("div", "coin-actions");
     function act(label, fn, gold) { var b = el("button", "btn " + (gold ? "btn-gold" : "btn-ghost"), label); b.type = "button"; b.addEventListener("click", function () { fn(c); }); actions.appendChild(b); }
     act("Post", postSheet, true);
+    act("Add to this coin", topupSheet);
     act("Chat", chatSheet);
     act("YouTube video", videoSheet);
     act(c.liveUrl ? "Watch live" : "Go live", function (coin) { if (coin.liveUrl) M.showPip(coin.name, coin.liveUrl); else liveSheet(coin); });
@@ -243,6 +244,71 @@
   }
 
   /* ---------- new coin, claim, slots ---------- */
+  function topupSheet(c) {
+    var amt;
+    openSheet("Add to this coin", function (body) {
+      body.appendChild(el("p", "", "Add more to " + (c.name || "this coin") + ". The 1.5% fee sits inside your amount, never on top. Stripe processing is included in the charge."));
+      amt = field(body, "Amount (USD)", "topup-amt", "number", "1", { min: "1", step: "1" });
+    }, async function () {
+      var n = Number(amt.value);
+      if (!(n >= 1)) { sheetSay("$1 minimum.", true); return false; }
+      if (demo) { sheetSay("Demo: checkout opens here."); return false; }
+      sheetSay("Opening checkout…");
+      var res = await A.call("/account/coins/" + encodeURIComponent(c.id) + "/topup", { amount: n });
+      if (!res.ok || !res.data.checkoutUrl) { sheetSay((res.data && res.data.error) || "Checkout didn't open. Try again.", true); return false; }
+      location.href = res.data.checkoutUrl;
+      return false;
+    }, "Go to checkout");
+  }
+
+  $("several-coins").addEventListener("click", function () {
+    var rows = [];
+    openSheet("Make several coins", function (body) {
+      body.appendChild(el("p", "", "Build up to 10 coins, pay once on our web checkout, and each one is published after payment. Every coin has its own founding fee ($1 minimum). The 1.5% fee sits inside your amount, never on top."));
+      var list = el("div", "cart-list");
+      body.appendChild(list);
+      function addCoin() {
+        if (rows.length >= 10) { sheetSay("Up to 10 coins in one checkout.", true); return; }
+        var n = rows.length + 1;
+        var box = el("div", "cart-slot");
+        box.appendChild(el("p", "", "Coin " + n));
+        rows.push({
+          name: field(box, "Coin name", "mc-name-" + n, "text", "", { maxlength: "40", required: "" }),
+          symbol: field(box, "Symbol", "mc-sym-" + n, "text", "", { maxlength: "8", required: "" }),
+          description: field(box, "One-line description", "mc-desc-" + n, "text", "", { maxlength: "400", required: "" }),
+          supply: field(box, "Supply", "mc-sup-" + n, "text", "", { placeholder: "1,000,000 (500K and 10T work too)", required: "" }),
+          amount: field(box, "Starting amount (USD)", "mc-amt-" + n, "number", "1", { min: "1", step: "1" })
+        });
+        list.appendChild(box);
+      }
+      addCoin();
+      addCoin();
+      var more = el("button", "btn btn-ghost", "Add another coin");
+      more.type = "button";
+      more.addEventListener("click", function (ev) { ev.preventDefault(); addCoin(); });
+      body.appendChild(more);
+    }, async function () {
+      var coins = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var n = Number(r.amount.value);
+        if (!(n >= 1)) { sheetSay("Coin " + (i + 1) + ": $1 minimum.", true); return false; }
+        var sup = window.CCSupply ? window.CCSupply.parse(r.supply.value) : { value: r.supply.value.trim() };
+        if (sup.error) { sheetSay("Coin " + (i + 1) + ": " + sup.error, true); return false; }
+        var name = r.name.value.trim(), symbol = r.symbol.value.trim().toUpperCase(), desc = r.description.value.trim();
+        if (!name || !symbol || !desc || !sup.value) { sheetSay("Coin " + (i + 1) + " needs a name, symbol, description and supply.", true); return false; }
+        coins.push({ name: name, symbol: symbol, description: desc, supply: sup.value, startingAmount: n });
+      }
+      if (!coins.length) { sheetSay("Add at least one coin.", true); return false; }
+      if (demo) { sheetSay("Demo: checkout opens here."); return false; }
+      sheetSay("Opening checkout…");
+      var res = await A.call("/account/cart/checkout", { coins: coins });
+      if (!res.ok || !res.data.checkoutUrl) { sheetSay((res.data && res.data.error) || "Checkout didn't open. Try again.", true); return false; }
+      location.href = res.data.checkoutUrl;
+      return false;
+    }, "Go to checkout");
+  });
+
   $("new-coin").addEventListener("click", function () {
     var amt;
     openSheet("Make a new coin", function (body) {
@@ -348,6 +414,38 @@
     });
   }
 
+  /* ---------- password (set or change) ---------- */
+  function renderPassword() {
+    var has = !!state.hasPassword;
+    $("pw-state").textContent = has ? "Password sign-in is on for this account." : "No password yet. You sign in with the emailed code.";
+    var b = $("pw-open"); b.hidden = false; b.textContent = has ? "Change password" : "Set a password";
+  }
+  $("pw-open").addEventListener("click", function () {
+    var cur, next, again, has = !!state.hasPassword;
+    openSheet(has ? "Change your password" : "Set a password", function (body) {
+      body.appendChild(el("p", "", has
+        ? "Enter your current password and a new one. Other devices are signed out when it changes."
+        : "Add a password so you can sign in with your email and password as well as the emailed code."));
+      if (has) cur = field(body, "Current password", "pw-cur", "password", "", { autocomplete: "current-password", maxlength: "128" });
+      next = field(body, "New password", "pw-new", "password", "", { autocomplete: "new-password", minlength: "10", maxlength: "128" });
+      again = field(body, "New password again", "pw-new2", "password", "", { autocomplete: "new-password", minlength: "10", maxlength: "128" });
+      body.appendChild(el("p", "hint", "At least 10 characters. A few unrelated words work well. We store only a salted scrypt hash."));
+    }, async function () {
+      if (next.value.length < 10) { sheetSay("Use at least 10 characters.", true); return false; }
+      if (next.value !== again.value) { sheetSay("The two new passwords don't match.", true); return false; }
+      if (demo) { sheetSay("Demo: your password would save here."); return false; }
+      var body = { password: next.value };
+      if (has) body.currentPassword = cur.value;
+      var res = await A.call("/account/password/set", body);
+      next.value = ""; again.value = ""; if (cur) cur.value = "";
+      if (!res.ok) { sheetSay((res.data && res.data.error) || "That didn't save.", true); return false; }
+      A.adopt(res.data.sessionToken);
+      say(has ? "Password changed. Your other devices are signed out." : "Password saved. You can sign in with it from now on.");
+      load();
+      return true;
+    }, has ? "Change password" : "Save password");
+  });
+
   /* ---------- wallets ---------- */
   function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : ""; }
   function renderWallets() {
@@ -407,7 +505,7 @@
     ledger.appendChild(dot);
     ledger.appendChild(document.createTextNode(health && health.ok ? "Online" : "Checking"));
     var head = demo ? { height: 0 } : await getJSON(API + "/batches/head");
-    $("st-height").textContent = head && head.height != null ? String(head.height + 1) : "Spring launch";
+    $("st-height").textContent = head && head.height != null ? String(head.height + 1) : "Soon";
   }
   async function market() {
     var data = demo ? { coins: window.__ccDemoMarket || [] } : await getJSON(API + "/coins?limit=50");
@@ -433,10 +531,15 @@
     state.coins = me.data.coins || [];
     state.slots = me.data.slots || [];
     state.wallets = me.data.wallets || [];
-    renderDeck(); renderSlots(); renderWallets();
+    state.hasPassword = !!(me.data.account && me.data.account.hasPassword);
+    renderDeck(); renderSlots(); renderWallets(); renderPassword();
     if (window.CCWallet && !state.watching) { state.watching = true; window.CCWallet.watch(onWalletConnect); }
     var q = new URLSearchParams(location.search);
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
+    if (q.get("paid") === "1" && q.get("cart")) say("Payment received. Your coins are being built.");
+    else if (q.get("cart_canceled")) say("Checkout canceled. Nothing was charged.");
+    else if (q.get("topup") === "paid") say("Payment received. It has been added to your coin.");
+    else if (q.get("topup") === "canceled") say("Checkout canceled. Nothing was charged.");
   }
   $("logout").addEventListener("click", async function () { if (!demo) await A.logout(); location.replace("index.html?info=1"); });
 

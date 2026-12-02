@@ -1,50 +1,193 @@
+/* Sign in: email + password, or an emailed one-time code. Sign up and reset use emailed codes too.
+   The session is the same either way: a 30-day HttpOnly cookie, with the bearer-token fallback if a browser refuses it. */
 (function () {
   var A = window.CCAccount;
-  var emailForm = document.getElementById("email-form");
-  var codeForm = document.getElementById("code-form");
-  var emailInput = document.getElementById("email");
-  var codeInput = document.getElementById("code");
-  var status = document.getElementById("login-status");
-  var sentTo = document.getElementById("sent-to");
+  var $ = function (id) { return document.getElementById(id); };
+  var status = $("login-status");
+  var VIEWS = ["password", "code", "signup", "reset"];
+  var MODE_KEY = "cc_login_mode";
+
   function say(text, err) { status.textContent = text || ""; status.classList.toggle("is-err", !!err); status.classList.toggle("is-ok", !err && !!text); }
-  function showCode(email) { emailForm.hidden = true; codeForm.hidden = false; sentTo.textContent = email; codeInput.focus(); }
+  function mode(m) { try { if (m) localStorage.setItem(MODE_KEY, m); else return localStorage.getItem(MODE_KEY); } catch (e) {} return null; }
 
-  emailForm.addEventListener("submit", async function (ev) {
-    ev.preventDefault();
-    var email = emailInput.value.trim();
-    if (!email) return;
-    say("Sending your code…");
-    var res = await A.call("/account/login/start", { email: email, company: document.getElementById("company").value });
-    if (!res.ok) { say(res.status === 429 ? "Too many tries. Give it a few minutes." : (res.data.error || "That didn't go through. Try again."), true); return; }
-    say("Code sent. Check your inbox.");
-    showCode(email);
+  function show(view, opts) {
+    VIEWS.forEach(function (v) { $("view-" + v).hidden = v !== view; });
+    var tabbed = view === "password" || view === "code";
+    $("auth-tabs").hidden = !tabbed;
+    $("auth-lead").hidden = !tabbed;
+    $("tab-password").setAttribute("aria-selected", view === "password");
+    $("tab-code").setAttribute("aria-selected", view === "code");
+    $("tab-password").tabIndex = view === "password" ? 0 : -1;
+    $("tab-code").tabIndex = view === "code" ? 0 : -1;
+    if (tabbed) mode(view);
+    say("");
+    if (!(opts && opts.keepFocus)) {
+      var first = $("view-" + view).querySelector("form:not([hidden]) input:not([tabindex='-1'])");
+      if (first && !first.value) first.focus();
+    }
+  }
+  document.querySelectorAll("#auth-tabs [data-view]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-view")); });
+    b.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { var other = b.id === "tab-password" ? "code" : "password"; show(other); $("tab-" + other).focus(); }
+    });
   });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var to = b.getAttribute("data-go");
+      var typed = ($("pw-email").value || $("email").value || $("su-email").value || $("fg-email").value || "").trim();
+      if (to === "forgot") {
+        show("reset", { keepFocus: true });
+        $("forgot-form").hidden = false; $("reset-form").hidden = true;
+        if (typed) $("fg-email").value = typed;
+        $("fg-email").focus();
+      } else if (to === "signup") {
+        show("signup", { keepFocus: true });
+        $("signup-form").hidden = false; $("signup-code-form").hidden = true;
+        if (typed) $("su-email").value = typed;
+        (typed ? $("su-password") : $("su-email")).focus();
+      } else show(to);
+    });
+  });
+  document.querySelectorAll(".pw-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var input = $(b.getAttribute("data-for")); var on = input.type === "password";
+      input.type = on ? "text" : "password"; b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+  function mirror(from, to) { $(from).addEventListener("input", function () { if (!$(to).value || $(to).dataset.auto) { $(to).value = $(from).value; $(to).dataset.auto = "1"; } }); $(to).addEventListener("input", function () { delete $(to).dataset.auto; }); }
+  mirror("pw-email", "email"); mirror("email", "pw-email");
 
-  async function verify(email, code) {
-    say("Signing you in…");
-    var res = await A.call("/account/login/verify", { email: email, code: code });
-    if (!res.ok) { say(res.data.error || "That code didn't match. Ask for a new one.", true); return; }
+  function busy(form, on) { form.querySelectorAll("button[type=submit]").forEach(function (b) { b.disabled = on; }); }
+
+  /* Any successful sign-in ends here. */
+  async function finish(res) {
     var me = await A.signedIn(res.data.sessionToken);
     if (!me.ok) { say("Signed in, but this browser blocked the session. Allow cookies for covenchain.xyz and try again.", true); return; }
     say("You're in. Opening your dashboard…");
     location.replace("dashboard.html");
   }
+  function failText(res, fallback) {
+    if (res.status === 429 && !(res.data && res.data.locked)) return "Too many tries. Give it a few minutes.";
+    return (res.data && res.data.error) || fallback;
+  }
 
-  codeForm.addEventListener("submit", function (ev) {
+  /* ---- password sign-in ---- */
+  $("pw-form").addEventListener("submit", async function (ev) {
     ev.preventDefault();
-    verify(sentTo.textContent, codeInput.value.replace(/\D/g, ""));
+    var email = $("pw-email").value.trim(), password = $("pw-password").value;
+    if (!email || !password) { say("Enter your email and password.", true); return; }
+    busy(ev.target, true); say("Signing you in…");
+    try {
+      var res = await A.call("/account/password/login", { email: email, password: password });
+      if (!res.ok) { say(failText(res, "That email and password didn't match."), true); return; }
+      $("pw-password").value = "";
+      await finish(res);
+    } finally { busy(ev.target, false); }
   });
-  document.getElementById("use-other").addEventListener("click", function () { codeForm.hidden = true; emailForm.hidden = false; say(""); });
 
+  /* ---- emailed one-time code sign-in ---- */
+  var emailForm = $("email-form"), codeForm = $("code-form"), emailInput = $("email"), codeInput = $("code"), sentTo = $("sent-to");
+  function showCode(email) { emailForm.hidden = true; codeForm.hidden = false; sentTo.textContent = email; codeInput.focus(); }
+  emailForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var email = emailInput.value.trim();
+    if (!email) return;
+    say("Sending your code…");
+    var res = await A.call("/account/login/start", { email: email, company: $("company").value });
+    if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
+    say("Code sent. Check your inbox.");
+    showCode(email);
+  });
+  async function verify(email, code) {
+    say("Signing you in…");
+    var res = await A.call("/account/login/verify", { email: email, code: code });
+    if (!res.ok) { say(res.data.error || "That code didn't match. Ask for a new one.", true); return; }
+    await finish(res);
+  }
+  codeForm.addEventListener("submit", function (ev) { ev.preventDefault(); verify(sentTo.textContent, codeInput.value.replace(/\D/g, "")); });
+  $("use-other").addEventListener("click", function () { codeForm.hidden = true; emailForm.hidden = false; say(""); });
+
+  /* ---- sign up with a password (email confirmed by a code) ---- */
+  var signupForm = $("signup-form"), signupCodeForm = $("signup-code-form");
+  signupForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var email = $("su-email").value.trim(), password = $("su-password").value;
+    if (!email) { say("Enter your email.", true); return; }
+    if (password.length < 10) { say("Use at least 10 characters for your password.", true); return; }
+    busy(ev.target, true); say("Sending your confirmation code…");
+    try {
+      var res = await A.call("/account/password/signup", { email: email, password: password, company: $("su-company").value });
+      if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
+      $("su-password").value = "";
+      $("su-sent-to").textContent = email; signupForm.hidden = true; signupCodeForm.hidden = false; $("su-code").focus();
+      say("Code sent. Check your inbox.");
+    } finally { busy(ev.target, false); }
+  });
+  signupCodeForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    busy(ev.target, true); say("Confirming…");
+    try {
+      var res = await A.call("/account/password/signup/confirm", { email: $("su-sent-to").textContent, code: $("su-code").value.replace(/\D/g, "") });
+      if (!res.ok) { say(failText(res, "That code didn't match. Start over to get a new one."), true); return; }
+      await finish(res);
+    } finally { busy(ev.target, false); }
+  });
+  $("su-other").addEventListener("click", function () { signupCodeForm.hidden = true; signupForm.hidden = false; say(""); });
+
+  /* ---- forgot / reset ---- */
+  var forgotForm = $("forgot-form"), resetForm = $("reset-form");
+  forgotForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var email = $("fg-email").value.trim();
+    if (!email) { say("Enter your email.", true); return; }
+    busy(ev.target, true); say("Sending your reset code…");
+    try {
+      var res = await A.call("/account/password/forgot", { email: email, company: $("fg-company").value });
+      if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
+      $("rs-sent-to").textContent = email; forgotForm.hidden = true; resetForm.hidden = false; $("rs-code").focus();
+      say("If that email can sign in, a code is on its way.");
+    } finally { busy(ev.target, false); }
+  });
+  resetForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var password = $("rs-password").value;
+    if (password.length < 10) { say("Use at least 10 characters for your new password.", true); return; }
+    busy(ev.target, true); say("Saving your password…");
+    try {
+      var res = await A.call("/account/password/reset", { email: $("rs-sent-to").textContent, code: $("rs-code").value.replace(/\D/g, ""), password: password });
+      if (!res.ok) { say(failText(res, "That didn't work. Ask for a new code."), true); return; }
+      $("rs-password").value = "";
+      await finish(res);
+    } finally { busy(ev.target, false); }
+  });
+  $("rs-other").addEventListener("click", function () { resetForm.hidden = true; forgotForm.hidden = false; say(""); });
+
+  /* ---- arriving from an email link, or already signed in ---- */
   var q = new URLSearchParams(location.search);
-  var qe = q.get("email"), qc = q.get("code");
-  if (qe) emailInput.value = qe;
-  if (qe && qc && /^\d{6}$/.test(qc)) {
+  var qe = q.get("email"), qc = q.get("code"), qm = q.get("mode");
+  var codeOk = qc && /^\d{6}$/.test(qc);
+  if (qe) { ["pw-email", "email"].forEach(function (id) { $(id).value = qe; }); }
+  if (qe && codeOk && qm === "signup") {
     history.replaceState(null, "", "login.html");
+    show("signup", { keepFocus: true });
+    $("su-email").value = qe; $("su-sent-to").textContent = qe; signupForm.hidden = true; signupCodeForm.hidden = false;
+    $("su-code").value = qc; say("Email confirmed by link. Press Confirm and sign in to finish.");
+  } else if (qe && codeOk && qm === "reset") {
+    history.replaceState(null, "", "login.html");
+    show("reset", { keepFocus: true });
+    $("fg-email").value = qe; $("rs-sent-to").textContent = qe; forgotForm.hidden = true; resetForm.hidden = false;
+    $("rs-code").value = qc; $("rs-password").focus(); say("Choose a new password to finish.");
+  } else if (qe && codeOk) {
+    history.replaceState(null, "", "login.html");
+    show("code", { keepFocus: true });
     showCode(qe);
     codeInput.value = qc;
     verify(qe, qc);
-  } else if (/(?:^|;\s*)cc_acct=1/.test(document.cookie)) {
-    A.signedIn().then(function (me) { if (me.ok) location.replace("dashboard.html"); });
+  } else {
+    show(mode() === "code" ? "code" : "password", { keepFocus: !!qe });
+    if (/(?:^|;\s*)cc_acct=1/.test(document.cookie)) {
+      A.signedIn().then(function (me) { if (me.ok) location.replace("dashboard.html"); });
+    }
   }
 })();

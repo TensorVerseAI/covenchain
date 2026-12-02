@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Login — Covenant | Your Covenchain account</title>
-  <meta name="description" content="Sign in to Covenchain with your email and a one-time code. One account holds every coin you make. People agree. Physics seals it.">
+  <meta name="description" content="Sign in to Covenchain with your email and a password or a one-time code. One account holds every coin you make. People agree. Physics seals it.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://covenchain.xyz/login.html">
   <meta property="og:title" content="Login — Covenant | Your Covenchain account">
-  <meta property="og:description" content="Sign in to Covenchain with your email and a one-time code. One account holds every coin you make. People agree. Physics seals it.">
+  <meta property="og:description" content="Sign in to Covenchain with your email and a password or a one-time code. One account holds every coin you make. People agree. Physics seals it.">
   <meta property="og:url" content="https://covenchain.xyz/login.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Covenant">
@@ -48,26 +48,122 @@
     <section class="auth-card">
       <p class="eyebrow">Your account</p>
       <h1>Sign in to Covenchain.</h1>
-      <p>Type your email and we send you a one-time code. No password to remember. One account holds every coin you make, and your browser keeps you signed in.</p>
-      <form id="email-form" novalidate>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-        </div>
-        <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
-        <button class="btn btn-gold" type="submit">Email me a code</button>
-      </form>
-      <form id="code-form" hidden novalidate>
-        <p>We sent a 6-digit code to <strong id="sent-to"></strong>. It works once and lasts 15 minutes.</p>
-        <div class="field">
-          <label for="code">Sign-in code</label>
-          <input id="code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
-        </div>
-        <div class="cta-row" style="margin-top:0">
+      <p id="auth-lead">Use your email and password, or have us email you a one-time code. One account holds every coin you make, and your browser keeps you signed in.</p>
+      <div class="auth-tabs" role="tablist" aria-label="How to sign in" id="auth-tabs">
+        <button type="button" role="tab" id="tab-password" aria-selected="true" aria-controls="view-password" data-view="password">Email + password</button>
+        <button type="button" role="tab" id="tab-code" aria-selected="false" aria-controls="view-code" data-view="code" tabindex="-1">Email me a code</button>
+      </div>
+
+      <div id="view-password" role="tabpanel" aria-labelledby="tab-password">
+        <form id="pw-form" novalidate>
+          <div class="field">
+            <label for="pw-email">Email</label>
+            <input id="pw-email" name="email" type="email" autocomplete="username" inputmode="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="pw-password">Password</label>
+            <div class="pw-wrap">
+              <input id="pw-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+              <button type="button" class="pw-toggle" data-for="pw-password" aria-pressed="false">Show</button>
+            </div>
+          </div>
           <button class="btn btn-gold" type="submit">Sign in</button>
-          <button class="btn btn-ghost" type="button" id="use-other">Use another email</button>
-        </div>
-      </form>
+        </form>
+        <p class="auth-links"><button type="button" class="linklike" data-go="forgot">Forgot your password?</button> <span aria-hidden="true">·</span> <button type="button" class="linklike" data-go="signup">Create an account with a password</button></p>
+      </div>
+
+      <div id="view-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <form id="email-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          </div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn-gold" type="submit">Email me a code</button>
+        </form>
+        <form id="code-form" hidden novalidate>
+          <p>We sent a 6-digit code to <strong id="sent-to"></strong>. It works once and lasts 15 minutes.</p>
+          <div class="field">
+            <label for="code">Sign-in code</label>
+            <input id="code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+          </div>
+          <div class="cta-row" style="margin-top:0">
+            <button class="btn btn-gold" type="submit">Sign in</button>
+            <button class="btn btn-ghost" type="button" id="use-other">Use another email</button>
+          </div>
+        </form>
+        <p class="auth-links">No password to remember with a code. <button type="button" class="linklike" data-go="signup">Prefer a password? Create one</button></p>
+      </div>
+
+      <div id="view-signup" hidden>
+        <h2 class="auth-sub">Create your account with a password</h2>
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="su-email">Email</label>
+            <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="su-password">Choose a password</label>
+            <div class="pw-wrap">
+              <input id="su-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" aria-describedby="su-hint">
+              <button type="button" class="pw-toggle" data-for="su-password" aria-pressed="false">Show</button>
+            </div>
+            <p class="hint" id="su-hint">At least 10 characters. A few unrelated words work well. We store only a salted scrypt hash, never the password.</p>
+          </div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="su-company" name="company" tabindex="-1" autocomplete="off"></div>
+          <div class="cta-row" style="margin-top:0">
+            <button class="btn btn-gold" type="submit">Email me a confirmation code</button>
+            <button class="btn btn-ghost" type="button" data-go="password">Back to sign in</button>
+          </div>
+        </form>
+        <form id="signup-code-form" hidden novalidate>
+          <p>We sent a 6-digit code to <strong id="su-sent-to"></strong>. Enter it to confirm your email and finish creating your account. It works once and lasts 15 minutes.</p>
+          <div class="field">
+            <label for="su-code">Confirmation code</label>
+            <input id="su-code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+          </div>
+          <div class="cta-row" style="margin-top:0">
+            <button class="btn btn-gold" type="submit">Confirm and sign in</button>
+            <button class="btn btn-ghost" type="button" id="su-other">Start over</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="view-reset" hidden>
+        <h2 class="auth-sub">Reset your password</h2>
+        <form id="forgot-form" novalidate>
+          <p>Type your email and we send a one-time reset code.</p>
+          <div class="field">
+            <label for="fg-email">Email</label>
+            <input id="fg-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          </div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="fg-company" name="company" tabindex="-1" autocomplete="off"></div>
+          <div class="cta-row" style="margin-top:0">
+            <button class="btn btn-gold" type="submit">Email me a reset code</button>
+            <button class="btn btn-ghost" type="button" data-go="password">Back to sign in</button>
+          </div>
+        </form>
+        <form id="reset-form" hidden novalidate>
+          <p>We sent a 6-digit code to <strong id="rs-sent-to"></strong>. Enter it with your new password. Resetting signs you out everywhere else.</p>
+          <div class="field">
+            <label for="rs-code">Reset code</label>
+            <input id="rs-code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+          </div>
+          <div class="field">
+            <label for="rs-password">New password</label>
+            <div class="pw-wrap">
+              <input id="rs-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
+              <button type="button" class="pw-toggle" data-for="rs-password" aria-pressed="false">Show</button>
+            </div>
+            <p class="hint">At least 10 characters.</p>
+          </div>
+          <div class="cta-row" style="margin-top:0">
+            <button class="btn btn-gold" type="submit">Save password and sign in</button>
+            <button class="btn btn-ghost" type="button" id="rs-other">Use another email</button>
+          </div>
+        </form>
+      </div>
+
       <p class="status" id="login-status" role="status" aria-live="polite"></p>
       <p class="empty">Already made a coin with your waitlist email? It shows up on your dashboard the moment you sign in. Made one with another email? Paste its coin key once on the dashboard and it joins your account.</p>
     </section>

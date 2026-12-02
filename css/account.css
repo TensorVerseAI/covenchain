@@ -113,3 +113,19 @@ dialog.sheet h3 { margin-top: 0; font-family: "Fraunces", Georgia, serif; font-w
 .coin-head .sym { display: block; overflow-wrap: anywhere; }
 html.pre-light body.dash { background: #f6f7fb; }
 .btn[hidden], [hidden].btn { display: none !important; }
+
+/* ---------- password sign-in ---------- */
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin: 1.1rem 0 0.4rem; padding: 0.3rem; border-radius: 12px; background: var(--ink-2); border: 1px solid var(--line); }
+.auth-tabs button { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 0.6rem 0.5rem; border-radius: 9px; border: 0; background: transparent; color: var(--cream-dim); cursor: pointer; }
+.auth-tabs button[aria-selected="true"] { background: var(--gold); color: #000; }
+.auth-tabs button:focus-visible, .pw-toggle:focus-visible, .linklike:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.auth-tabs[hidden], .auth-card [hidden] { display: none !important; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 4.6rem; }
+.pw-toggle { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); font: inherit; font-size: 0.8rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--ink-3); color: var(--cream); cursor: pointer; }
+.auth-links { font-size: 0.9rem; margin: 1rem 0 0; }
+.linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; cursor: pointer; }
+.auth-sub { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin: 1.2rem 0 0.2rem; font-weight: 700; }
+.hint { font-size: 0.82rem; color: var(--cream-mute); margin: 0.2rem 0 0; }
+.sec-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.sec-row .btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
