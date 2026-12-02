@@ -316,10 +316,31 @@
     });
     if (!(state.wallets || []).length) box.appendChild(el("p", "empty", "No wallet linked yet."));
   }
+  function deliveryNote(d) {
+    if (!d) return "";
+    if (d.status === "delivered" && d.delivered && d.delivered.length) return " Your coins are on their way to it.";
+    if (d.note) return " " + d.note;
+    return "";
+  }
+  var delivered = {};
+  function onWalletConnect(address) {
+    if (demo || !address) return;
+    var key = String(address).toLowerCase();
+    var linked = (state.wallets || []).some(function (w) { return String(w.address).toLowerCase() === key; });
+    if (!linked || delivered[key]) return;
+    delivered[key] = true;
+    window.CCWallet.deliver(address).then(function (res) {
+      if (res.ok && res.data.delivery && res.data.delivery.status === "delivered") say("Coins owed to " + short(address) + " are on their way.");
+    });
+  }
   async function linkWith(fn) {
     if (demo) { say("Demo: your wallet asks you to sign one free message."); return; }
     say("Check your wallet and sign the message…");
-    try { var w = await fn(); say("Wallet " + short(w.address) + " is linked to your account."); load(); }
+    try {
+      var w = await fn();
+      say("Wallet " + short(w.address) + " is linked to your account." + deliveryNote(w.delivery));
+      load();
+    }
     catch (e) { say((e && e.message) || "The wallet didn't sign.", true); }
   }
   $("wallet-browser").addEventListener("click", function () { linkWith(function () { return window.CCWallet.linkInjected(); }); });
@@ -363,6 +384,7 @@
     state.slots = me.data.slots || [];
     state.wallets = me.data.wallets || [];
     renderDeck(); renderSlots(); renderWallets();
+    if (window.CCWallet && !state.watching) { state.watching = true; window.CCWallet.watch(onWalletConnect); }
     var q = new URLSearchParams(location.search);
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
   }

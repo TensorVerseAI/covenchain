@@ -33,6 +33,8 @@
       metadata: { name: "Covenchain", description: "People agree. Physics seals it.", url: "https://covenchain.xyz", icons: ["https://covenchain.xyz/img/icon-192.png"] }
     });
     await provider.connect();
+    // a WalletConnect session that comes back for a linked wallet triggers delivery too
+    if (provider.on) provider.on("accountsChanged", function (list) { (list || []).forEach(function (a) { A.call("/account/wallet/deliver", { address: a }); }); });
     return provider;
   }
 
@@ -52,7 +54,8 @@
     var signature = await provider.request({ method: "personal_sign", params: [toHex(nonce.data.message), address] });
     var done = await A.call("/account/wallet/verify", { address: address, signature: signature });
     if (!done.ok) throw new Error(done.data.error || "That signature didn't check out.");
-    return done.data.wallet;
+    // verify already ran the owed-coins hook on the backend (trigger "wallet_linked")
+    return Object.assign({ delivery: done.data.delivery || null }, done.data.wallet);
   }
 
   window.CCWallet = {
@@ -61,6 +64,15 @@
     hasWalletConnect: function () { return !!String(cfg.REOWN_PROJECT_ID || "").trim(); },
     linkInjected: function (prefer) { var p = injected(prefer); if (!p) return Promise.reject(new Error("No browser wallet found. Install MetaMask or Phantom, or use WalletConnect.")); return link(p); },
     linkWalletConnect: async function () { var p = await walletConnect(); if (!p) throw new Error("WalletConnect isn't set up yet."); try { return await link(p); } finally { try { await p.disconnect(); } catch (e) {} } },
-    remove: function (address) { return A.call("/account/wallet/remove", { address: address }); }
+    remove: function (address) { return A.call("/account/wallet/remove", { address: address }); },
+    // Owed-coins hook: the backend mints or transfers every coin owed to a linked wallet when it connects.
+    deliver: function (address) { return A.call("/account/wallet/deliver", { address: address }); },
+    // Fires onConnect(address) when a browser wallet is already connected or switches accounts. No prompt.
+    watch: function (onConnect) {
+      var p = injected();
+      if (!p || !p.request) return;
+      p.request({ method: "eth_accounts" }).then(function (list) { (list || []).forEach(onConnect); }).catch(function () {});
+      if (p.on) p.on("accountsChanged", function (list) { (list || []).forEach(onConnect); });
+    }
   };
 })();
