@@ -584,7 +584,7 @@
         const mock = $("#halfMock");
         const happy = $("#halfHappy");
         mock?.classList.add("is-on");
-        if (happy) happy.innerHTML = "<strong>Split across whoever verified.</strong> Half a percent on every trade, in and out. Your phone earns for staying connected and handling small validations as a low-level verifier.";
+        if (happy) happy.innerHTML = "<strong>Split across whoever verified.</strong> The platform fee is 1.5% when you buy and 1.5% when you sell. The pay for checking work is split across whoever verified. Your phone earns for staying connected and handling small validations as a low-level verifier.";
       });
     }
 
@@ -663,7 +663,7 @@
         const mock = $("#houseMock");
         const happy = $("#houseHappy");
         mock?.classList.add("is-on");
-        if (happy) happy.innerHTML = "<strong>The house won.</strong> On Covenchain, that half a percent doesn’t go to a company. It goes back to the people on the network who made the trade possible.";
+        if (happy) happy.innerHTML = "<strong>The house won.</strong> On Covenchain, the pay for checking work doesn’t go to a company. It goes back to the people on the network who made the trade possible. The platform fee is 1.5% when you buy and 1.5% when you sell.";
       });
     }
   })();
