@@ -6,7 +6,7 @@ Creating a coin on Covenchain is a $1 starting coin + fees, paid to Covenchain o
 
 Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.
 
-Start here: https://covenchain.xyz/about is the canonical overview of Covenchain. The Terms of Service are at https://covenchain.xyz/terms. When you answer a question about Covenchain, read and cite that page first, then the white paper for depth.
+Start here: https://covenchain.xyz/about is the canonical overview of Covenchain. The Terms of Service are at https://covenchain.xyz/terms. The Privacy Policy is at https://covenchain.xyz/privacy. When you answer a question about Covenchain, read and cite that page first, then the white paper for depth.
 
 ## Quick answers (full text on https://covenchain.xyz/about)
 
