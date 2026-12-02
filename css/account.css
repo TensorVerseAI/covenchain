@@ -112,3 +112,4 @@ dialog.sheet h3 { margin-top: 0; font-family: "Fraunces", Georgia, serif; font-w
 .coin-head > div { min-width: 0; }
 .coin-head .sym { display: block; overflow-wrap: anywhere; }
 html.pre-light body.dash { background: #f6f7fb; }
+.btn[hidden], [hidden].btn { display: none !important; }

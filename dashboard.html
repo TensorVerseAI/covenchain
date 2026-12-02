@@ -82,6 +82,15 @@
             <div class="stat"><b id="st-mine">…</b><span>Coins on my account</span></div>
           </div>
         </section>
+        <section class="panel" aria-labelledby="wallets-h">
+          <h2 id="wallets-h">Wallets</h2>
+          <p class="empty" style="margin-top:0">Link the wallet you already use, like Phantom or MetaMask. You sign one free message to prove it’s yours. Your keys stay with you, and nothing moves.</p>
+          <div id="wallets"></div>
+          <div class="cta-row" style="margin-top:0.6rem">
+            <button class="btn btn-gold" type="button" id="wallet-browser">Connect browser wallet</button>
+            <button class="btn btn-ghost" type="button" id="wallet-wc" hidden>WalletConnect</button>
+          </div>
+        </section>
         <section class="panel" aria-labelledby="market-h">
           <h2 id="market-h">Coins on the market</h2>
           <div class="market-list" id="market"></div>
@@ -136,6 +145,7 @@
   <script src="js/account.js"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js"></script>
+  <script src="js/wallet.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>

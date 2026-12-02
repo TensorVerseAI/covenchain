@@ -298,6 +298,34 @@
     });
   }
 
+  /* ---------- wallets ---------- */
+  function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : ""; }
+  function renderWallets() {
+    var box = $("wallets"); box.innerHTML = "";
+    (state.wallets || []).forEach(function (w) {
+      var row = el("div", "slot-row");
+      var label = el("span", "", short(w.address)); label.title = w.address;
+      row.appendChild(label);
+      var b = el("button", "btn btn-ghost", "Remove"); b.type = "button";
+      b.addEventListener("click", async function () {
+        if (demo) { state.wallets = state.wallets.filter(function (x) { return x !== w; }); renderWallets(); return; }
+        var res = await window.CCWallet.remove(w.address);
+        if (res.ok) { say("Wallet removed."); load(); } else say(res.data.error || "That didn't go through.", true);
+      });
+      row.appendChild(b); box.appendChild(row);
+    });
+    if (!(state.wallets || []).length) box.appendChild(el("p", "empty", "No wallet linked yet."));
+  }
+  async function linkWith(fn) {
+    if (demo) { say("Demo: your wallet asks you to sign one free message."); return; }
+    say("Check your wallet and sign the message…");
+    try { var w = await fn(); say("Wallet " + short(w.address) + " is linked to your account."); load(); }
+    catch (e) { say((e && e.message) || "The wallet didn't sign.", true); }
+  }
+  $("wallet-browser").addEventListener("click", function () { linkWith(function () { return window.CCWallet.linkInjected(); }); });
+  if (window.CCWallet && window.CCWallet.hasWalletConnect()) $("wallet-wc").hidden = false;
+  $("wallet-wc").addEventListener("click", function () { linkWith(function () { return window.CCWallet.linkWalletConnect(); }); });
+
   /* ---------- status + market ---------- */
   async function getJSON(url) { try { var r = await fetch(url, { headers: { accept: "application/json" } }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
   async function status() {
@@ -333,7 +361,8 @@
     $("who").textContent = "Signed in as " + me.data.account.email;
     state.coins = me.data.coins || [];
     state.slots = me.data.slots || [];
-    renderDeck(); renderSlots();
+    state.wallets = me.data.wallets || [];
+    renderDeck(); renderSlots(); renderWallets();
     var q = new URLSearchParams(location.search);
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
   }
