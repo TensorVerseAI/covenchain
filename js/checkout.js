@@ -5,7 +5,6 @@
   const paid = document.getElementById("paid-panel");
   const statusEl = document.getElementById("checkout-status");
   const feePrice = document.querySelector(".fee-price");
-  const amount = document.getElementById("starting_amount_usd");
   const codeInput = document.getElementById("code");
   if (params.get("code")) codeInput.value = params.get("code");
 
@@ -23,22 +22,16 @@
     statusEl.classList.toggle("is-ok", !err && !!text);
   }
 
-  function chargeUsd(start) {
-    const n = Math.max(1, Number(start) || 1);
-    return Math.ceil(((n + 0.3) / (1 - 0.029)) * 100 - 1e-9) / 100;
+  function chargeUsd() {
+    return Math.ceil(((1 + 0.3) / (1 - 0.029)) * 100 - 1e-9) / 100;
   }
 
-  function renderFee() {
-    const usd = chargeUsd(amount.value);
-    feePrice.textContent = "$" + usd.toFixed(2);
-  }
-  amount.addEventListener("input", renderFee);
-  renderFee();
+  if (feePrice) feePrice.textContent = "$" + chargeUsd().toFixed(2);
 
   fetch(API + "/founder/config")
     .then((r) => r.json())
     .then((cfg) => {
-      if (cfg && cfg.exampleCharge && Number(amount.value) <= 1) {
+      if (cfg && cfg.exampleCharge && feePrice) {
         feePrice.textContent = "$" + Number(cfg.exampleCharge).toFixed(2);
       }
     })
@@ -47,13 +40,8 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const code = codeInput.value.trim();
-    const starting = Number(amount.value);
     if (code.length < 20) {
       setStatus("Enter the waitlist code from your email.", true);
-      return;
-    }
-    if (!(starting >= 1)) {
-      setStatus("$1 minimum", true);
       return;
     }
     const btn = document.getElementById("pay-btn");
@@ -63,7 +51,7 @@
       const res = await fetch(API + "/founder/checkout", {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify({ code, starting_amount_usd: starting })
+        body: JSON.stringify({ code, starting_amount_usd: 1 })
       });
       const body = await res.json();
       if (body && body.paid) {

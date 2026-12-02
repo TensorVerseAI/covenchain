@@ -80,7 +80,6 @@
     var actions = el("div", "coin-actions");
     function act(label, fn, gold) { var b = el("button", "btn " + (gold ? "btn-gold" : "btn-ghost"), label); b.type = "button"; b.addEventListener("click", function () { fn(c); }); actions.appendChild(b); }
     act("Post", postSheet, true);
-    act("Add to this coin", topupSheet);
     act("Chat", chatSheet);
     act("YouTube video", videoSheet);
     act(c.liveUrl ? "Watch live" : "Go live", function (coin) { if (coin.liveUrl) M.showPip(coin.name, coin.liveUrl); else liveSheet(coin); });
@@ -244,27 +243,12 @@
   }
 
   /* ---------- new coin, claim, slots ---------- */
-  function topupSheet(c) {
-    var amt;
-    openSheet("Add to this coin", function (body) {
-      body.appendChild(el("p", "", "Add more to " + (c.name || "this coin") + ". The 1.5% fee sits inside your amount, never on top. Stripe processing is included in the charge."));
-      amt = field(body, "Amount (USD)", "topup-amt", "number", "1", { min: "1", step: "1" });
-    }, async function () {
-      var n = Number(amt.value);
-      if (!(n >= 1)) { sheetSay("$1 minimum.", true); return false; }
-      if (demo) { sheetSay("Demo: checkout opens here."); return false; }
-      sheetSay("Opening checkout…");
-      var res = await A.call("/account/coins/" + encodeURIComponent(c.id) + "/topup", { amount: n });
-      if (!res.ok || !res.data.checkoutUrl) { sheetSay((res.data && res.data.error) || "Checkout didn't open. Try again.", true); return false; }
-      location.href = res.data.checkoutUrl;
-      return false;
-    }, "Go to checkout");
-  }
+  /* Stripe top-ups are closed. Funding opens on opening day with your wallet. */
 
   $("several-coins").addEventListener("click", function () {
     var rows = [];
     openSheet("Make several coins", function (body) {
-      body.appendChild(el("p", "", "Build up to 10 coins, pay once on our web checkout, and each one is published after payment. Every coin has its own founding fee ($1 minimum). The 1.5% fee sits inside your amount, never on top."));
+      body.appendChild(el("p", "", "Build up to 10 coins, pay once on our web checkout, and each one is published after payment. Every coin is a $1 starting coin + fees. The 1.5% fee sits inside your $1, never on top. Funding opens on opening day with your wallet."));
       var list = el("div", "cart-list");
       body.appendChild(list);
       function addCoin() {
@@ -276,8 +260,7 @@
           name: field(box, "Coin name", "mc-name-" + n, "text", "", { maxlength: "40", required: "" }),
           symbol: field(box, "Symbol", "mc-sym-" + n, "text", "", { maxlength: "8", required: "" }),
           description: field(box, "One-line description", "mc-desc-" + n, "text", "", { maxlength: "400", required: "" }),
-          supply: field(box, "Supply", "mc-sup-" + n, "text", "", { placeholder: "1,000,000 (500K and 10T work too)", required: "" }),
-          amount: field(box, "Starting amount (USD)", "mc-amt-" + n, "number", "1", { min: "1", step: "1" })
+          supply: field(box, "Supply", "mc-sup-" + n, "text", "", { placeholder: "1,000,000 (500K and 10T work too)", required: "" })
         });
         list.appendChild(box);
       }
@@ -291,13 +274,11 @@
       var coins = [];
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
-        var n = Number(r.amount.value);
-        if (!(n >= 1)) { sheetSay("Coin " + (i + 1) + ": $1 minimum.", true); return false; }
         var sup = window.CCSupply ? window.CCSupply.parse(r.supply.value) : { value: r.supply.value.trim() };
         if (sup.error) { sheetSay("Coin " + (i + 1) + ": " + sup.error, true); return false; }
         var name = r.name.value.trim(), symbol = r.symbol.value.trim().toUpperCase(), desc = r.description.value.trim();
         if (!name || !symbol || !desc || !sup.value) { sheetSay("Coin " + (i + 1) + " needs a name, symbol, description and supply.", true); return false; }
-        coins.push({ name: name, symbol: symbol, description: desc, supply: sup.value, startingAmount: n });
+        coins.push({ name: name, symbol: symbol, description: desc, supply: sup.value, startingAmount: 1 });
       }
       if (!coins.length) { sheetSay("Add at least one coin.", true); return false; }
       if (demo) { sheetSay("Demo: checkout opens here."); return false; }
@@ -310,16 +291,13 @@
   });
 
   $("new-coin").addEventListener("click", function () {
-    var amt;
     openSheet("Make a new coin", function (body) {
-      body.appendChild(el("p", "", "Every coin has its own founding fee, paid on our secure web checkout. Pick your starting amount ($1 minimum). Want your coin to be more attractive? Start with a higher amount. After checkout you come right back here to build it."));
-      amt = field(body, "Starting amount (USD)", "amt", "number", "1", { min: "1", step: "1" });
+      body.appendChild(el("p", "", "Every coin is a $1 starting coin + fees, paid on our secure web checkout. The 1.5% fee sits inside your $1, never on top. After checkout you come right back here to build it. Funding opens on opening day with your wallet."));
+      body.appendChild(el("p", "amount-help", "$1 starting coin + fees."));
     }, async function () {
-      var n = Number(amt.value);
-      if (!(n >= 1)) { sheetSay("$1 minimum.", true); return false; }
       if (demo) { sheetSay("Demo: checkout opens here."); return false; }
       sheetSay("Opening checkout…");
-      var res = await A.call("/account/coins/new", { startingAmount: n });
+      var res = await A.call("/account/coins/new", { startingAmount: 1 });
       if (!res.ok || !res.data.checkoutUrl) { sheetSay(res.data.error || "Checkout didn't open. Try again.", true); return false; }
       location.href = res.data.checkoutUrl;
       return false;
@@ -538,8 +516,7 @@
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
     if (q.get("paid") === "1" && q.get("cart")) say("Payment received. Your coins are being built.");
     else if (q.get("cart_canceled")) say("Checkout canceled. Nothing was charged.");
-    else if (q.get("topup") === "paid") say("Payment received. It has been added to your coin.");
-    else if (q.get("topup") === "canceled") say("Checkout canceled. Nothing was charged.");
+    else if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Top-ups open on opening day with your wallet.");
   }
   $("logout").addEventListener("click", async function () { if (!demo) await A.logout(); location.replace("index.html?info=1"); });
 
