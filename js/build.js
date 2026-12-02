@@ -92,6 +92,21 @@
       setStatus(coinStatus, "Unlock the builder with your coin key first.", true);
       return;
     }
+    const sup = window.CCSupply ? window.CCSupply.parse(document.getElementById("supply").value) : { value: document.getElementById("supply").value.trim() };
+    if (sup.error) {
+      setStatus(coinStatus, sup.error, true);
+      return;
+    }
+    const liveUrl = document.getElementById("liveUrl").value.trim();
+    const liveConsent = document.getElementById("liveConsent").checked;
+    if (liveUrl && !/^https?:\/\//i.test(liveUrl)) {
+      setStatus(coinStatus, "Stream link must start with https://", true);
+      return;
+    }
+    if (liveUrl && !liveConsent) {
+      setStatus(coinStatus, "Tick the box to confirm you agree to share your stream.", true);
+      return;
+    }
     const posts = document.getElementById("posts").value.split("\n").map((s) => s.trim()).filter(Boolean);
     const body = {
       key: coinKey,
@@ -105,6 +120,9 @@
       live: document.getElementById("live").checked,
       posts: posts.length ? posts : undefined,
       imageKey: imageKey || undefined,
+      supply: sup.value,
+      liveUrl: liveUrl || undefined,
+      liveConsent: liveUrl ? true : undefined,
       links: {}
     };
     const x = document.getElementById("link-x").value.trim();

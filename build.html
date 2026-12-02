@@ -95,8 +95,12 @@
               <option value="attached">Attached</option>
             </select>
           </label>
+          <label>Supply: how many coins <span class="opt">set once, never changes</span>
+            <input type="text" id="supply" name="supply" required inputmode="text" autocomplete="off" placeholder="1,000,000 (500K and 10T work too)">
+          </label>
+          <p id="supply-hint" class="form-status" role="status">Everyone who pays into your coin gets their share of this supply, based on the dollars they put in.</p>
           <label>Picture
-            <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp">
+            <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,image/gif">
           </label>
           <label>Story / posts <span class="opt">one per line</span>
             <textarea id="posts" name="posts" rows="4" placeholder="Add posts or story beats"></textarea>
@@ -105,6 +109,8 @@
           <label>X <input type="url" id="link-x" name="x" placeholder="https://x.com/…"></label>
           <label>YouTube or live video <input type="url" id="videoUrl" name="videoUrl" placeholder="https://"></label>
           <label class="check"><input type="checkbox" id="live" name="live"> This video is live</label>
+          <label>Livestream link <span class="opt">optional</span> <input type="url" id="liveUrl" name="liveUrl" placeholder="https://www.twitch.tv/you"></label>
+          <label class="check"><input type="checkbox" id="liveConsent" name="liveConsent"> I agree to share this stream link. Viewers who tap “Want to see them?” are sent here.</label>
           <p id="coin-status" class="form-status" role="status"></p>
           <button class="btn btn-gold" type="submit">Create my coin</button>
         </form>
@@ -170,6 +176,7 @@
   </footer>
   <script src="js/site.js"></script>
   <script src="js/hashtags.js"></script>
+  <script src="js/supply.js"></script>
   <script src="js/build.js"></script>
   <script src="js/config.js"></script>
   <script src="js/consent.js"></script>

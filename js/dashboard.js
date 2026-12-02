@@ -71,6 +71,7 @@
     card.appendChild(head);
     var tag = hashtagOf(c);
     if (tag) card.appendChild(el("span", "tag-pill", tag));
+    if (c.supply && window.CCSupply) card.appendChild(el("p", "coin-story", "Supply: " + window.CCSupply.format(c.supply) + " coins, set by you and fixed."));
     if (c.story || c.tagline) card.appendChild(el("p", "coin-story", c.story || c.tagline));
     var yt = c.videoUrl && M.youtubeEmbed(c.videoUrl);
     if (yt) card.appendChild(M.iframe(yt, (c.name || "Coin") + " video"));
@@ -158,7 +159,10 @@
   async function update(c, patch) {
     if (demo) { Object.assign(c, patch, patch.liveUrl ? { live: true } : {}); if (patch.posts) c.posts = patch.posts.map(function (t) { return { text: t.text || t }; }); renderDeck(); return { ok: true }; }
     var res = await A.call("/account/coins/" + encodeURIComponent(c.id) + "/update", patch);
-    if (res.ok && res.data.coin) { Object.assign(c, res.data.coin); renderDeck(); }
+    if (res.ok && res.data.coin) {
+      ["liveUrl", "livePlatform", "liveKnown", "liveConsentAt"].forEach(function (k) { if (!(k in res.data.coin)) delete c[k]; });
+      Object.assign(c, res.data.coin); renderDeck();
+    }
     return res;
   }
 
@@ -214,16 +218,25 @@
   }
 
   function liveSheet(c) {
-    var input;
+    var input, consent;
     openSheet("Go live with " + c.name, function (body) {
-      body.appendChild(el("p", "", "Go live on TikTok, YouTube, Twitch, Kick, X, Instagram, Facebook or Rumble, then paste your live link. Your coin shows a small live player and sends viewers to your live and your chat."));
-      input = field(body, "Live link", "live-url", "url", c.liveUrl || "", { placeholder: "https://www.tiktok.com/@you/live" });
+      body.appendChild(el("p", "", "Paste the link to wherever you stream: TikTok, YouTube, Twitch, Kick, X, Instagram, Facebook, Rumble, or any other https page. When someone taps “Want to see them?” on your coin, we send them to this link."));
+      input = field(body, "Stream link", "live-url", "url", c.liveUrl || "", { placeholder: "https://www.tiktok.com/@you/live" });
+      var lab = el("label", "check");
+      consent = el("input"); consent.type = "checkbox"; consent.id = "live-consent"; consent.checked = !!c.liveConsentAt;
+      lab.appendChild(consent);
+      lab.appendChild(document.createTextNode(" I agree to share this link publicly on my coin."));
+      body.appendChild(lab);
+      body.appendChild(el("p", "empty", "Leave the link empty and save to turn it off."));
     }, async function () {
       var v = input.value.trim();
-      if (v && !M.liveInfo(v)) { sheetSay("Paste a live link from TikTok, YouTube, Twitch, Kick, X, Instagram, Facebook or Rumble.", true); return false; }
-      var res = await update(c, { liveUrl: v });
+      if (v && !/^https?:\/\//i.test(v)) { sheetSay("The link has to start with https://", true); return false; }
+      if (v && !M.liveInfo(v.replace(/^http:/i, "https:"))) { sheetSay("That doesn't look like a public web address.", true); return false; }
+      if (v && !consent.checked) { sheetSay("Tick the box to confirm you agree to share this link.", true); return false; }
+      var res = await update(c, { liveUrl: v, liveConsent: v ? true : undefined });
       if (!res.ok) { sheetSay(res.data && res.data.error || "That didn't save.", true); return false; }
-      if (v) M.showPip(c.name, v);
+      if (v && res.data && res.data.coin) { c.liveUrl = res.data.coin.liveUrl; c.livePlatform = res.data.coin.livePlatform; }
+      if (v) M.showPip(c.name, c.liveUrl || v);
       say(v ? c.name + " is live." : "Live link cleared.");
       return true;
     });
@@ -264,20 +277,57 @@
     }, "Add coin");
   });
 
+  /* Picture upload: same signed-upload flow as the build page (we never touch the file ourselves). */
+  async function uploadPicture(file) {
+    var signed = await fetch(API + "/coins/upload-url", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ contentType: file.type, contentLength: file.size }) });
+    var meta = await signed.json().catch(function () { return {}; });
+    if (!signed.ok) return { error: meta.error || "The picture didn't upload." };
+    var form = new FormData();
+    Object.keys(meta.fields || {}).forEach(function (k) { form.append(k, meta.fields[k]); });
+    form.append("file", file);
+    var put = await fetch(meta.url, { method: "POST", body: form });
+    if (!put.ok) return { error: "The picture didn't upload." };
+    return { key: meta.key };
+  }
+
   function createSheet(slot) {
     var f = {};
     openSheet("Build your new coin", function (body) {
-      body.appendChild(el("p", "", "Paid and ready. Name it, tell its story, and it joins your account. Your #NameCOV hashtag comes with it."));
+      body.appendChild(el("p", "", "Paid and ready. Name it, tell its story, choose how many coins exist, and it joins your account. Your #NameCOV hashtag comes with it."));
       f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
       f.symbol = field(body, "Symbol", "c-sym", "text", "", { maxlength: "8", required: "" });
       f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
       f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
+      f.supply = field(body, "Supply: how many coins (set once, never changes)", "c-supply", "text", "", { placeholder: "1,000,000 (500K and 10T work too)", autocomplete: "off", required: "" });
+      body.appendChild(el("p", "empty", "Everyone who pays into your coin gets their share of this supply, based on the dollars they put in."));
+      f.picture = field(body, "Coin picture", "c-pic", "file", "", { accept: "image/png,image/jpeg,image/webp,image/gif" });
       f.videoUrl = field(body, "YouTube link (optional)", "c-yt", "url", "", {});
+      f.liveUrl = field(body, "Stream link (optional)", "c-live", "url", "", { placeholder: "https://www.twitch.tv/you" });
+      var lab = el("label", "check");
+      f.consent = el("input"); f.consent.type = "checkbox"; f.consent.id = "c-live-consent";
+      lab.appendChild(f.consent);
+      lab.appendChild(document.createTextNode(" I agree to share my stream link. Viewers who tap “Want to see them?” are sent there."));
+      body.appendChild(lab);
     }, async function () {
-      var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: "new" };
+      var sup = window.CCSupply ? window.CCSupply.parse(f.supply.value) : { value: f.supply.value.trim() };
+      if (sup.error) { sheetSay(sup.error, true); return false; }
+      var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: "new", supply: sup.value };
       if (f.videoUrl.value.trim()) {
         if (!M.youtubeEmbed(f.videoUrl.value)) { sheetSay("Paste a YouTube link for the video.", true); return false; }
         body.videoUrl = f.videoUrl.value.trim();
+      }
+      var live = f.liveUrl.value.trim();
+      if (live) {
+        if (!/^https?:\/\//i.test(live)) { sheetSay("The stream link has to start with https://", true); return false; }
+        if (!f.consent.checked) { sheetSay("Tick the box to confirm you agree to share your stream.", true); return false; }
+        body.liveUrl = live; body.liveConsent = true;
+      }
+      var file = f.picture.files && f.picture.files[0];
+      if (file && !demo) {
+        sheetSay("Uploading your picture…");
+        var up = await uploadPicture(file);
+        if (up.error) { sheetSay(up.error, true); return false; }
+        body.imageKey = up.key;
       }
       var res = await A.call("/account/coins/create", body);
       if (!res.ok) { sheetSay(res.data.error || "That didn't save.", true); return false; }

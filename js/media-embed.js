@@ -38,7 +38,11 @@
     if (!u || u.protocol !== "https:") return null;
     var host = u.hostname.toLowerCase();
     var platform = LIVE[host];
-    if (!platform) return null;
+    if (!platform) {
+      // Any other https site is fine when the creator chose to share it (the server checked it). No embed, link only.
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) || /^\d+(\.\d+){3}$/.test(host) || u.username || u.password) return null;
+      return { url: u.href, platform: "Other site", embed: "", handle: "", known: false, host: host };
+    }
     var embed = "";
     var parent = location.hostname || "covenchain.xyz";
     var bits = u.pathname.split("/").filter(Boolean);
@@ -51,7 +55,7 @@
       embed = "https://player.kick.com/" + encodeURIComponent(bits[0]) + "?muted=true";
     }
     var handle = bits[0] && bits[0].charAt(0) === "@" ? bits[0] : (bits[0] || "");
-    return { url: u.href, platform: platform, embed: embed, handle: handle };
+    return { url: u.href, platform: platform, embed: embed, handle: handle, known: true, host: host };
   }
 
   function liveCopy(name, info) {

@@ -70,6 +70,31 @@
           el.textContent = "Starting amount: $" + n.toFixed(2);
         }
       }
+      if (data.supply && window.CCSupply) {
+        const sp = document.getElementById("coin-supply");
+        sp.hidden = false;
+        sp.textContent = "Supply: " + window.CCSupply.format(data.supply) + " coins (set by the creator, fixed)";
+      }
+      // "Want to see them?" opens wherever the creator streams. The creator agreed to share the link; https only.
+      if (data.liveUrl && /^https:\/\//i.test(data.liveUrl)) {
+        const watch = document.getElementById("coin-watch");
+        let host = "";
+        try { host = new URL(data.liveUrl).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
+        if (host) {
+          watch.hidden = false;
+          const b = document.createElement("a");
+          b.className = "btn btn-gold";
+          b.href = data.liveUrl;
+          b.target = "_blank";
+          b.rel = "noopener noreferrer nofollow";
+          b.textContent = "Want to see them?";
+          watch.appendChild(b);
+          const note = document.createElement("span");
+          note.className = "opt";
+          note.textContent = data.livePlatform && data.liveKnown !== false ? " Opens " + data.livePlatform + "." : " Opens " + host + ", a site Covenchain does not run.";
+          watch.appendChild(note);
+        }
+      }
       document.getElementById("coin-story").textContent = data.story || "";
       if (data.iconUrl) {
         const icon = document.getElementById("coin-icon");
