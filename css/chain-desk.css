@@ -462,7 +462,7 @@
 }
 .wallet-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
 
-/* Handoff dialog — no custody, no on-site buy */
+/* Handoff dialog — payment is web only */
 .handoff[open] {
   display: grid;
   border: 1px solid var(--line-strong);

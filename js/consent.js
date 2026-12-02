@@ -35,7 +35,7 @@
     box.innerHTML =
       '<p><strong>Cookies, kept simple.</strong> Covenchain uses its own first-party cookies to keep you signed in and remember your choices. ' +
       'With your OK, we also count visits with Google Analytics so we know which stories land. ' +
-      '<a href="whitepaper.html#terms-explainer">How we use them</a></p>' +
+      '<a href="terms.html">How we use them</a></p>' +
       '<div class="cc-consent-actions">' +
       '<button type="button" class="btn btn-ghost" data-consent="essential">Only essential</button>' +
       '<button type="button" class="btn btn-gold" data-consent="all">Accept</button>' +

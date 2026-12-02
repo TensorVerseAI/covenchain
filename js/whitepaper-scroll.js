@@ -663,7 +663,7 @@
         const mock = $("#houseMock");
         const happy = $("#houseHappy");
         mock?.classList.add("is-on");
-        if (happy) happy.innerHTML = "<strong>The house won.</strong> On Covenchain, the pay for checking work doesn’t go to a company. It goes back to the people on the network who made the trade possible. The platform fee is 1.5% when you buy and 1.5% when you sell.";
+        if (happy) happy.innerHTML = "<strong>The house won.</strong> On Covenchain, 1% of the platform fee goes to Covenant and 0.5% goes to the people on the network who made the trade possible. The platform fee is 1.5% when you buy and 1.5% when you sell.";
       });
     }
   })();

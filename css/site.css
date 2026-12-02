@@ -935,3 +935,29 @@ ul, ol { list-style: none; }
 }
 .waitlist-status.is-soon { color: var(--cream-mute, #8b8ea3); font-weight: 500; }
 .waitlist-status.is-err { color: #f3d5c4; }
+
+/* Terms page + footer legal link */
+.footer-links { margin: 0.75rem 0 0; }
+.footer-legal a, .footer-links a { color: var(--gold); text-decoration: underline; text-underline-offset: 0.15em; }
+.footer-legal a:hover, .footer-links a:hover { color: var(--gold-2); }
+.legal-doc {
+  max-width: var(--narrow);
+  color: var(--cream);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  padding-bottom: 4rem;
+}
+.legal-doc .legal-meta { color: var(--cream-mute); font-size: 0.95rem; margin: 0 0 1.25rem; }
+.legal-doc h1, .legal-doc h2 {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--cream);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.legal-doc h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+.legal-doc h2 { font-size: 1.2rem; margin: 2.1rem 0 0.65rem; }
+.legal-doc p, .legal-doc li { margin: 0 0 0.85rem; }
+.legal-doc ul { margin: 0 0 1rem 1.2rem; padding: 0; }
+.legal-doc a { color: var(--gold); }
+.legal-doc a:hover { color: var(--gold-2); }

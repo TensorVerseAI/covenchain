@@ -93,7 +93,7 @@
       if (connectBtn) connectBtn.hidden = true;
       if (disconnectBtn) disconnectBtn.hidden = false;
     } else {
-      status.textContent = "Connect through Covenchain. Your keys stay with you. Covenchain does not offer a wallet and does not hold your keys. There is no buy or sell flow on this site.";
+      status.textContent = "Connect through Covenchain. Your keys stay with you. Covenchain does not offer a wallet and does not hold your keys. You can create, top up and trade coins on this site.";
       if (connectBtn) connectBtn.hidden = false;
       if (disconnectBtn) disconnectBtn.hidden = true;
     }
@@ -104,7 +104,7 @@
     var found = getWalletProvider();
     if (!found) {
       if (status) {
-        status.textContent = "No connector showed up in this browser. Connect through Covenchain when you’re ready. Covenchain does not offer a wallet, and there is no buy or sell flow on this site.";
+        status.textContent = "No connector showed up in this browser. Connect through Covenchain when you’re ready. Covenchain does not offer a wallet, You can create, top up and trade coins on this site.";
       }
       return;
     }

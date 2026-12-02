@@ -18,7 +18,7 @@
   {
     "kicker": "04  ·  You sign",
     "title": "You sign. Your keys stay with you.",
-    "body": "Covenchain does not offer a wallet and never holds your keys or funds. You sign, and Covenchain records the deal. People can favorite and watch coins without signing anything."
+    "body": "Covenchain does not offer a wallet and never holds your keys. Coins you create or buy are recorded on your account until you connect a wallet. You sign, and Covenchain records the deal. People can favorite and watch coins without signing anything."
   },
   {
     "kicker": "05  ·  Deal inception",
