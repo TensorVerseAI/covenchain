@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Login — Covenant | Your Covenchain account</title>
+  <meta name="description" content="Sign in to Covenchain with your email and a one-time code. One account holds every coin you make. People agree. Physics seals it.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://covenchain.xyz/login.html">
+  <meta property="og:title" content="Login — Covenant | Your Covenchain account">
+  <meta property="og:description" content="Sign in to Covenchain with your email and a one-time code. One account holds every coin you make. People agree. Physics seals it.">
+  <meta property="og:url" content="https://covenchain.xyz/login.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Covenant">
+  <meta property="og:image" content="https://covenchain.xyz/img/og-share.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="auth">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
+        <span class="brand-name">Covenant</span>
+        <span class="brand-tag">People agree. Physics seals it.</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html#discover">The app</a>
+        <a href="index.html#create-coin">Create a coin</a>
+        <a href="index.html#waitlist">Join the waitlist</a>
+        <a href="/about">About</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="builders.html">Builders</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="auth-wrap">
+    <section class="auth-card">
+      <p class="eyebrow">Your account</p>
+      <h1>Sign in to Covenchain.</h1>
+      <p>Type your email and we send you a one-time code. No password to remember. One account holds every coin you make, and your browser keeps you signed in.</p>
+      <form id="email-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-gold" type="submit">Email me a code</button>
+      </form>
+      <form id="code-form" hidden novalidate>
+        <p>We sent a 6-digit code to <strong id="sent-to"></strong>. It works once and lasts 15 minutes.</p>
+        <div class="field">
+          <label for="code">Sign-in code</label>
+          <input id="code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        </div>
+        <div class="cta-row" style="margin-top:0">
+          <button class="btn btn-gold" type="submit">Sign in</button>
+          <button class="btn btn-ghost" type="button" id="use-other">Use another email</button>
+        </div>
+      </form>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      <p class="empty">Already made a coin with your waitlist email? It shows up on your dashboard the moment you sign in. Made one with another email? Paste its coin key once on the dashboard and it joins your account.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Covenchain · <em>People agree. Physics seals it.</em></p>
+      <p>Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.</p>
+    </div>
+    <div class="wrap footer-ownership">
+      <p class="tv-wordmark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 20" width="168" height="20" role="img" aria-labelledby="tvWordmarkTitle" focusable="false">
+          <title id="tvWordmarkTitle">TensorVerse</title>
+          <defs>
+            <linearGradient id="tvWordmarkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#00f9fd"/>
+              <stop offset="0.52" stop-color="#8537fd"/>
+              <stop offset="1" stop-color="#fa01f6"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="15.5" fill="url(#tvWordmarkGrad)">TensorVerse</text>
+        </svg>
+      </p>
+      <p>Powered by TensorVerse</p>
+      <p>Covenchain™ and Project Covenant™ are trademarks of TensorVerse</p>
+      <p>© 2025–2026 TensorVerse. All rights reserved.</p>
+    </div>
+    <div class="wrap footer-legal">
+      <p>Covenant is a quantum notary of the record: a timestamped witness that an entangled state happened and decohered. Covenchain isn’t a commissioned legal notary, a broker, an exchange or a money transmitter, doesn’t offer a wallet, doesn’t hold keys or funds, and doesn’t give legal, tax or financial advice. Payments for the founding creator fee are final, except where the law requires a refund. That fee is a one-time setup fee paid to Covenchain on the web. There is no buy or sell flow for coins on this site, in the app or in the MCP. IBM Quantum is the hardware in the middle, not the ledger. IBM, Phantom, MetaMask, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named to describe compatibility; Covenchain is independent and isn’t run or endorsed by any of them.</p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/consent.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/account-api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

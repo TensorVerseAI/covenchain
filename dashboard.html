@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard — Covenant | Your coins on Covenchain</title>
+  <meta name="description" content="Your Covenchain dashboard: chain status, every coin on your account, coins on the market, YouTube video, live links, chat and posts.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://covenchain.xyz/dashboard.html">
+  <meta property="og:title" content="Dashboard — Covenant | Your coins on Covenchain">
+  <meta property="og:description" content="Your Covenchain dashboard: chain status, every coin on your account, coins on the market, YouTube video, live links, chat and posts.">
+  <meta property="og:url" content="https://covenchain.xyz/dashboard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Covenant">
+  <meta property="og:image" content="https://covenchain.xyz/img/og-share.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script>try{if(localStorage.getItem("cc_theme")==="light")document.documentElement.classList.add("pre-light");}catch(e){}</script>
+</head>
+<body class="dash">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
+        <span class="brand-name">Covenant</span>
+        <span class="brand-tag">People agree. Physics seals it.</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html#discover">The app</a>
+        <a href="index.html#create-coin">Create a coin</a>
+        <a href="index.html#waitlist">Join the waitlist</a>
+        <a href="/about">About</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="builders.html">Builders</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="dash-main">
+    <div class="dash-top">
+      <div>
+        <p class="eyebrow" id="who">Your dashboard</p>
+        <h1>Your coins on Covenchain.</h1>
+      </div>
+      <div class="dash-tools">
+        <button class="btn btn-gold" type="button" id="new-coin">Make a new coin</button>
+        <button class="btn btn-ghost" type="button" id="claim-open">Add a coin I made</button>
+        <button class="btn btn-ghost" type="button" id="theme-toggle" aria-pressed="false">Light mode</button>
+        <a class="btn btn-ghost" href="index.html?info=1">About Covenchain</a>
+        <button class="btn btn-ghost" type="button" id="logout">Sign out</button>
+      </div>
+    </div>
+    <div class="dash-grid">
+      <section class="panel" aria-labelledby="my-coins-h">
+        <h2 id="my-coins-h">My coins</h2>
+        <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="My coins. Swipe, drag or use the arrow keys.">
+          <div class="deck-track" id="deck-track"></div>
+        </div>
+        <div class="deck-nav">
+          <button class="btn btn-ghost" type="button" id="prev" aria-label="Previous coin">‹</button>
+          <div class="deck-dots" id="deck-dots" role="tablist"></div>
+          <button class="btn btn-ghost" type="button" id="next" aria-label="Next coin">›</button>
+        </div>
+        <div id="slots"></div>
+      </section>
+      <div class="dash-side" style="display:grid;gap:1rem;align-content:start">
+        <section class="panel" aria-labelledby="status-h">
+          <h2 id="status-h">Covenchain status</h2>
+          <div class="status-row" id="chain-status">
+            <div class="stat"><b id="st-ledger">…</b><span>Ledger</span></div>
+            <div class="stat"><b id="st-height">…</b><span>Sealed batches</span></div>
+            <div class="stat"><b id="st-coins">…</b><span>Coins on the market</span></div>
+            <div class="stat"><b id="st-mine">…</b><span>Coins on my account</span></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="market-h">
+          <h2 id="market-h">Coins on the market</h2>
+          <div class="market-list" id="market"></div>
+        </section>
+      </div>
+    </div>
+    <p class="status" id="dash-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog class="sheet" id="sheet">
+    <form method="dialog" id="sheet-form">
+      <h3 id="sheet-title"></h3>
+      <div id="sheet-body"></div>
+      <p class="status" id="sheet-status" role="status" aria-live="polite"></p>
+      <div class="cta-row" style="margin-top:0.8rem">
+        <button class="btn btn-gold" value="ok" id="sheet-ok">Save</button>
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Close</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Covenchain · <em>People agree. Physics seals it.</em></p>
+      <p>Covenchain is the product. Project Covenant is the name behind it. A TensorVerse project.</p>
+    </div>
+    <div class="wrap footer-ownership">
+      <p class="tv-wordmark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 20" width="168" height="20" role="img" aria-labelledby="tvWordmarkTitle" focusable="false">
+          <title id="tvWordmarkTitle">TensorVerse</title>
+          <defs>
+            <linearGradient id="tvWordmarkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#00f9fd"/>
+              <stop offset="0.52" stop-color="#8537fd"/>
+              <stop offset="1" stop-color="#fa01f6"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="15.5" fill="url(#tvWordmarkGrad)">TensorVerse</text>
+        </svg>
+      </p>
+      <p>Powered by TensorVerse</p>
+      <p>Covenchain™ and Project Covenant™ are trademarks of TensorVerse</p>
+      <p>© 2025–2026 TensorVerse. All rights reserved.</p>
+    </div>
+    <div class="wrap footer-legal">
+      <p>Covenant is a quantum notary of the record: a timestamped witness that an entangled state happened and decohered. Covenchain isn’t a commissioned legal notary, a broker, an exchange or a money transmitter, doesn’t offer a wallet, doesn’t hold keys or funds, and doesn’t give legal, tax or financial advice. Payments for the founding creator fee are final, except where the law requires a refund. That fee is a one-time setup fee paid to Covenchain on the web. There is no buy or sell flow for coins on this site, in the app or in the MCP. IBM Quantum is the hardware in the middle, not the ledger. IBM, Phantom, MetaMask, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named to describe compatibility; Covenchain is independent and isn’t run or endorsed by any of them.</p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/hashtags.js"></script>
+  <script src="js/consent.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/account-api.js"></script>
+  <script src="js/media-embed.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+(function () {
+  var cfg = window.COVENCHAIN_CONFIG || {};
+  var A = window.CCAccount, M = window.CCMedia, H = window.CovenchainHashtags;
+  var API = cfg.API;
+  var SITE = "https://covenchain.xyz";
+  var demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]demo=1/.test(location.search);
+  var state = { coins: [], slots: [], index: 0 };
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function say(text, err) { var s = $("dash-status"); s.textContent = text || ""; s.classList.toggle("is-err", !!err); s.classList.toggle("is-ok", !err && !!text); }
+
+  /* ---------- theme ---------- */
+  function setTheme(light) {
+    document.body.classList.toggle("theme-light", light);
+    document.documentElement.classList.toggle("pre-light", light);
+    $("theme-toggle").textContent = light ? "Dark mode" : "Light mode";
+    $("theme-toggle").setAttribute("aria-pressed", light ? "true" : "false");
+    try { localStorage.setItem("cc_theme", light ? "light" : "dark"); } catch (e) {}
+  }
+  var startLight = false;
+  try { startLight = localStorage.getItem("cc_theme") === "light"; } catch (e) {}
+  if (/[?&]theme=light/.test(location.search)) startLight = true;
+  setTheme(startLight);
+  $("theme-toggle").addEventListener("click", function () { setTheme(!document.body.classList.contains("theme-light")); });
+
+  /* ---------- sheet (dialog) ---------- */
+  var sheet = $("sheet"), onSave = null;
+  function openSheet(title, build, save, okLabel) {
+    $("sheet-title").textContent = title;
+    var body = $("sheet-body"); body.innerHTML = "";
+    build(body);
+    $("sheet-status").textContent = "";
+    $("sheet-ok").textContent = okLabel || "Save";
+    $("sheet-ok").hidden = !save;
+    onSave = save;
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+  }
+  function sheetSay(t, err) { var s = $("sheet-status"); s.textContent = t || ""; s.classList.toggle("is-err", !!err); }
+  $("sheet-form").addEventListener("submit", async function (ev) {
+    if (ev.submitter && ev.submitter.value !== "ok") return;
+    if (!onSave) return;
+    ev.preventDefault();
+    var done = await onSave();
+    if (done) sheet.close();
+  });
+  function field(parent, label, id, type, value, attrs) {
+    var f = el("div", "field");
+    var l = el("label", "", label); l.htmlFor = id;
+    var i = type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+    if (type !== "textarea") i.type = type || "text";
+    i.id = id; i.value = value || "";
+    Object.keys(attrs || {}).forEach(function (k) { i.setAttribute(k, attrs[k]); });
+    f.appendChild(l); f.appendChild(i); parent.appendChild(f);
+    return i;
+  }
+
+  /* ---------- coin deck with swipe/drag ---------- */
+  function hashtagOf(c) { return c.hashtag || (H && H.coinHashtag ? H.coinHashtag(c.name || "") : ""); }
+  function coinUrl(c) { return c.coinUrl || SITE + "/coin.html?id=" + encodeURIComponent(c.id); }
+  function shareOf(c) { return c.shareText || (H && H.shareText ? H.shareText({ name: c.name, url: coinUrl(c) }) : hashtagOf(c) + " " + coinUrl(c)); }
+
+  function coinCard(c) {
+    var card = el("article", "coin-card");
+    var head = el("div", "coin-head");
+    if (c.iconUrl && /^https:\/\//.test(c.iconUrl)) { var img = el("img"); img.src = c.iconUrl; img.alt = ""; img.width = 64; img.height = 64; img.draggable = false; head.appendChild(img); }
+    else head.appendChild(el("span", "coin-ph"));
+    var t = el("div");
+    t.appendChild(el("h3", "", c.name || "Coin"));
+    t.appendChild(el("span", "sym", "$" + (c.symbol || "") + " · " + (c.status === "prelaunch" ? "Founder coin, live in the app at spring launch" : "Live")));
+    head.appendChild(t);
+    card.appendChild(head);
+    var tag = hashtagOf(c);
+    if (tag) card.appendChild(el("span", "tag-pill", tag));
+    if (c.story || c.tagline) card.appendChild(el("p", "coin-story", c.story || c.tagline));
+    var yt = c.videoUrl && M.youtubeEmbed(c.videoUrl);
+    if (yt) card.appendChild(M.iframe(yt, (c.name || "Coin") + " video"));
+    var posts = (c.posts || []).slice(-2);
+    posts.forEach(function (p) { card.appendChild(el("p", "coin-story", "“" + (p.text || p) + "”")); });
+    var actions = el("div", "coin-actions");
+    function act(label, fn, gold) { var b = el("button", "btn " + (gold ? "btn-gold" : "btn-ghost"), label); b.type = "button"; b.addEventListener("click", function () { fn(c); }); actions.appendChild(b); }
+    act("Post", postSheet, true);
+    act("Chat", chatSheet);
+    act("YouTube video", videoSheet);
+    act(c.liveUrl ? "Watch live" : "Go live", function (coin) { if (coin.liveUrl) M.showPip(coin.name, coin.liveUrl); else liveSheet(coin); });
+    if (c.liveUrl) act("Change live link", liveSheet);
+    var open = el("a", "btn btn-ghost", "Coin page"); open.href = coinUrl(c); actions.appendChild(open);
+    card.appendChild(actions);
+    card.appendChild(M.copyBlock("Share text", shareOf(c)));
+    return card;
+  }
+
+  function renderDeck() {
+    var track = $("deck-track"), dots = $("deck-dots");
+    track.innerHTML = ""; dots.innerHTML = "";
+    if (!state.coins.length) {
+      var empty = el("div", "deck-card");
+      var c = el("article", "coin-card");
+      c.appendChild(el("h3", "", "Your first coin starts here."));
+      c.appendChild(el("p", "coin-story", "Tap “Make a new coin”, pay the coin fee on our web checkout, and build it right on this page. Made one already? Tap “Add a coin I made” and paste its coin key once."));
+      empty.appendChild(c); track.appendChild(empty);
+    }
+    state.coins.forEach(function (c, i) {
+      var slide = el("div", "deck-card");
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-label", (i + 1) + " of " + state.coins.length + ": " + (c.name || "coin"));
+      slide.appendChild(coinCard(c));
+      track.appendChild(slide);
+      var d = el("button"); d.type = "button"; d.setAttribute("aria-label", "Show " + (c.name || "coin"));
+      d.addEventListener("click", function () { go(i); });
+      dots.appendChild(d);
+    });
+    $("st-mine").textContent = String(state.coins.length);
+    go(Math.min(state.index, Math.max(0, state.coins.length - 1)));
+  }
+  function go(i) {
+    var n = Math.max(1, state.coins.length);
+    state.index = (i + n) % n;
+    $("deck-track").style.transform = "translateX(" + (-100 * state.index) + "%)";
+    Array.prototype.forEach.call($("deck-dots").children, function (d, k) { d.setAttribute("aria-current", k === state.index ? "true" : "false"); });
+  }
+  $("prev").addEventListener("click", function () { go(state.index - 1); });
+  $("next").addEventListener("click", function () { go(state.index + 1); });
+  $("deck").addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowLeft") { go(state.index - 1); ev.preventDefault(); }
+    if (ev.key === "ArrowRight") { go(state.index + 1); ev.preventDefault(); }
+  });
+  (function swipe() {
+    var deck = $("deck"), track = $("deck-track"), startX = 0, startY = 0, dx = 0, active = false, horiz = null;
+    deck.addEventListener("pointerdown", function (ev) {
+      if (ev.target.closest("button, a, iframe, .copy-block, input, textarea")) return;
+      active = true; horiz = null; startX = ev.clientX; startY = ev.clientY; dx = 0;
+    });
+    deck.addEventListener("pointermove", function (ev) {
+      if (!active) return;
+      dx = ev.clientX - startX;
+      var dy = ev.clientY - startY;
+      if (horiz === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        horiz = Math.abs(dx) > Math.abs(dy);
+        if (horiz) { deck.classList.add("is-dragging"); try { deck.setPointerCapture(ev.pointerId); } catch (e) {} }
+      }
+      if (!horiz) return;
+      var w = deck.clientWidth || 1;
+      track.style.transform = "translateX(calc(" + (-100 * state.index) + "% + " + dx + "px))";
+      if (Math.abs(dx) > w) dx = Math.sign(dx) * w;
+    });
+    function end() {
+      if (!active) return;
+      active = false; deck.classList.remove("is-dragging");
+      if (horiz && Math.abs(dx) > Math.min(80, deck.clientWidth * 0.18)) go(state.index + (dx < 0 ? 1 : -1));
+      else go(state.index);
+    }
+    deck.addEventListener("pointerup", end);
+    deck.addEventListener("pointercancel", end);
+    deck.addEventListener("pointerleave", function () { if (active && horiz) end(); });
+  })();
+
+  /* ---------- per-coin actions ---------- */
+  async function update(c, patch) {
+    if (demo) { Object.assign(c, patch, patch.liveUrl ? { live: true } : {}); if (patch.posts) c.posts = patch.posts.map(function (t) { return { text: t.text || t }; }); renderDeck(); return { ok: true }; }
+    var res = await A.call("/account/coins/" + encodeURIComponent(c.id) + "/update", patch);
+    if (res.ok && res.data.coin) { Object.assign(c, res.data.coin); renderDeck(); }
+    return res;
+  }
+
+  function postSheet(c) {
+    var box;
+    openSheet("Post an update for " + c.name, function (body) {
+      body.appendChild(el("p", "", "Your post shows on your coin page. Then share it on X from your own account with the button below."));
+      box = field(body, "Your post", "post-text", "textarea", "", { maxlength: "2000", rows: "4" });
+      var x = el("a", "btn btn-ghost", "Share on X");
+      x.target = "_blank"; x.rel = "noopener";
+      function sync() { x.href = "https://x.com/intent/post?text=" + encodeURIComponent((box.value.trim() ? box.value.trim() + "\n" : "") + shareOf(c)); }
+      box.addEventListener("input", sync); sync();
+      body.appendChild(x);
+    }, async function () {
+      var text = box.value.trim();
+      if (!text) { sheetSay("Write something first.", true); return false; }
+      var posts = (c.posts || []).map(function (p) { return p.text || p; }).concat([text]).slice(-8);
+      var res = await update(c, { posts: posts });
+      if (!res.ok) { sheetSay(res.data && res.data.error || "That didn't save.", true); return false; }
+      say("Posted to " + c.name + ".");
+      return true;
+    }, "Post it");
+  }
+
+  function chatSheet(c) {
+    openSheet("Chat with the " + c.name + " community", function (body) {
+      body.appendChild(el("p", "", "Your community talks where they already are. Covenchain points everyone there and keeps the conversation with you."));
+      var links = (c.links || []).filter(function (l) { return /^(x|telegram|facebook|youtube)$/.test(l.platform); });
+      if (c.liveUrl) { var info = M.liveInfo(c.liveUrl); if (info) links.unshift({ label: "Live chat on " + info.platform, url: info.url }); }
+      links.forEach(function (l) { var a = el("a", "btn btn-ghost", l.label === "X" ? "Open chat on X" : (/^Live/.test(l.label) ? l.label : "Open " + l.label)); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; a.style.margin = "0 0.4rem 0.4rem 0"; body.appendChild(a); });
+      if (!links.length) body.appendChild(el("p", "empty", "Add a Telegram, X or live link to your coin and it shows up here."));
+      var invite = H && H.teamInviteText ? H.teamInviteText({ name: c.name, url: coinUrl(c) }) : "Join the " + c.name + " team on Covenchain. Use " + hashtagOf(c) + " whenever you post. " + coinUrl(c);
+      body.appendChild(M.copyBlock("Team invite", invite));
+    }, null);
+  }
+
+  function videoSheet(c) {
+    var input, preview;
+    openSheet("YouTube video for " + c.name, function (body) {
+      body.appendChild(el("p", "", "Upload your video to YouTube, then paste the link here. We embed it on your coin; YouTube hosts it."));
+      input = field(body, "YouTube link", "yt-url", "url", c.videoUrl || "", { placeholder: "https://www.youtube.com/watch?v=…" });
+      preview = el("div"); body.appendChild(preview);
+      function show() { preview.innerHTML = ""; var src = M.youtubeEmbed(input.value); if (src) preview.appendChild(M.iframe(src, "Video preview")); }
+      input.addEventListener("input", show); show();
+    }, async function () {
+      var v = input.value.trim();
+      if (v && !M.youtubeEmbed(v)) { sheetSay("Paste a YouTube link (youtube.com/watch, youtu.be, shorts or live).", true); return false; }
+      var res = await update(c, { videoUrl: v });
+      if (!res.ok) { sheetSay(res.data && res.data.error || "That didn't save.", true); return false; }
+      say(v ? "Video added to " + c.name + "." : "Video removed.");
+      return true;
+    });
+  }
+
+  function liveSheet(c) {
+    var input;
+    openSheet("Go live with " + c.name, function (body) {
+      body.appendChild(el("p", "", "Go live on TikTok, YouTube, Twitch, Kick, X, Instagram, Facebook or Rumble, then paste your live link. Your coin shows a small live player and sends viewers to your live and your chat."));
+      input = field(body, "Live link", "live-url", "url", c.liveUrl || "", { placeholder: "https://www.tiktok.com/@you/live" });
+    }, async function () {
+      var v = input.value.trim();
+      if (v && !M.liveInfo(v)) { sheetSay("Paste a live link from TikTok, YouTube, Twitch, Kick, X, Instagram, Facebook or Rumble.", true); return false; }
+      var res = await update(c, { liveUrl: v });
+      if (!res.ok) { sheetSay(res.data && res.data.error || "That didn't save.", true); return false; }
+      if (v) M.showPip(c.name, v);
+      say(v ? c.name + " is live." : "Live link cleared.");
+      return true;
+    });
+  }
+
+  /* ---------- new coin, claim, slots ---------- */
+  $("new-coin").addEventListener("click", function () {
+    var amt;
+    openSheet("Make a new coin", function (body) {
+      body.appendChild(el("p", "", "Every coin has its own founding fee, paid on our secure web checkout. Pick your starting amount ($1 minimum). Want your coin to be more attractive? Start with a higher amount. After checkout you come right back here to build it."));
+      amt = field(body, "Starting amount (USD)", "amt", "number", "1", { min: "1", step: "1" });
+    }, async function () {
+      var n = Number(amt.value);
+      if (!(n >= 1)) { sheetSay("$1 minimum.", true); return false; }
+      if (demo) { sheetSay("Demo: checkout opens here."); return false; }
+      sheetSay("Opening checkout…");
+      var res = await A.call("/account/coins/new", { startingAmount: n });
+      if (!res.ok || !res.data.checkoutUrl) { sheetSay(res.data.error || "Checkout didn't open. Try again.", true); return false; }
+      location.href = res.data.checkoutUrl;
+      return false;
+    }, "Go to checkout");
+  });
+
+  $("claim-open").addEventListener("click", function () {
+    var key;
+    openSheet("Add a coin you already made", function (body) {
+      body.appendChild(el("p", "", "Paste the coin key from your payment email (it starts with ccn_). You do this once, and the coin lives on your account from then on."));
+      key = field(body, "Coin key", "claim-key", "password", "", { autocomplete: "off", placeholder: "ccn_…" });
+    }, async function () {
+      var k = key.value.trim();
+      if (!/^ccn_[A-Za-z0-9]{20,64}$/.test(k)) { sheetSay("That doesn't look like a coin key.", true); return false; }
+      var res = await A.call("/account/claim", { key: k });
+      key.value = "";
+      if (!res.ok) { sheetSay(res.data.error || "That key didn't work.", true); return false; }
+      say("Coin added to your account.");
+      load();
+      return true;
+    }, "Add coin");
+  });
+
+  function createSheet(slot) {
+    var f = {};
+    openSheet("Build your new coin", function (body) {
+      body.appendChild(el("p", "", "Paid and ready. Name it, tell its story, and it joins your account. Your #NameCOV hashtag comes with it."));
+      f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
+      f.symbol = field(body, "Symbol", "c-sym", "text", "", { maxlength: "8", required: "" });
+      f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
+      f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
+      f.videoUrl = field(body, "YouTube link (optional)", "c-yt", "url", "", {});
+    }, async function () {
+      var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: "new" };
+      if (f.videoUrl.value.trim()) {
+        if (!M.youtubeEmbed(f.videoUrl.value)) { sheetSay("Paste a YouTube link for the video.", true); return false; }
+        body.videoUrl = f.videoUrl.value.trim();
+      }
+      var res = await A.call("/account/coins/create", body);
+      if (!res.ok) { sheetSay(res.data.error || "That didn't save.", true); return false; }
+      say(body.name + " is on your account. Congrats on your new coin!");
+      load();
+      return true;
+    }, "Create coin");
+  }
+
+  function renderSlots() {
+    var box = $("slots"); box.innerHTML = "";
+    state.slots.forEach(function (s) {
+      var row = el("div", "slot-row");
+      row.appendChild(el("span", "", s.state === "paid" ? "Paid coin, ready to build" : "New coin, waiting on checkout"));
+      if (s.state === "paid") { var b = el("button", "btn btn-gold", "Build it"); b.type = "button"; b.addEventListener("click", function () { createSheet(s); }); row.appendChild(b); }
+      else if (s.checkoutUrl) { var a = el("a", "btn btn-ghost", "Finish checkout"); a.href = s.checkoutUrl; row.appendChild(a); }
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- status + market ---------- */
+  async function getJSON(url) { try { var r = await fetch(url, { headers: { accept: "application/json" } }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+  async function status() {
+    var health = demo ? { ok: true } : await getJSON(API + "/health");
+    var ledger = $("st-ledger");
+    ledger.innerHTML = "";
+    var dot = el("span", "dot" + (health && health.ok ? "" : " is-down"));
+    ledger.appendChild(dot);
+    ledger.appendChild(document.createTextNode(health && health.ok ? "Online" : "Checking"));
+    var head = demo ? { height: 0 } : await getJSON(API + "/batches/head");
+    $("st-height").textContent = head && head.height != null ? String(head.height + 1) : "Spring launch";
+  }
+  async function market() {
+    var data = demo ? { coins: window.__ccDemoMarket || [] } : await getJSON(API + "/coins?limit=50");
+    var list = $("market"); list.innerHTML = "";
+    var items = (data && data.coins) || [];
+    $("st-coins").textContent = String(items.length);
+    if (!items.length) { list.appendChild(el("p", "empty", "Coins show up here as creators make them.")); return; }
+    items.forEach(function (c) {
+      var a = el("a", "market-item"); a.href = SITE + "/coin.html?id=" + encodeURIComponent(c.id);
+      if (c.iconUrl && /^https:\/\//.test(c.iconUrl)) { var i = el("img"); i.src = c.iconUrl; i.alt = ""; i.width = 36; i.height = 36; a.appendChild(i); } else a.appendChild(el("span", "coin-ph"));
+      var t = el("span"); t.appendChild(document.createTextNode((c.name || "Coin") + " ")); t.appendChild(el("small", "", "$" + (c.symbol || "") + " · " + (hashtagOf(c) || "")));
+      a.appendChild(t); list.appendChild(a);
+    });
+  }
+
+  /* ---------- load ---------- */
+  async function load() {
+    var me;
+    if (demo) me = { ok: true, data: window.__ccDemoMe };
+    else me = await A.signedIn();
+    if (!me.ok) { location.replace("login.html"); return; }
+    $("who").textContent = "Signed in as " + me.data.account.email;
+    state.coins = me.data.coins || [];
+    state.slots = me.data.slots || [];
+    renderDeck(); renderSlots();
+    var q = new URLSearchParams(location.search);
+    if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
+  }
+  $("logout").addEventListener("click", async function () { if (!demo) await A.logout(); location.replace("index.html?info=1"); });
+
+  function boot() { load(); status(); market(); }
+  if (demo && !window.__ccDemoMe) {
+    var s = document.createElement("script"); s.src = "js/dashboard-demo.js"; s.onload = boot; document.body.appendChild(s);
+  } else boot();
+})();
