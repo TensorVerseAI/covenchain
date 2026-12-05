@@ -1,6 +1,6 @@
 (function () {
   var cfg = window.COVENCHAIN_CONFIG || {};
-  var A = window.CCAccount, M = window.CCMedia, H = window.CovenchainHashtags;
+  var A = window.CCAccount, M = window.CCMedia, H = window.CovenchainHashtags, T = window.CCTicker;
   var API = cfg.API;
   var SITE = "https://covenchain.xyz";
   var demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]demo=1/.test(location.search);
@@ -71,7 +71,7 @@
     var card = el("article", "coin-card");
     var head = el("div", "coin-head");
     if (c.iconUrl && /^https:\/\//.test(c.iconUrl)) { var img = el("img"); img.src = c.iconUrl; img.alt = ""; img.width = 64; img.height = 64; img.draggable = false; head.appendChild(img); }
-    else head.appendChild(el("span", "coin-ph"));
+    else { var badge = el("span", "coin-ph", c.symbol || "?"); badge.style.fontSize = (c.symbol || "").length > 4 ? "10px" : "16px"; badge.setAttribute("aria-label", "Ticker " + (c.symbol || "not set")); head.appendChild(badge); }
     var t = el("div");
     t.appendChild(el("h3", "", c.name || "Coin"));
     t.appendChild(el("span", "sym", "$" + (c.symbol || "") + " · Founder details saved for the app launch"));
@@ -275,6 +275,7 @@
     var rows = [];
     openSheet("Make several coins", function (body) {
       body.appendChild(el("p", "", "Enter the details for up to 10 coins and pay together. Once payment is confirmed, the coins are created and listed here. Every coin is a $1 starting coin + fees. The 1.5% fee sits inside your $1, never on top. Funding opens on opening day with your wallet."));
+      body.appendChild(el("p", "empty", T.hint));
       var list = el("div", "cart-list");
       body.appendChild(list);
       function addCoin() {
@@ -284,7 +285,7 @@
         box.appendChild(el("p", "", "Coin " + n));
         rows.push({
           name: field(box, "Coin name", "mc-name-" + n, "text", "", { maxlength: "40", required: "" }),
-          symbol: field(box, "Symbol", "mc-sym-" + n, "text", "", { maxlength: "8", required: "" }),
+          symbol: field(box, "Ticker", "mc-sym-" + n, "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" }),
           description: field(box, "One-line description", "mc-desc-" + n, "text", "", { maxlength: "400", required: "" }),
           supply: field(box, "Supply", "mc-sup-" + n, "text", "", { placeholder: "1,000,000 (500K and 10T work too)", required: "" })
         });
@@ -304,6 +305,8 @@
         if (sup.error) { sheetSay("Coin " + (i + 1) + ": " + sup.error, true); return false; }
         var name = r.name.value.trim(), symbol = r.symbol.value.trim().toUpperCase(), desc = r.description.value.trim();
         if (!name || !symbol || !desc || !sup.value) { sheetSay("Coin " + (i + 1) + " needs a name, symbol, description and supply.", true); return false; }
+        var tickerError = T.problem(symbol, state.canUseShortTickers);
+        if (tickerError) { sheetSay("Coin " + (i + 1) + ": " + tickerError, true); return false; }
         coins.push({ name: name, symbol: symbol, description: desc, supply: sup.value, startingAmount: 1 });
       }
       if (!coins.length) { sheetSay("Add at least one coin.", true); return false; }
@@ -314,6 +317,7 @@
   function singleCheckout(slot) {
     openSheet(slot ? "Finish checkout" : "Make a new coin", function (body) {
       body.appendChild(el("p", "", "Pay the $1 starting coin plus processing fees through Stripe. After payment is confirmed, return to your dashboard and choose Build it. Funding opens on opening day with your wallet."));
+      body.appendChild(el("p", "empty", T.hint + " Membership sales are not open yet."));
     }, function () {
       return openCheckout("/account/coins/new", slot ? { slotId: slot.slotId } : { startingAmount: 1 });
     }, "Go to checkout");
@@ -338,7 +342,8 @@
     openSheet("Build your new coin", function (body) {
       body.appendChild(el("p", "", "Paid and ready. Name it, tell its story, choose how many coins exist, and it joins your account. Your #NameCOV hashtag comes with it."));
       f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
-      f.symbol = field(body, "Symbol", "c-sym", "text", "", { maxlength: "8", required: "" });
+      f.symbol = field(body, "Ticker", "c-sym", "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" });
+      body.appendChild(el("p", "empty", T.hint));
       f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
       f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
       var categoryLabel = el("label", "", "Category");
@@ -367,6 +372,8 @@
       var sup = window.CCSupply ? window.CCSupply.parse(f.supply.value) : { value: f.supply.value.trim() };
       if (sup.error) { sheetSay(sup.error, true); return false; }
       var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: f.category.value, supply: sup.value };
+      var tickerError = T.problem(body.symbol, state.canUseShortTickers);
+      if (tickerError) { sheetSay(tickerError, true); return false; }
       var website = f.website.value.trim(), social = f.social.value.trim();
       if (website || social) {
         body.links = {};
@@ -542,6 +549,11 @@
     state.slots = me.data.slots || [];
     state.wallets = me.data.wallets || [];
     state.hasPassword = !!(me.data.account && me.data.account.hasPassword);
+    state.canUseShortTickers = !!(me.data.account && me.data.account.membership && me.data.account.membership.canUseShortTickers === true);
+    var membership = $("membership-status");
+    if (membership) membership.textContent = state.canUseShortTickers
+      ? "Reaper membership active · You can choose 3–8-character tickers, including ABCD-EFGH."
+      : "Reaper is our top membership tier, with exclusive 3–4-character tickers. Other creators can choose 5–8 characters, including ABCD-EFGH. Membership sales are not open yet.";
     renderDeck(); renderSlots(); renderWallets(); renderPassword();
     if (window.CCWallet && !state.watching) { state.watching = true; window.CCWallet.watch(onWalletConnect); }
     var q = new URLSearchParams(location.search);

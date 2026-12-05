@@ -248,7 +248,7 @@
     var url = $("#homeUrl");
     var tag = $("#coinHashtag");
     if (name) create.name = name.value.trim();
-    if (ticker) create.ticker = ticker.value.trim().replace(/^\$/, "").toUpperCase().slice(0, 12);
+    if (ticker) create.ticker = ticker.value.trim().replace(/^\$/, "").toUpperCase();
     if (url) create.homeUrl = url.value.trim();
     syncSignatureHashtag();
   }
@@ -323,8 +323,8 @@
     var img = create.images[0];
     var icon = img
       ? '<img src="' + escapeAttr(img.url) + '" alt="" width="70" height="70">'
-      : '<div class="coin-card-fallback" aria-hidden="true">' +
-          escapeHtml((create.ticker || create.name || "C").replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "C") +
+      : '<div class="coin-card-fallback" style="font-size:' + (create.ticker.length > 4 ? '11px' : '20px') + '" aria-label="Ticker">' +
+          escapeHtml(create.ticker || "?") +
         "</div>";
     var title = escapeHtml(create.name || "Untitled coin") +
       (create.ticker ? ' <span class="coin-sym">$' + escapeHtml(create.ticker) + "</span>" : "");
@@ -385,6 +385,7 @@
     readFieldsFromDom();
     if (n === 1) {
       if (!create.name) return "Please name the coin. That’s how it shows up on its page and in discover.";
+      if (create.ticker && window.CCTicker) return window.CCTicker.syntaxProblem(create.ticker);
     }
     if (n === 2) {
       if (!create.homeKind) return "Pick a website or a Facebook page as the coin’s primary home.";

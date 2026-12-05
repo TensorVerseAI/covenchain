@@ -639,7 +639,7 @@
 
           <div class="create-panel" data-step="1">
             <h3>What’s the coin called?</h3>
-            <p class="step-lead">Give it a name people will see on its page and in Discover. A short ticker is optional.</p>
+            <p class="step-lead">Give it a name for its future app listing. A ticker is optional in this preview.</p>
             <div class="create-fields">
               <label>
                 Coin name
@@ -647,9 +647,10 @@
               </label>
               <label>
                 Ticker <span class="opt">(optional)</span>
-                <input type="text" id="coinTicker" name="coinTicker" maxlength="12" autocomplete="off" placeholder="TICKER">
+                <input type="text" id="coinTicker" name="coinTicker" maxlength="9" autocomplete="off" placeholder="TICKER" aria-describedby="ticker-rules">
               </label>
             </div>
+            <p id="ticker-rules">Use 3–8 letters or numbers, or a format like ABCD-EFGH. Creating a coin with a 3–4-character ticker requires Reaper, our top membership tier. Membership sales are not open yet.</p>
             <p class="create-error" role="status"></p>
             <div class="create-nav">
               <button type="button" class="btn btn-gold" data-next-step>Next</button>
@@ -1414,6 +1415,7 @@
 
   <script src="js/site.js"></script>
   <script src="js/hashtags.js"></script>
+  <script src="js/ticker.js"></script>
   <script src="js/chain-desk.js"></script>
   <script src="js/config.js"></script>
   <script src="js/consent.js"></script>
