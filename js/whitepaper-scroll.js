@@ -643,10 +643,10 @@
         const happy = $("#compareHappy");
         compare.classList.add("is-on");
         if (!happy) return;
-        if (which === "store") {
-          happy.innerHTML = "<strong>One website.</strong> That website decides who gets seen. Everyone’s competing inside somebody else’s storefront for the same eyeballs.";
+        if (which === "agree") {
+          happy.innerHTML = "<strong>People agree.</strong> Every deal waits for a 100% verifier match. Until they all agree, the batch stays open.";
         } else {
-          happy.innerHTML = "<strong>A whole chain.</strong> Use your own media and your own name to stand behind the coins you create.";
+          happy.innerHTML = "<strong>Physics seals it.</strong> A Bell test on IBM quantum hardware stamps the batch. No key or code is ever created. Software can lie about what it did; physics can’t.";
         }
       };
       compare.addEventListener("click", (e) => {
@@ -654,7 +654,7 @@
         if (!btn) return;
         setCompare(btn.getAttribute("data-compare"));
       });
-      setCompare("chain");
+      setCompare("seal");
     }
 
     const houseBtn = $("#houseGo");

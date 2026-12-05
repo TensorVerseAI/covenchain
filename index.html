@@ -90,7 +90,7 @@
           "name": "I paid but my key email didn’t arrive. What do I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "First check your spam, junk and promotions folders for a message from hello@covenchain.xyz, and search your inbox for “Covenchain”. The key email normally arrives within a few minutes. If a send fails we retry automatically and send you a fresh key, and the old one stops working. Still nothing after 15 minutes? Email hello@covenchain.xyz from the address you used to join and we’ll get your key resent."
+            "text": "First check your spam, junk and promotions folders for a message from hello@covenchain.xyz, and search your inbox for “Covenchain”. The key email normally arrives within a few minutes. If a send fails we retry automatically and send you a fresh key, and the old one stops working. You can also request a new key on this page, using the email you joined with. We’ll email the key to that address if you have a paid coin that hasn’t been created yet, and the old key stops working. You’ll get the same reply either way. Still stuck? Email hello@covenchain.xyz."
           }
         },
         {
@@ -1185,8 +1185,21 @@
           <p>Type your email in the Join the waitlist box on this page and press the button. We email you a welcome message right away with your checkout code and a link to the $1 checkout page, plus Covenchain launch news. You can unsubscribe anytime.</p>
           <h3>How do I get my $1 coin?</h3>
           <p>Join the waitlist, open the checkout link in your welcome email, and pay the $1 starting coin + fees. Right after you pay, we email your coin key. Paste that key on the build page, or give it to your AI chat with the Covenchain MCP, and create your coin.</p>
+                    <div id="resend-key"></div>
           <h3>I paid but my key email didn’t arrive. What do I do?</h3>
-          <p>First check your spam, junk and promotions folders for a message from hello@covenchain.xyz, and search your inbox for “Covenchain”. The key email normally arrives within a few minutes. If a send fails we retry automatically and send you a fresh key, and the old one stops working. Still nothing after 15 minutes? Email <a href="mailto:hello@covenchain.xyz">hello@covenchain.xyz</a> from the address you used to join and we’ll get your key resent.</p>
+          <p>First check your spam, junk and promotions folders for a message from hello@covenchain.xyz, and search your inbox for “Covenchain”. The key email normally arrives within a few minutes. If a send fails we retry automatically and send you a fresh key, and the old one stops working. You can also request a new key below, using the email you joined with. We’ll email the key to that address if you have a paid coin that hasn’t been created yet, and the old key stops working. You’ll get the same reply either way. Still stuck? Email <a href="mailto:hello@covenchain.xyz">hello@covenchain.xyz</a>.</p>
+          <form class="waitlist-form reveal" id="resendKeyForm" novalidate>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email" required maxlength="254">
+            </label>
+            <div class="waitlist-hp" aria-hidden="true">
+              <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <button class="btn btn-gold" type="submit">Resend my key</button>
+            <p class="waitlist-note">We’ll email a new key to this address if you have a paid coin that hasn’t been created yet. The old key stops working. Check your inbox and spam folder.</p>
+            <p class="waitlist-status" id="resendKeyStatus" role="status"></p>
+          </form>
           <h3>Can I make more than one coin with a key?</h3>
           <p>No. Each coin key makes one coin, and once it is used it can’t make another. A key can’t be shared or reused, so keep it private until you create your coin.</p>
           <h3>When does the Covenchain app launch?</h3>
