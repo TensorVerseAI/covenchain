@@ -131,6 +131,15 @@
     showJoined();
   }
 
+  var started = false;
+  function markStarted() {
+    if (started) return;
+    started = true;
+    try { window.CovenchainAnalytics && CovenchainAnalytics.track("waitlist_signup_started"); } catch (err) {}
+  }
+  form.addEventListener("focusin", markStarted);
+  form.addEventListener("input", markStarted);
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var data = new FormData(form);
@@ -160,6 +169,7 @@
     }).then(function (body) {
       if (!body || body.ok !== true) throw new Error("not-live");
       say("Thanks. You’re on the list. Check your email to make your coin.");
+      try { window.CovenchainAnalytics && CovenchainAnalytics.track("waitlist_signup_submitted"); } catch (err) {}
       form.reset();
       showJoined();
     }).catch(function () {
@@ -269,6 +279,7 @@
     }).then(function (body) {
       if (!body || body.ok !== true) throw new Error("not-live");
       say((body.message && typeof body.message === "string") ? body.message : neutral);
+      try { window.CovenchainAnalytics && CovenchainAnalytics.track("resend_key"); } catch (err) {}
       form.reset();
     }).catch(function (err) {
       say(err && err.message === "limited" ? "Please wait and try again later." : soon, "is-soon");
@@ -276,4 +287,45 @@
       if (btn) btn.disabled = false;
     });
   });
+})();
+
+
+/* FAQ opens: hash, "Read the FAQ" links, and tapping a question heading. */
+(function () {
+  var sent = {};
+  function trackFaq(from) {
+    var key = from || "faq";
+    if (sent[key]) return;
+    sent[key] = true;
+    try { window.CovenchainAnalytics && CovenchainAnalytics.track("faq_open"); } catch (err) {}
+  }
+  function fromHash() {
+    if ((location.hash || "").replace(/^#/, "") === "faq") trackFaq("hash");
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var link = t.closest('a[href*="#faq"]');
+    if (link) {
+      trackFaq("link");
+      return;
+    }
+    var heading = t.closest("#faq h3");
+    if (heading) trackFaq("heading:" + (heading.textContent || "").slice(0, 80));
+  });
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+  var section = document.querySelector("#faq");
+  if (section && "IntersectionObserver" in window) {
+    var seen = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (seen || !entry.isIntersecting || entry.intersectionRatio < 0.35) return;
+        seen = true;
+        trackFaq("view");
+        io.disconnect();
+      });
+    }, { threshold: 0.35 });
+    io.observe(section);
+  }
 })();

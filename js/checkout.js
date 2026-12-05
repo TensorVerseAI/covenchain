@@ -47,6 +47,7 @@
     const btn = document.getElementById("pay-btn");
     btn.disabled = true;
     setStatus("Opening checkout…");
+    try { window.CovenchainAnalytics && CovenchainAnalytics.track("checkout_clicked"); } catch (err) {}
     try {
       const res = await fetch(API + "/founder/checkout", {
         method: "POST",

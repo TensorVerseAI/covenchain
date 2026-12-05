@@ -12,14 +12,6 @@
 .app-banner-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .app-banner-links .btn { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
 
-.cc-consent { position: fixed; z-index: 90; left: 1rem; right: 1rem; bottom: 1rem; max-width: 44rem; margin: 0 auto;
-  background: #0d0d14; color: #fdfdfd; border: 1px solid #2a2a35; border-radius: 14px; padding: 1rem 1.1rem;
-  box-shadow: 0 18px 60px rgba(0,0,0,0.6); display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
-.cc-consent p { margin: 0; flex: 1 1 20rem; font-size: 0.92rem; line-height: 1.5; color: #b4b6c6; }
-.cc-consent strong { color: #fdfdfd; }
-.cc-consent a { color: #00f9fd; }
-.cc-consent-actions { display: flex; gap: 0.5rem; }
-.cc-consent .btn { padding: 0.6rem 1rem; font-size: 0.88rem; }
 
 /* ---------- auth pages ---------- */
 .auth-wrap { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
@@ -43,9 +35,12 @@ body.dash.theme-light { --ink: #f6f7fb; --ink-2: #ffffff; --ink-3: #ffffff; --in
 body.dash.theme-light .site-header { background: rgba(246,247,251,0.9); }
 body.dash.theme-light .brand, body.dash.theme-light .brand-name { color: #0b0c14; }
 body.dash.theme-light .btn-gold { color: #fff; }
-body.dash.theme-light .cc-consent { background: #fff; color: #0b0c14; border-color: #d9dbe5; }
-body.dash.theme-light .cc-consent p { color: #3d4152; }
-body.dash.theme-light .cc-consent strong { color: #0b0c14; }
+body.dash.theme-light .cc-consent-card { background: rgba(255,255,255,0.94); color: #0b0c14; border-color: #d9dbe5; box-shadow: 0 18px 50px rgba(10,12,30,0.16); }
+body.dash.theme-light .cc-consent-title { color: #0b0c14; }
+body.dash.theme-light .cc-consent-copy { color: #3d4152; }
+body.dash.theme-light .cc-consent-row { background: #f6f7fb; border-color: #d9dbe5; }
+body.dash.theme-light .cc-opt-name { color: #0b0c14; }
+body.dash.theme-light .cc-switch { background: #eceef6; }
 .dash-main { max-width: var(--max); margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
 .dash-top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
 .dash-top h1 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0; }
