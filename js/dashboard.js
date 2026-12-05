@@ -104,7 +104,7 @@
       var empty = el("div", "deck-card");
       var c = el("article", "coin-card");
       c.appendChild(el("h3", "", "Your first coin starts here."));
-      c.appendChild(el("p", "coin-story", "Your created coins will appear here. If you already paid, use Build it beside your confirmed purchase below. To start a purchase, choose Make a new coin."));
+      c.appendChild(el("p", "coin-story", "Your created coins will appear here. If you already paid, use Build it beside your confirmed purchase below. New coin creation will be available in the installed apps."));
       empty.appendChild(c); track.appendChild(empty);
     }
     state.coins.forEach(function (c, i) {
@@ -249,80 +249,7 @@
     });
   }
 
-  /* ---------- new coin and paid slots ---------- */
-  /* Stripe top-ups are closed. Funding opens on opening day with your wallet. */
-
-  async function openCheckout(path, payload) {
-    if (demo) { sheetSay("Demo: checkout opens here."); return false; }
-    sheetSay("Opening Stripe Checkout…");
-    var res = await A.call(path, payload);
-    if (!res.ok || !res.data.checkoutUrl) {
-      sheetSay(res.data.error || "Checkout could not start. Check your purchases before trying again.", true);
-      if (res.data.slotId) await load();
-      return false;
-    }
-    var url = new URL(res.data.checkoutUrl);
-    if (url.origin !== "https://checkout.stripe.com" || url.username || url.password) {
-      sheetSay("Checkout returned an unexpected destination. Contact Covenchain support.", true);
-      return false;
-    }
-    try { window.CovenchainAnalytics && CovenchainAnalytics.track("checkout_clicked"); } catch (err) {}
-    location.assign(url.href);
-    return false;
-  }
-
-  $("several-coins").addEventListener("click", function () {
-    var rows = [];
-    openSheet("Make several coins", function (body) {
-      body.appendChild(el("p", "", "Enter the details for up to 10 coins and pay together. Once payment is confirmed, the coins are created and listed here. Every coin is a $1 starting coin + fees. The 1.5% fee sits inside your $1, never on top. Funding opens on opening day with your wallet."));
-      body.appendChild(el("p", "empty", T.hint));
-      var list = el("div", "cart-list");
-      body.appendChild(list);
-      function addCoin() {
-        if (rows.length >= 10) { sheetSay("Up to 10 coins in one checkout.", true); return; }
-        var n = rows.length + 1;
-        var box = el("div", "cart-slot");
-        box.appendChild(el("p", "", "Coin " + n));
-        rows.push({
-          name: field(box, "Coin name", "mc-name-" + n, "text", "", { maxlength: "40", required: "" }),
-          symbol: field(box, "Ticker", "mc-sym-" + n, "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" }),
-          description: field(box, "One-line description", "mc-desc-" + n, "text", "", { maxlength: "400", required: "" }),
-          supply: field(box, "Supply", "mc-sup-" + n, "text", "", { placeholder: "1,000,000 (500K and 10T work too)", required: "" })
-        });
-        list.appendChild(box);
-      }
-      addCoin();
-      addCoin();
-      var more = el("button", "btn btn-ghost", "Add another coin");
-      more.type = "button";
-      more.addEventListener("click", function (ev) { ev.preventDefault(); addCoin(); });
-      body.appendChild(more);
-    }, async function () {
-      var coins = [];
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i];
-        var sup = window.CCSupply ? window.CCSupply.parse(r.supply.value) : { value: r.supply.value.trim() };
-        if (sup.error) { sheetSay("Coin " + (i + 1) + ": " + sup.error, true); return false; }
-        var name = r.name.value.trim(), symbol = r.symbol.value.trim().toUpperCase(), desc = r.description.value.trim();
-        if (!name || !symbol || !desc || !sup.value) { sheetSay("Coin " + (i + 1) + " needs a name, symbol, description and supply.", true); return false; }
-        var tickerError = T.problem(symbol, state.canUseShortTickers);
-        if (tickerError) { sheetSay("Coin " + (i + 1) + ": " + tickerError, true); return false; }
-        coins.push({ name: name, symbol: symbol, description: desc, supply: sup.value, startingAmount: 1 });
-      }
-      if (!coins.length) { sheetSay("Add at least one coin.", true); return false; }
-      return openCheckout("/account/cart/checkout", { coins: coins });
-    }, "Go to checkout");
-  });
-
-  function singleCheckout(slot) {
-    openSheet(slot ? "Finish checkout" : "Make a new coin", function (body) {
-      body.appendChild(el("p", "", "Pay the $1 starting coin plus processing fees through Stripe. After payment is confirmed, return to your dashboard and choose Build it. Funding opens on opening day with your wallet."));
-      body.appendChild(el("p", "empty", T.hint + " Membership sales are not open yet."));
-    }, function () {
-      return openCheckout("/account/coins/new", slot ? { slotId: slot.slotId } : { startingAmount: 1 });
-    }, "Go to checkout");
-  }
-  $("new-coin").addEventListener("click", function () { singleCheckout(); });
+  /* Existing paid slots remain recoverable. New purchases move to the apps. */
 
   /* Upload the picture directly to the signed storage destination. */
   async function uploadPicture(file) {
@@ -413,11 +340,11 @@
       var row = el("div", "slot-row");
       var paid = s.state === "paid";
       row.appendChild(el("span", "", paid ? "Payment confirmed. Your coin is ready to build." : "Awaiting payment"));
-      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Finish checkout");
+      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Payment not confirmed");
       button.type = "button";
+      button.disabled = !paid;
       button.addEventListener("click", function () {
         if (paid) createSheet(s);
-        else singleCheckout(s);
       });
       row.appendChild(button);
       box.appendChild(row);
@@ -456,56 +383,8 @@
     }, has ? "Change password" : "Save password");
   });
 
-  /* ---------- wallets ---------- */
-  function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : ""; }
-  function renderWallets() {
-    var box = $("wallets"); box.innerHTML = "";
-    (state.wallets || []).forEach(function (w) {
-      var row = el("div", "slot-row");
-      var label = el("span", "", short(w.address)); label.title = w.address;
-      row.appendChild(label);
-      var b = el("button", "btn btn-ghost", "Remove"); b.type = "button";
-      b.addEventListener("click", async function () {
-        if (demo) { state.wallets = state.wallets.filter(function (x) { return x !== w; }); renderWallets(); return; }
-        var res = await window.CCWallet.remove(w.address);
-        if (res.ok) { say("Wallet removed."); load(); } else say(res.data.error || "That didn't go through.", true);
-      });
-      row.appendChild(b); box.appendChild(row);
-    });
-    if (!(state.wallets || []).length) box.appendChild(el("p", "empty", "No wallet linked yet."));
-  }
-  function deliveryNote(d) {
-    if (!d) return "";
-    if (d.status === "delivered" && d.delivered && d.delivered.length) return " Your coins are on their way to it.";
-    if (d.note) return " " + d.note;
-    return "";
-  }
-  var delivered = {};
-  function onWalletConnect(address) {
-    if (demo || !address) return;
-    var key = String(address).toLowerCase();
-    var linked = (state.wallets || []).some(function (w) { return String(w.address).toLowerCase() === key; });
-    if (!linked || delivered[key]) return;
-    delivered[key] = true;
-    window.CCWallet.deliver(address).then(function (res) {
-      if (res.ok && res.data.delivery && res.data.delivery.status === "delivered") say("Coins owed to " + short(address) + " are on their way.");
-    });
-  }
-  async function linkWith(fn) {
-    if (demo) { say("Demo: your wallet asks you to sign one free message."); return; }
-    say("Check your wallet and sign the message…");
-    try {
-      var w = await fn();
-      say("Wallet " + short(w.address) + " is linked to your account." + deliveryNote(w.delivery));
-      load();
-    }
-    catch (e) { say((e && e.message) || "The wallet didn't sign.", true); }
-  }
-  $("wallet-browser").addEventListener("click", function () { linkWith(function () { return window.CCWallet.linkInjected(); }); });
-  if (window.CCWallet && window.CCWallet.hasWalletConnect()) $("wallet-wc").hidden = false;
-  $("wallet-wc").addEventListener("click", function () { linkWith(function () { return window.CCWallet.linkWalletConnect(); }); });
+  /* Wallet connections and delivery are handled in the installed apps. */
 
-  /* ---------- status + market ---------- */
   async function getJSON(url) { try { var r = await fetch(url, { headers: { accept: "application/json" } }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
   async function status() {
     var health = demo ? { ok: true } : await getJSON(API + "/health");
@@ -547,15 +426,14 @@
     $("who").textContent = "Signed in as " + me.data.account.email;
     state.coins = me.data.coins || [];
     state.slots = me.data.slots || [];
-    state.wallets = me.data.wallets || [];
+    // Existing wallet records stay on the backend; the website does not activate them.
     state.hasPassword = !!(me.data.account && me.data.account.hasPassword);
     state.canUseShortTickers = !!(me.data.account && me.data.account.membership && me.data.account.membership.canUseShortTickers === true);
     var membership = $("membership-status");
     if (membership) membership.textContent = state.canUseShortTickers
       ? "Reaper membership active · You can choose 3–8-character tickers, including ABCD-EFGH."
       : "Reaper is our top membership tier, with exclusive 3–4-character tickers. Other creators can choose 5–8 characters, including ABCD-EFGH. Membership sales are not open yet.";
-    renderDeck(); renderSlots(); renderWallets(); renderPassword();
-    if (window.CCWallet && !state.watching) { state.watching = true; window.CCWallet.watch(onWalletConnect); }
+    renderDeck(); renderSlots(); renderPassword();
     var q = new URLSearchParams(location.search);
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
     if (q.get("paid") === "1") say("Your account shows confirmed purchases and created coins. If checkout just finished, refresh in a moment.");

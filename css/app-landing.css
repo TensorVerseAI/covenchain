@@ -1,0 +1,52 @@
+/* App release landing. Reuses the site's fonts, palette, logo and waitlist. */
+.app-first .site-nav { gap: 1.8rem; }
+.app-first .hero { padding-bottom: 5rem; }
+.app-first .hero-inner { align-items: center; }
+.app-first .hero-copy { position: relative; z-index: 1; }
+.app-first .hero h1 { font-size: clamp(3.4rem, 6.4vw, 5.7rem); line-height: 1.04; letter-spacing: -.055em; }
+.app-first .hero-lead { max-width: 34rem; margin-top: 1.7rem; }
+.app-first .mark-stage { position: relative; padding: 2rem 0 3rem; }
+.app-first .mark-stage svg { width: 100%; filter: drop-shadow(0 0 55px rgba(120, 30, 200, .16)); }
+.hero-signature { display: block; margin-top: 1.4rem; color: var(--cream-dim); font-size: .85rem; text-align: center; letter-spacing: .08em; }
+.release-note { max-width: 31rem; margin-top: 1.2rem; color: var(--cream-mute); font-size: .9rem; }
+.app-feature-grid, .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.app-feature { padding: 1.7rem; border-top: 1px solid var(--line-strong); }
+.feature-number { color: var(--gold); font-size: .8rem; letter-spacing: .13em; }
+.app-feature h3 { margin: 1.4rem 0 .65rem; font-size: 1.45rem; }
+.app-feature p, .download-card p, .support-card p { color: var(--cream-dim); }
+.downloads-section { background: linear-gradient(180deg, var(--ink), rgba(20, 13, 32, .5), var(--ink)); }
+.download-card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.8rem; min-height: 320px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: linear-gradient(145deg, #101017, #07070b); }
+.download-card:first-child { border-color: rgba(0, 249, 253, .38); }
+.platform-type { color: var(--cream-mute); font-size: .78rem; text-transform: uppercase; letter-spacing: .15em; }
+.download-card h3 { margin: 1rem 0 .65rem; font-size: 2rem; }
+.download-card p { margin-bottom: 1.4rem; }
+.release-state { margin-top: auto; padding-left: .8rem; border-left: 2px solid var(--gold); color: var(--cream-dim); font-size: .84rem; }
+.download-card .btn { margin-top: 1.4rem; width: 100%; text-align: center; }
+.downloads-note { max-width: 48rem; margin-top: 1.4rem; color: var(--cream-mute); font-size: .9rem; }
+.waitlist-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.waitlist-layout .sec-head { margin-bottom: 0; }
+.waitlist-layout .waitlist-form { margin: 0; width: 100%; max-width: none; }
+.waitlist-detail { margin-top: 1.4rem; color: var(--cream-mute); font-size: .9rem; }
+.waitlist-layout .waitlist-joined { margin-top: 1.3rem; }
+.support-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; }
+.support-grid h2 { margin-bottom: 1rem; }
+.support-grid .cta-row { margin-top: 1.5rem; align-items: center; }
+.support-card { padding: 1.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--ink-2); }
+.support-card h3 { margin-bottom: .75rem; }
+.support-card p + p { margin-top: .9rem; }
+.support-link { font-size: .9rem; }
+.legacy-anchor { display: block; scroll-margin-top: 6rem; }
+.app-first :focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+@media (max-width: 760px) {
+  .app-first .hero { padding-bottom: 2.5rem; }
+  .app-first .hero-inner { gap: 1.5rem; }
+  .app-first .hero h1 { font-size: clamp(3rem, 12vw, 4.8rem); }
+  .app-first .mark-stage { max-width: 320px; width: 80%; margin: 0 auto; padding: 0; }
+  .hero-signature { margin-top: .3rem; font-size: .72rem; }
+  .app-feature-grid, .download-grid, .waitlist-layout, .support-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .app-feature { padding: 1.4rem 0; }
+  .app-feature h3 { margin-top: .65rem; }
+  .download-card { min-height: 0; }
+  .waitlist-layout, .support-grid { gap: 2rem; }
+  .app-first .hero .cta-row .btn { width: 100%; justify-content: center; }
+}

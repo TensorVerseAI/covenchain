@@ -49,11 +49,9 @@
     <div class="dash-top">
       <div>
         <p class="eyebrow" id="who">Your dashboard</p>
-        <h1>Your coins on Covenchain.</h1>
+        <h1>Your Covenchain account.</h1><p>Manage your profile, saved founder records and confirmed purchases. The installed phone and PC apps are being built around this same account.</p>
       </div>
       <div class="dash-tools">
-        <button class="btn btn-gold" type="button" id="new-coin">Make a new coin</button>
-        <button class="btn btn-gold" type="button" id="several-coins">Make several coins</button>
         <button class="btn btn-ghost" type="button" id="theme-toggle" aria-pressed="false">Light mode</button>
         <a class="btn btn-ghost" href="index.html?info=1">About Covenchain</a>
         <button class="btn btn-ghost" type="button" id="logout">Sign out</button>
@@ -94,14 +92,10 @@
           </div>
           <p class="empty" style="margin-bottom:0">The one-time code we email you always works too. Changing your password signs you out on your other devices.</p>
         </section>
-        <section class="panel" aria-labelledby="wallets-h">
-          <h2 id="wallets-h">Wallets</h2>
-          <p class="empty" style="margin-top:0">Link the wallet you already use, like Phantom or MetaMask. You sign one free message to prove it’s yours. Your keys stay with you, and nothing moves.</p>
-          <div id="wallets"></div>
-          <div class="cta-row" style="margin-top:0.6rem">
-            <button class="btn btn-gold" type="button" id="wallet-browser">Connect browser wallet</button>
-            <button class="btn btn-ghost" type="button" id="wallet-wc" hidden>WalletConnect</button>
-          </div>
+        <section class="panel" aria-labelledby="apps-h">
+          <h2 id="apps-h">Covenchain apps</h2>
+          <p>Wallet connections and future coin activity belong in the installed apps. Existing linked-wallet records remain on your account; this website does not connect to your wallet.</p>
+          <a class="btn btn-ghost" href="index.html#downloads">App availability</a>
         </section>
         <section class="panel" aria-labelledby="market-h">
           <h2 id="market-h">Coins on the market</h2>
@@ -148,7 +142,7 @@
     </div>
     <div class="wrap footer-legal">
       <p class="footer-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#cookies" class="js-cookie-settings">Cookie settings</a></p>
-      <p>Covenant is a quantum notary of the record: a timestamped witness that an entangled state happened and decohered. Covenchain isn’t a commissioned legal notary, a broker, an exchange or a money transmitter, doesn’t offer a wallet, doesn’t hold your keys, and doesn’t give legal, tax or financial advice. Coins you create or buy are recorded on your account until you connect a wallet. Payments for the founding creator fee and for starting coins are final, except where the law requires a refund. The founding creator fee is a one-time $1 starting coin + fees, paid to Covenchain on the web. You can create more than one coin in a checkout. Funding and trading open on opening day with your wallet. The platform fee is 1.5% when you buy and 1.5% when you sell; 1% goes to Covenchain and 0.5% to verifiers. IBM Quantum is the hardware in the middle, not the ledger. IBM, Phantom, MetaMask, ChatGPT, Claude, Cursor, Facebook, YouTube and X are named to describe compatibility; Covenchain is independent and isn’t run or endorsed by any of them.</p>
+      <p>Covenchain is a TensorVerse project. The website provides app release updates, downloads, account access and support. Existing founder records and confirmed purchases remain associated with your account. Coin creation, funding and wallet activity belong in the installed apps as those features become available. This website does not connect to wallets or request wallet recovery phrases or private keys. Covenchain does not provide legal, tax or financial advice.</p>
     </div>
   </footer>
   <script src="js/config.js"></script>
@@ -160,7 +154,6 @@
   <script src="js/account.js"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js"></script>
-  <script src="js/wallet.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>
