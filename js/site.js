@@ -168,7 +168,7 @@
       return res.json().catch(function () { return { ok: true }; });
     }).then(function (body) {
       if (!body || body.ok !== true) throw new Error("not-live");
-      say("Thanks. You’re on the list. Check your email to make your coin.");
+      say("Thanks. You’re on the list for launch updates.");
       try { window.CovenchainAnalytics && CovenchainAnalytics.track("waitlist_signup_submitted"); } catch (err) {}
       form.reset();
       showJoined();
@@ -230,61 +230,6 @@
           btn.textContent = btn.getAttribute("data-label") || "Copy";
         }, 1600);
       });
-    });
-  });
-})();
-
-
-/* Resend a lost coin key. Same public reply whether or not the address has a paid unused coin. Never shows the key. */
-(function () {
-  var form = document.querySelector("#resendKeyForm");
-  if (!form) return;
-  var status = document.querySelector("#resendKeyStatus");
-  var endpoint = "https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/waitlist/resend-key";
-  var neutral = "If this address has a paid coin that hasn’t been created yet, a new key is on its way. Check your inbox and your spam folder.";
-  var soon = "Sorry, that didn’t go through. Please try again in a moment.";
-
-  function say(msg, kind) {
-    if (!status) return;
-    status.textContent = msg;
-    status.className = "waitlist-status" + (kind ? " " + kind : "");
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var data = new FormData(form);
-    if ((data.get("company") || "").toString().trim()) {
-      say(neutral);
-      form.reset();
-      return;
-    }
-    var email = (data.get("email") || "").toString().trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      say("Please enter a valid email.", "is-err");
-      return;
-    }
-    var btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    say("Sending…");
-    fetch(endpoint, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({ email: email }),
-      mode: "cors",
-      cache: "no-store",
-    }).then(function (res) {
-      if (res.status === 429) throw new Error("limited");
-      if (!res.ok) throw new Error("not-live");
-      return res.json().catch(function () { return { ok: true }; });
-    }).then(function (body) {
-      if (!body || body.ok !== true) throw new Error("not-live");
-      say((body.message && typeof body.message === "string") ? body.message : neutral);
-      try { window.CovenchainAnalytics && CovenchainAnalytics.track("resend_key"); } catch (err) {}
-      form.reset();
-    }).catch(function (err) {
-      say(err && err.message === "limited" ? "Please wait and try again later." : soon, "is-soon");
-    }).then(function () {
-      if (btn) btn.disabled = false;
     });
   });
 })();

@@ -4,6 +4,35 @@
   const id = params.get("id") || "";
   const statusEl = document.getElementById("coin-status");
   const body = document.getElementById("coin-body");
+  // Coin records are creator content, including records written by older clients.
+  function publicUrl(value) {
+    if (typeof value !== "string" || /[\u0000-\u0020\u007f]/.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return (url.protocol === "https:" || url.protocol === "http:") &&
+        url.hostname && !url.username && !url.password ? url : null;
+    } catch (e) { return null; }
+  }
+  const socialHosts = {
+    x: ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"],
+    facebook: ["facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch"],
+    youtube: ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"],
+    telegram: ["t.me", "telegram.me", "www.telegram.me"]
+  };
+  const socialLabels = { x: "X", facebook: "Facebook", youtube: "YouTube", telegram: "Telegram" };
+  function linkLabel(link, url) {
+    const platform = String(link.platform || link.label || "").toLowerCase();
+    if (socialHosts[platform] && socialHosts[platform].includes(url.hostname)) return socialLabels[platform];
+    return platform === "website" ? "Website" : "External site";
+  }
+  function externalLink(url, label) {
+    const a = document.createElement("a");
+    a.href = url.href;
+    a.textContent = label + " · " + url.host;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer nofollow ugc";
+    return a;
+  }
   if (!id) {
     statusEl.textContent = "Missing coin id.";
     statusEl.classList.add("is-err");
@@ -75,30 +104,24 @@
         sp.hidden = false;
         sp.textContent = "Supply: " + window.CCSupply.format(data.supply) + " coins (set by the creator, fixed)";
       }
-      // "Want to see them?" opens wherever the creator streams. The creator agreed to share the link; https only.
-      if (data.liveUrl && /^https:\/\//i.test(data.liveUrl)) {
+      // Show the destination itself; a creator-supplied platform name is not proof of its host.
+      const liveUrl = publicUrl(data.liveUrl);
+      if (liveUrl && liveUrl.protocol === "https:") {
         const watch = document.getElementById("coin-watch");
-        let host = "";
-        try { host = new URL(data.liveUrl).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
-        if (host) {
-          watch.hidden = false;
-          const b = document.createElement("a");
-          b.className = "btn btn-gold";
-          b.href = data.liveUrl;
-          b.target = "_blank";
-          b.rel = "noopener noreferrer nofollow";
-          b.textContent = "Want to see them?";
-          watch.appendChild(b);
-          const note = document.createElement("span");
-          note.className = "opt";
-          note.textContent = data.livePlatform && data.liveKnown !== false ? " Opens " + data.livePlatform + "." : " Opens " + host + ", a site Covenchain does not run.";
-          watch.appendChild(note);
-        }
+        watch.hidden = false;
+        const b = externalLink(liveUrl, "Want to see them?");
+        b.className = "btn btn-gold";
+        watch.appendChild(b);
+        const note = document.createElement("span");
+        note.className = "opt";
+        note.textContent = " Opens the creator’s link on " + liveUrl.host + ", a site Covenchain does not run.";
+        watch.appendChild(note);
       }
       document.getElementById("coin-story").textContent = data.story || "";
-      if (data.iconUrl) {
+      const iconUrl = publicUrl(data.iconUrl);
+      if (iconUrl) {
         const icon = document.getElementById("coin-icon");
-        icon.src = data.iconUrl;
+        icon.src = iconUrl.href;
         icon.alt = data.name || "";
         icon.hidden = false;
       }
@@ -109,23 +132,19 @@
         p.textContent = typeof post === "string" ? post : post.text || "";
         if (p.textContent) postBox.appendChild(p);
       });
-      if (data.videoUrl) {
+      const videoUrl = publicUrl(data.videoUrl);
+      if (videoUrl) {
         const live = document.getElementById("coin-live");
         live.hidden = false;
-        const a = document.createElement("a");
-        a.href = data.videoUrl;
-        a.textContent = data.live ? "Watch live video" : "Watch video";
-        a.rel = "noopener";
+        const a = externalLink(videoUrl, data.live ? "Watch live video" : "Watch video");
         live.appendChild(a);
       }
       const links = document.getElementById("coin-links");
-      (data.links || []).forEach((link) => {
-        if (!link || !link.url) return;
+      (Array.isArray(data.links) ? data.links : []).forEach((link) => {
+        const url = link && publicUrl(link.url);
+        if (!url) return;
         const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = link.url;
-        a.rel = "noopener";
-        a.textContent = link.label || link.platform || link.url;
+        const a = externalLink(url, linkLabel(link, url));
         li.appendChild(a);
         links.appendChild(li);
       });

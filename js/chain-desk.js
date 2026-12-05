@@ -175,7 +175,7 @@
   function idePromptText() {
     var H = window.CovenchainHashtags;
     if (H && H.ideOpenPrompt) return H.ideOpenPrompt({ name: create.name, hashtag: create.hashtag });
-    return "Open https://covenchain.xyz in my browser.\nThen open https://covenchain.xyz/build.html in a second tab. Keep these tabs open for the whole session, so my bots and systems find Covenchain ready in my browser.";
+    return "Open https://covenchain.xyz/dashboard.html in my browser.";
   }
 
   function syncIdePrompt() {
@@ -348,9 +348,9 @@
         pageStripHtml(draftLinks()) +
         extras +
         '<div class="soon-banner"><strong>Walkthrough preview</strong>' +
-        "<p>This is a walkthrough of your coin page, previewed before you mint. Signature hashtag " +
+        "<p>This is a walkthrough preview of a future app listing. Signature hashtag " +
         (create.hashtag ? escapeHtml(create.hashtag) : "activity") +
-        " travels with the share text and the team invite, and the linked pages help it show up in trending. To mint your founder coin, join the waitlist and pay the founding creator fee.</p></div>" +
+        " illustrates future sharing. To save your founder details privately, sign in to the dashboard and complete checkout. Your coin will be listed in the app when it launches.</p></div>" +
       "</div>";
   }
 

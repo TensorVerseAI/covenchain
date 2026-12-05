@@ -134,24 +134,11 @@
 
   var SITE = "https://covenchain.xyz";
 
-  /* Prompt a creator pastes into their IDE or AI agent so Covenchain stays open in
-     their browser. Covenchain has no account login: creation uses the one-time coin
-     key, which the creator pastes into build.html themselves. Never carries a key,
-     code, password or token. Mirrors copy_kit.ide_open_prompt on the email side. */
+  /* Only include Covenchain URLs in the IDE prompt. The creator handles sign-in in the browser. */
   function ideOpenPrompt(input) {
-    input = input || {};
-    var name = String(input.name || "").trim();
-    var id = String(input.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-    var tag = String(input.hashtag || "").trim() || (name ? coinHashtag(name) : "");
-    var lines = ["Open " + SITE + " in my browser."];
-    lines.push("Then open " + SITE + "/dashboard.html in a second tab. That's my Covenchain dashboard, where every coin on my account lives and new coins get made.");
-    if (id) {
-      lines.push("Then open " + (name ? "my " + name + " coin page" : "my coin page") + " in a third tab: " + SITE + "/coin.html?id=" + id);
-    }
-    lines.push("If the dashboard asks me to sign in, I sign in myself at " + SITE + "/login.html with my email and the one-time code Covenchain emails me. My browser keeps me signed in after that. Never ask me for my sign-in code, coin key, waitlist code or any password in chat, never type them for me, and never read, copy or store them.");
-    var tail = "Keep these tabs open for the whole session, so my bots and systems find Covenchain ready in my browser. If a tab closes, reopen it.";
-    if (tag) tail += " My coin's hashtag is " + tag + ".";
-    lines.push(tail);
+    var lines = ["Open " + SITE + "/dashboard.html in my browser."];
+    lines.push("I will sign in myself on covenchain.xyz. Keep passwords and sign-in codes out of chat.");
+    lines.push("Help me manage my saved coin details through the visible dashboard controls. My coin stays in my profile for listing in the app when it launches.");
     return lines.join("\n");
   }
 

@@ -40,8 +40,16 @@
     if (ev.submitter && ev.submitter.value !== "ok") return;
     if (!onSave) return;
     ev.preventDefault();
-    var done = await onSave();
-    if (done) sheet.close();
+    var submit = $("sheet-ok");
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      if (await onSave()) sheet.close();
+    } catch (err) {
+      sheetSay("Could not reach Covenchain. Check your connection and try again.", true);
+    } finally {
+      submit.disabled = false;
+    }
   });
   function field(parent, label, id, type, value, attrs) {
     var f = el("div", "field");
@@ -56,8 +64,8 @@
 
   /* ---------- coin deck with swipe/drag ---------- */
   function hashtagOf(c) { return c.hashtag || (H && H.coinHashtag ? H.coinHashtag(c.name || "") : ""); }
-  function coinUrl(c) { return c.coinUrl || SITE + "/coin.html?id=" + encodeURIComponent(c.id); }
-  function shareOf(c) { return c.shareText || (H && H.shareText ? H.shareText({ name: c.name, url: coinUrl(c) }) : hashtagOf(c) + " " + coinUrl(c)); }
+  function coinUrl(c) { return SITE + "/#discover"; }
+  function shareOf(c) { return "My founder coin is waiting for the Covenchain app launch. " + hashtagOf(c) + "\n" + coinUrl(c); }
 
   function coinCard(c) {
     var card = el("article", "coin-card");
@@ -66,7 +74,7 @@
     else head.appendChild(el("span", "coin-ph"));
     var t = el("div");
     t.appendChild(el("h3", "", c.name || "Coin"));
-    t.appendChild(el("span", "sym", "$" + (c.symbol || "") + " · " + (c.status === "prelaunch" ? "Founder coin, waiting for delivery day" : "Live")));
+    t.appendChild(el("span", "sym", "$" + (c.symbol || "") + " · Founder details saved for the app launch"));
     head.appendChild(t);
     card.appendChild(head);
     var tag = hashtagOf(c);
@@ -84,7 +92,6 @@
     act("YouTube video", videoSheet);
     act(c.liveUrl ? "Watch live" : "Go live", function (coin) { if (coin.liveUrl) M.showPip(coin.name, coin.liveUrl); else liveSheet(coin); });
     if (c.liveUrl) act("Change live link", liveSheet);
-    var open = el("a", "btn btn-ghost", "Coin page"); open.href = coinUrl(c); actions.appendChild(open);
     card.appendChild(actions);
     card.appendChild(M.copyBlock("Share text", shareOf(c)));
     return card;
@@ -97,7 +104,7 @@
       var empty = el("div", "deck-card");
       var c = el("article", "coin-card");
       c.appendChild(el("h3", "", "Your first coin starts here."));
-      c.appendChild(el("p", "coin-story", "Tap “Make a new coin”, pay the coin fee on our web checkout, and build it right on this page. Made one already? Tap “Add a coin I made” and paste its coin key once."));
+      c.appendChild(el("p", "coin-story", "Your created coins will appear here. If you already paid, use Build it beside your confirmed purchase below. To start a purchase, choose Make a new coin."));
       empty.appendChild(c); track.appendChild(empty);
     }
     state.coins.forEach(function (c, i) {
@@ -169,7 +176,7 @@
   function postSheet(c) {
     var box;
     openSheet("Post an update for " + c.name, function (body) {
-      body.appendChild(el("p", "", "Your post shows on your coin page. Then share it on X from your own account with the button below."));
+      body.appendChild(el("p", "", "Your post is saved with your founder details for the app launch. You can separately share an update on X from your own account."));
       box = field(body, "Your post", "post-text", "textarea", "", { maxlength: "2000", rows: "4" });
       var x = el("a", "btn btn-ghost", "Share on X");
       x.target = "_blank"; x.rel = "noopener";
@@ -242,13 +249,32 @@
     });
   }
 
-  /* ---------- new coin, claim, slots ---------- */
+  /* ---------- new coin and paid slots ---------- */
   /* Stripe top-ups are closed. Funding opens on opening day with your wallet. */
+
+  async function openCheckout(path, payload) {
+    if (demo) { sheetSay("Demo: checkout opens here."); return false; }
+    sheetSay("Opening Stripe Checkout…");
+    var res = await A.call(path, payload);
+    if (!res.ok || !res.data.checkoutUrl) {
+      sheetSay(res.data.error || "Checkout could not start. Check your purchases before trying again.", true);
+      if (res.data.slotId) await load();
+      return false;
+    }
+    var url = new URL(res.data.checkoutUrl);
+    if (url.origin !== "https://checkout.stripe.com" || url.username || url.password) {
+      sheetSay("Checkout returned an unexpected destination. Contact Covenchain support.", true);
+      return false;
+    }
+    try { window.CovenchainAnalytics && CovenchainAnalytics.track("checkout_clicked"); } catch (err) {}
+    location.assign(url.href);
+    return false;
+  }
 
   $("several-coins").addEventListener("click", function () {
     var rows = [];
     openSheet("Make several coins", function (body) {
-      body.appendChild(el("p", "", "Build up to 10 coins, pay once on our web checkout, and each one is published after payment. Every coin is a $1 starting coin + fees. The 1.5% fee sits inside your $1, never on top. Funding opens on opening day with your wallet."));
+      body.appendChild(el("p", "", "Enter the details for up to 10 coins and pay together. Once payment is confirmed, the coins are created and listed here. Every coin is a $1 starting coin + fees. The 1.5% fee sits inside your $1, never on top. Funding opens on opening day with your wallet."));
       var list = el("div", "cart-list");
       body.appendChild(list);
       function addCoin() {
@@ -281,47 +307,20 @@
         coins.push({ name: name, symbol: symbol, description: desc, supply: sup.value, startingAmount: 1 });
       }
       if (!coins.length) { sheetSay("Add at least one coin.", true); return false; }
-      if (demo) { sheetSay("Demo: checkout opens here."); return false; }
-      sheetSay("Opening checkout…");
-      var res = await A.call("/account/cart/checkout", { coins: coins });
-      if (!res.ok || !res.data.checkoutUrl) { sheetSay((res.data && res.data.error) || "Checkout didn't open. Try again.", true); return false; }
-      location.href = res.data.checkoutUrl;
-      return false;
+      return openCheckout("/account/cart/checkout", { coins: coins });
     }, "Go to checkout");
   });
 
-  $("new-coin").addEventListener("click", function () {
-    openSheet("Make a new coin", function (body) {
-      body.appendChild(el("p", "", "Every coin is a $1 starting coin + fees, paid on our secure web checkout. The 1.5% fee sits inside your $1, never on top. After checkout you come right back here to build it. Funding opens on opening day with your wallet."));
-      body.appendChild(el("p", "amount-help", "$1 starting coin + fees."));
-    }, async function () {
-      if (demo) { sheetSay("Demo: checkout opens here."); return false; }
-      sheetSay("Opening checkout…");
-      var res = await A.call("/account/coins/new", { startingAmount: 1 });
-      if (!res.ok || !res.data.checkoutUrl) { sheetSay(res.data.error || "Checkout didn't open. Try again.", true); return false; }
-      location.href = res.data.checkoutUrl;
-      return false;
+  function singleCheckout(slot) {
+    openSheet(slot ? "Finish checkout" : "Make a new coin", function (body) {
+      body.appendChild(el("p", "", "Pay the $1 starting coin plus processing fees through Stripe. After payment is confirmed, return to your dashboard and choose Build it. Funding opens on opening day with your wallet."));
+    }, function () {
+      return openCheckout("/account/coins/new", slot ? { slotId: slot.slotId } : { startingAmount: 1 });
     }, "Go to checkout");
-  });
+  }
+  $("new-coin").addEventListener("click", function () { singleCheckout(); });
 
-  $("claim-open").addEventListener("click", function () {
-    var key;
-    openSheet("Add a coin you already made", function (body) {
-      body.appendChild(el("p", "", "Paste the coin key from your payment email (it starts with ccn_). You do this once, and the coin lives on your account from then on."));
-      key = field(body, "Coin key", "claim-key", "password", "", { autocomplete: "off", placeholder: "ccn_…" });
-    }, async function () {
-      var k = key.value.trim();
-      if (!/^ccn_[A-Za-z0-9]{20,64}$/.test(k)) { sheetSay("That doesn't look like a coin key.", true); return false; }
-      var res = await A.call("/account/claim", { key: k });
-      key.value = "";
-      if (!res.ok) { sheetSay(res.data.error || "That key didn't work.", true); return false; }
-      say("Coin added to your account.");
-      load();
-      return true;
-    }, "Add coin");
-  });
-
-  /* Picture upload: same signed-upload flow as the build page (we never touch the file ourselves). */
+  /* Upload the picture directly to the signed storage destination. */
   async function uploadPicture(file) {
     var signed = await fetch(API + "/coins/upload-url", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ contentType: file.type, contentLength: file.size }) });
     var meta = await signed.json().catch(function () { return {}; });
@@ -342,6 +341,18 @@
       f.symbol = field(body, "Symbol", "c-sym", "text", "", { maxlength: "8", required: "" });
       f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
       f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
+      var categoryLabel = el("label", "", "Category");
+      f.category = el("select");
+      ["new", "trending", "social", "funny", "personal", "attached"].forEach(function (value) {
+        var option = el("option", "", value.charAt(0).toUpperCase() + value.slice(1));
+        option.value = value;
+        f.category.appendChild(option);
+      });
+      categoryLabel.appendChild(f.category);
+      body.appendChild(categoryLabel);
+      f.website = field(body, "Website (optional)", "c-site", "url", "");
+      f.social = field(body, "X link (optional)", "c-social", "url", "");
+      f.posts = field(body, "Posts (optional, one per line)", "c-posts", "textarea", "", { rows: "3" });
       f.supply = field(body, "Supply: how many coins (set once, never changes)", "c-supply", "text", "", { placeholder: "1,000,000 (500K and 10T work too)", autocomplete: "off", required: "" });
       body.appendChild(el("p", "empty", "Everyone who pays into your coin gets their share of this supply, based on the dollars they put in."));
       f.picture = field(body, "Coin picture", "c-pic", "file", "", { accept: "image/png,image/jpeg,image/webp,image/gif" });
@@ -355,7 +366,15 @@
     }, async function () {
       var sup = window.CCSupply ? window.CCSupply.parse(f.supply.value) : { value: f.supply.value.trim() };
       if (sup.error) { sheetSay(sup.error, true); return false; }
-      var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: "new", supply: sup.value };
+      var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: f.category.value, supply: sup.value };
+      var website = f.website.value.trim(), social = f.social.value.trim();
+      if (website || social) {
+        body.links = {};
+        if (website) { body.siteUrl = website; body.links.website = website; }
+        if (social) body.links.x = social;
+      }
+      var posts = f.posts.value.split("\n").map(function (line) { return line.trim(); }).filter(Boolean);
+      if (posts.length) body.posts = posts;
       if (f.videoUrl.value.trim()) {
         if (!M.youtubeEmbed(f.videoUrl.value)) { sheetSay("Paste a YouTube link for the video.", true); return false; }
         body.videoUrl = f.videoUrl.value.trim();
@@ -375,7 +394,7 @@
       }
       var res = await A.call("/account/coins/create", body);
       if (!res.ok) { sheetSay(res.data.error || "That didn't save.", true); return false; }
-      say(body.name + " is on your account. Congrats on your new coin!");
+      say("Congratulations! " + body.name + " is saved to your profile and will be listed when the Covenchain app launches.");
       load();
       return true;
     }, "Create coin");
@@ -385,9 +404,15 @@
     var box = $("slots"); box.innerHTML = "";
     state.slots.forEach(function (s) {
       var row = el("div", "slot-row");
-      row.appendChild(el("span", "", s.state === "paid" ? "Paid coin, ready to build" : "New coin, waiting on checkout"));
-      if (s.state === "paid") { var b = el("button", "btn btn-gold", "Build it"); b.type = "button"; b.addEventListener("click", function () { createSheet(s); }); row.appendChild(b); }
-      else if (s.checkoutUrl) { var a = el("a", "btn btn-ghost", "Finish checkout"); a.href = s.checkoutUrl; row.appendChild(a); }
+      var paid = s.state === "paid";
+      row.appendChild(el("span", "", paid ? "Payment confirmed. Your coin is ready to build." : "Awaiting payment"));
+      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Finish checkout");
+      button.type = "button";
+      button.addEventListener("click", function () {
+        if (paid) createSheet(s);
+        else singleCheckout(s);
+      });
+      row.appendChild(button);
       box.appendChild(row);
     });
   }
@@ -503,8 +528,15 @@
   async function load() {
     var me;
     if (demo) me = { ok: true, data: window.__ccDemoMe };
-    else me = await A.signedIn();
-    if (!me.ok) { location.replace("login.html"); return; }
+    else {
+      try { me = await A.signedIn(); }
+      catch (err) { say("Could not load your profile. Refresh this page to try again.", true); return; }
+    }
+    if (!me.ok) {
+      if (me.status === 401 || me.status === 403) location.replace("login.html");
+      else say("Could not load your profile. Refresh this page to try again.", true);
+      return;
+    }
     $("who").textContent = "Signed in as " + me.data.account.email;
     state.coins = me.data.coins || [];
     state.slots = me.data.slots || [];
@@ -514,8 +546,8 @@
     if (window.CCWallet && !state.watching) { state.watching = true; window.CCWallet.watch(onWalletConnect); }
     var q = new URLSearchParams(location.search);
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
-    if (q.get("paid") === "1" && q.get("cart")) say("Payment received. Your coins are being built.");
-    else if (q.get("cart_canceled")) say("Checkout canceled. Nothing was charged.");
+    if (q.get("paid") === "1") say("Your account shows confirmed purchases and created coins. If checkout just finished, refresh in a moment.");
+    else if (q.get("canceled") === "1" || q.get("cart_canceled") === "1") say("You returned from checkout. Your account shows the current payment status.");
     else if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Top-ups open on opening day with your wallet.");
   }
   $("logout").addEventListener("click", async function () { if (!demo) await A.logout(); location.replace("index.html?info=1"); });

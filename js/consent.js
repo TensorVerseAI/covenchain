@@ -50,10 +50,15 @@
 
   function track(name, extra) {
     if (!analyticsAllowed()) return;
+    var referrer = "";
+    try {
+      var source = new URL(document.referrer);
+      if (source.protocol === "https:" || source.protocol === "http:") referrer = source.origin;
+    } catch (e) {}
     var payload = {
       event: name,
       path: (location.pathname || "/") + "",
-      referrer: document.referrer || "",
+      referrer: referrer,
       utm: utm()
     };
     if (extra) {

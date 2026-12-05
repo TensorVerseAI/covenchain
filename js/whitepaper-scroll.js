@@ -620,7 +620,7 @@
       const mock = $("#buildMock");
       const happy = $("#buildHappy");
       mock?.classList.add("is-on");
-      if (happy) happy.innerHTML = "<strong>Copied.</strong> One line — npx covenchain — and your IDE already knows how to build it.";
+      if (happy) happy.innerHTML = "<strong>Copied.</strong> Running the command starts the Covenchain MCP server on your computer.";
     });
     const tools = $("#buildTools");
     if (tools) {

@@ -55,7 +55,7 @@
       </div>
 
       <div id="view-password" role="tabpanel" aria-labelledby="tab-password">
-        <form id="pw-form" novalidate>
+        <form method="post" id="pw-form" novalidate>
           <div class="field">
             <label for="pw-email">Email</label>
             <input id="pw-email" name="email" type="email" autocomplete="username" inputmode="email" required placeholder="you@example.com">
@@ -73,7 +73,7 @@
       </div>
 
       <div id="view-code" role="tabpanel" aria-labelledby="tab-code" hidden>
-        <form id="email-form" novalidate>
+        <form method="post" id="email-form" novalidate>
           <div class="field">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
@@ -81,7 +81,7 @@
           <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn-gold" type="submit">Email me a code</button>
         </form>
-        <form id="code-form" hidden novalidate>
+        <form method="post" id="code-form" hidden novalidate>
           <p>We sent a 6-digit code to <strong id="sent-to"></strong>. It works once and lasts 15 minutes.</p>
           <div class="field">
             <label for="code">Sign-in code</label>
@@ -97,7 +97,7 @@
 
       <div id="view-signup" hidden>
         <h2 class="auth-sub">Create your account with a password</h2>
-        <form id="signup-form" novalidate>
+        <form method="post" id="signup-form" novalidate>
           <div class="field">
             <label for="su-email">Email</label>
             <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
@@ -116,7 +116,7 @@
             <button class="btn btn-ghost" type="button" data-go="password">Back to sign in</button>
           </div>
         </form>
-        <form id="signup-code-form" hidden novalidate>
+        <form method="post" id="signup-code-form" hidden novalidate>
           <p>We sent a 6-digit code to <strong id="su-sent-to"></strong>. Enter it to confirm your email and finish creating your account. It works once and lasts 15 minutes.</p>
           <div class="field">
             <label for="su-code">Confirmation code</label>
@@ -131,7 +131,7 @@
 
       <div id="view-reset" hidden>
         <h2 class="auth-sub">Reset your password</h2>
-        <form id="forgot-form" novalidate>
+        <form method="post" id="forgot-form" novalidate>
           <p>Type your email and we send a one-time reset code.</p>
           <div class="field">
             <label for="fg-email">Email</label>
@@ -143,7 +143,7 @@
             <button class="btn btn-ghost" type="button" data-go="password">Back to sign in</button>
           </div>
         </form>
-        <form id="reset-form" hidden novalidate>
+        <form method="post" id="reset-form" hidden novalidate>
           <p>We sent a 6-digit code to <strong id="rs-sent-to"></strong>. Enter it with your new password. Resetting signs you out everywhere else.</p>
           <div class="field">
             <label for="rs-code">Reset code</label>
@@ -165,7 +165,7 @@
       </div>
 
       <p class="status" id="login-status" role="status" aria-live="polite"></p>
-      <p class="empty">Already made a coin with your waitlist email? It shows up on your dashboard the moment you sign in. Made one with another email? Paste its coin key once on the dashboard and it joins your account.</p>
+      <p class="empty">Already paid for or created a coin? Sign in with the email used for that purchase. Your dashboard shows confirmed purchases ready to build and coins you have created.</p>
     </section>
   </main>
   <footer class="site-footer">
