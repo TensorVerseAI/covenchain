@@ -438,7 +438,7 @@
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
     if (q.get("paid") === "1") say("Your account shows confirmed purchases and created coins. If checkout just finished, refresh in a moment.");
     else if (q.get("canceled") === "1" || q.get("cart_canceled") === "1") say("You returned from checkout. Your account shows the current payment status.");
-    else if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Top-ups open on opening day with your wallet.");
+    else if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Funding is a planned app feature. Your account retains its existing records; this website does not offer top-ups.");
   }
   $("logout").addEventListener("click", async function () { if (!demo) await A.logout(); location.replace("index.html?info=1"); });
 

@@ -3,7 +3,7 @@
   {
     "kicker": "01  ·  Create a coin",
     "title": "Start with a coin.",
-    "body": "Create a coin in the app or from the MCP. You give it a name and a ticker. COV covers the launch fee."
+    "body": "Planned app flow: give your coin a name and a ticker. New creation will be available in the installed apps when released. Existing paid founder setup remains accessible through your website account."
   },
   {
     "kicker": "02  ·  Hashtag and share",
@@ -13,32 +13,32 @@
   {
     "kicker": "03  ·  Promote anywhere",
     "title": "The coin can live anywhere.",
-    "body": "Paste links from a video, a post or your own site, and the coin page shows them. The real creator can flag a link that isn’t yours, and it comes down while it’s reviewed."
+    "body": "Planned app flow: attach links from a video, a post or your own site. Founder coin details remain private before app launch; there is no public coin page at this stage."
   },
   {
     "kicker": "04  ·  You sign",
     "title": "You sign. Your keys stay with you.",
-    "body": "Covenchain does not offer a wallet and never holds your keys. Coins you create or buy are recorded on your account until you connect a wallet. You sign, and Covenchain records the deal. People can favorite and watch coins without signing anything."
+    "body": "Planned app flow: a supported wallet handles your approval. The website does not connect to wallets or request private keys. Existing founder records remain on your account."
   },
   {
     "kicker": "05  ·  Deal inception",
     "title": "A deal starts, and so does Covenchain.",
-    "body": "When a deal is signed, its sealed fingerprints arrive. Covenchain recomputes them itself, and this is where the Covenant notary begins."
+    "body": "Planned chain flow: when a deal is signed, its fingerprints arrive for recomputation. This walkthrough describes the intended sequence, not a completed customer transaction."
   },
   {
     "kicker": "06  ·  Matchers verify",
     "title": "Matchers check the deal.",
-    "body": "Matchers check the deal. Each signs its verdict with a one-time key."
+    "body": "In the chain design, matchers check the deal and sign their verdicts. The existing matcher implementation still needs acceptance together with the released app flow."
   },
   {
     "kicker": "07  ·  Batch logged",
     "title": "The deal joins the batch.",
-    "body": "The verified deal is written to the hash-chained ledger, and every app and MCP client keeps its own copy. Change one entry and the chain shows the break."
+    "body": "The chain design writes verified records to a hash-chained ledger. Distribution and verification through installed apps require their own release checks."
   },
   {
     "kicker": "08  ·  Quantum stamp seals",
     "title": "Physics seals it.",
-    "body": "A Bell test on IBM quantum hardware seals the batch. The Covenant notary writes a tamper-evident witness: Bell score, job ID, circuit, and participant context."
+    "body": "The design associates a batch with a Bell-test witness from IBM quantum hardware. Historical witness evidence is documented separately; it does not certify a newly created founder record or a completed app funding flow."
   }
 ];
 
