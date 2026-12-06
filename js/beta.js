@@ -5,6 +5,9 @@
   var download = document.getElementById("beta-download");
   var help = document.getElementById("beta-help");
   var storageKey = "cc_beta_invitation";
+  window.addEventListener("hashchange", function () {
+    if (location.hash) location.reload();
+  });
   var pattern = /^[a-zA-Z0-9_-]{43}$/;
   var fragment = location.hash.slice(1);
   var invite = fragment;
