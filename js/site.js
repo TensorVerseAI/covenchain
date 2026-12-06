@@ -111,7 +111,17 @@
   var form = document.querySelector("#waitlistForm");
   if (!form) return;
   var status = document.querySelector("#waitlistStatus");
-  var endpoint = "https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/waitlist";
+  var endpoint = window.COVENCHAIN_CONFIG.API + "/waitlist";
+  var refKey = "cc_waitlist_referral";
+  var ref = new URLSearchParams(location.search).get("ref");
+  try {
+    if (ref === null) ref = sessionStorage.getItem(refKey);
+    else sessionStorage.removeItem(refKey);
+    if (/^[a-f0-9]{32}$/.test(ref)) sessionStorage.setItem(refKey, ref);
+  } catch (err) {}
+  if (!/^[a-f0-9]{32}$/.test(ref)) ref = "";
+  var referralNote = document.querySelector("#waitlist-referral-note");
+  if (referralNote) referralNote.hidden = !ref;
   var soon = "Sorry, that didn’t go through. Please try again in a moment.";
 
   function say(msg, kind) {
@@ -161,7 +171,7 @@
     fetch(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({ email: email, name: name }),
+      body: JSON.stringify({ email: email, name: name, ref: ref || undefined }),
       mode: "cors",
       cache: "no-store",
       signal: controller.signal,
@@ -175,6 +185,16 @@
       form.reset();
       form.hidden = true;
       joined.hidden = false;
+      ref = "";
+      if (referralNote) referralNote.hidden = true;
+      try {
+        sessionStorage.removeItem(refKey);
+        var destination = new URL(location.href);
+        if (destination.searchParams.has("ref")) {
+          destination.searchParams.delete("ref");
+          history.replaceState(null, "", destination.pathname + destination.search + destination.hash);
+        }
+      } catch (err) {}
       joined.querySelector("h3").focus();
       joined.querySelector("a").onclick = function () {
         try { sessionStorage.setItem("cc_joined_email", email); } catch (err) {}

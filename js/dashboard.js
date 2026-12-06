@@ -424,6 +424,13 @@
       return;
     }
     $("who").textContent = "Signed in as " + me.data.account.email;
+    var invite = me.data.account.waitlistInviteUrl;
+    if (invite) {
+      $("waitlist-invite-link").href = invite;
+      $("waitlist-invite-link").textContent = invite;
+      $("copy-waitlist-invite").setAttribute("data-copy", invite);
+      $("waitlist-invite").hidden = false;
+    }
     state.coins = me.data.coins || [];
     state.slots = me.data.slots || [];
     // Existing wallet records stay on the backend; the website does not activate them.

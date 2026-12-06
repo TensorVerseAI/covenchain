@@ -71,6 +71,12 @@
         <div id="slots"></div>
       </section>
       <div class="dash-side" style="display:grid;gap:1rem;align-content:start">
+        <section class="panel" id="waitlist-invite" aria-labelledby="invite-h" hidden>
+          <h2 id="invite-h">Invite a friend</h2>
+          <p>Share your waitlist link. We’ll email you when someone you invite creates their first coin.</p>
+          <p><a id="waitlist-invite-link" href="/#waitlist" style="overflow-wrap:anywhere"></a></p>
+          <button id="copy-waitlist-invite" class="btn btn-ghost btn-copy" type="button" data-label="Copy invite link">Copy invite link</button>
+        </section>
         <section class="panel" aria-labelledby="membership-h">
           <h2 id="membership-h">Membership</h2>
           <p id="membership-status">Reaper is our top membership tier, with exclusive 3–4-character tickers. Membership sales are not open yet.</p>
@@ -154,6 +160,6 @@
   <script src="js/account.js"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/dashboard.js?v=20261206-referrals"></script>
 </body>
 </html>
