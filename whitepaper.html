@@ -212,6 +212,20 @@
         <p>COV is the working coin of the chain.</p>
         <p class="subject-signoff">COV runs the chain.</p>
 
+        <h2 id="cov-liquidity">Building liquidity before a direct COV sale</h2>
+        <p class="subject-benefit">USDC is the planned entry currency. Once paid actions open on Covenant, users will need its native coin, COV, to pay for actions such as minting a creator coin. A supported way to obtain COV on Covenant must be available before the first paid mint.</p>
+        <p>Creator coins are planned to trade against USDC on Base. Each coin’s trading supply will be minted and placed in its pool before purchases open. When a purchase settles, the net USDC enters that coin’s pool and the buyer receives the creator coin in the same transaction. Covenchain then records the confirmed trade on its ledger.</p>
+        <p>On a creator-coin purchase or sale, the planned 1.5% platform fee allocates 1% of the trade amount to the project treasury (the Safe) and 0.5% to verifiers. On a straight swap, the Safe receives the 1.5% platform fee. As revenue comes in, the Safe plans to hold a portion of its earned fees on-chain in USDC for future COV liquidity. The rest of the Safe’s earned share is available for company operations. Fees received in COV count toward the USDC reserve once exchanged. The reserve allocation rate is still open.</p>
+        <p>The reserve can begin accumulating from services that earn fees before Covenchain offers COV for direct sale. Before trading opens, COV has no established market price. When COV is ready to trade, USDC designated for trading liquidity can be paired with treasury COV in a COV/USDC pool. Depositing those assets makes liquidity available to traders. A direct sale by Covenchain is a separate launch decision. COV’s market price will depend on trading.</p>
+
+        <h3 id="cov-reserve-design">What holders could redeem</h3>
+        <p>A permanently unspendable address can show a USDC balance. A COV holder could redeem zero USDC from that address, whatever its balance. Those funds could never enter a COV/USDC trading pool either. <a href="#quantum-burn">Quantum Burn</a> is a burn-address prototype. A ceremony or burn can document an event. COV’s market price can still fall as the platform grows.</p>
+        <p>A holder redemption right would require a different arrangement. A reserve contract could pay USDC directly to holders who surrender eligible COV under a published rule. The company would have no withdrawal power over that reserve. For example, 100 USDC held exclusively for 100 eligible COV would support redemption of 1 USDC per COV before costs. New COV issuance would need matching backing to preserve that amount. USDC used for trading liquidity or company operations would be accounted for separately. Holder redemption remains a design option under review.</p>
+
+        <h3 id="creator-trade-cost">What a buyer pays to enter and exit</h3>
+        <p>Once COV trading opens, a user could exchange USDC for COV, pay to mint a creator coin, or sell a creator coin and receive COV or USDC. For a single buy or sell request, the planned app will quote the route as one trade and charge the Covenchain platform fee once, including when the route passes through COV. The quote will show the expected amount, the minimum the user will receive, and the venue and estimated network costs. A separately requested exchange has its own quote. The app will show the coin-creation charge in COV before minting.</p>
+        <p>At an unchanged price, 100 USDC leaves 98.50 USDC after the 1.5% buy fee. Selling that position at the same price leaves approximately 97.02 USDC after the 1.5% sell fee, before venue fees and network costs. Actual proceeds depend on market prices and the liquidity available when the user sells.</p>
+
         <h2>Coins, hashtags and links</h2>
         <p class="subject-benefit">You can create a coin, it gets a signature hashtag, and it lives on pages you already have.</p>
         <div class="subject-reinforce">
@@ -869,7 +883,8 @@
         <p>What’s left is a receipt: this batch existed at this moment, witnessed by physics. The seal certifies that a specific set of sealed fingerprints went through a real physical quantum event at a real moment in time, and the score is recorded so anyone can re-derive it later. The Covenant notary is the quantum notary of record for that receipt. No software can produce a Bell score of 2.630 on real IBM hardware, like the ibm_kingston run on November 25, 2026, without the physical interaction happening.</p>
         <p>The quantum computer has a narrow job, on purpose. It doesn’t mine blocks, mint tokens, order transactions or move anything around, and it can’t be used to rewrite the chain. The classical chain keeps the order and the continuity. The stamp is the physical witness on top.</p>
         <h2 id="quantum-burn">Quantum Burn, and how Covenant is different</h2>
-        <p>Quantum Burn is a separate product, and the only one that outputs anything: a burn address. That address is a one-way burn that leaves nothing extractable. It isn’t part of COV.</p>
+        <p>Quantum Burn is a separate prototype that derives a burn address from a recorded ceremony. The project distinguishes a verifiable burn address from a <a href="#cov-reserve-design">reserve that can pay COV holders</a>. Verifying how an address was derived and verifying a token transfer are separate steps.</p>
+        <p>A transfer to a burn address can leave a token contract’s reported total supply unchanged. A retirement record should identify tokens transferred to the address and any reduction that the network actually reports in total supply.</p>
         <p>Covenant is different. It records that a quantum connection happened and nothing extractable was left. It produces no address, no key, and no token.</p>
         <p>That’s not the same as burning a key. A copy of the key can exist before the burn. Covenant never creates a key in the first place.</p>
         <p>Covenant’s stamp never creates a key, which is part of how we’re helping with the future of quantum cybersecurity.</p>
@@ -945,7 +960,7 @@
         <p>There are no validators running around the clock. No one staking coins to keep the lights on. Physics is the witness.</p>
 
         <h2>COV</h2>
-        <p>COV is planned as Covenchain’s native coin, and the network’s single native coin. It is separate from the unlimited user-created coins people can launch. The design uses COV to pay fees and launch coins after its release. To run a verifier, you pay a COV fee, and that fee gets used up. It has 18 decimals and a floating price, and it is not a stablecoin. Quantum Burn is a separate product, not part of COV — see <a href="#quantum-burn">Quantum Burn, and how Covenant is different</a>.</p>
+        <p>COV is planned as Covenchain’s native coin, and the network’s single native coin. It is separate from the unlimited user-created coins people can launch. The design uses COV to pay fees and launch coins after its release. To run a verifier, you pay a COV fee, and that fee gets used up. It has 18 decimals and a floating price, and it is not a stablecoin. See <a href="#cov-reserve-design">how the reserve design affects holders</a>.</p>
 
         <h2>Hashtags and aliases</h2>
         <ul>
@@ -1059,7 +1074,7 @@
         <ul>
           <li>COV is Covenchain’s native coin, with 18 decimals and a floating price. It is not a stablecoin and has no peg.</li>
           <li>The design uses COV to pay fees and launch coins after its release. To run a verifier, you pay a COV fee, and that fee gets used up.</li>
-          <li>Quantum Burn is a separate product, not a COV supply control — see <a href="#quantum-burn">Quantum Burn, and how Covenant is different</a>.</li>
+          <li>The Safe plans to set aside part of its earned fees in USDC. Its allocation rate and the <a href="#cov-reserve-design">reserve design</a> remain open.</li>
           <li>Supply and distribution are planned for publication with the COV launch.</li>
         </ul>
 
@@ -1147,7 +1162,7 @@
         <h3>Can any device write to the chain?</h3>
         <p>Yes. Every device on the network can write into the chain. Phones, computers and MCP clients are all devices. That’s why Covenchain is a positive project: phones, computers and MCP clients are all part of the chain, and all of them can write into it.</p>
         <h3>What is COV?</h3>
-        <p>COV is planned as Covenchain’s native coin, and it is separate from the unlimited user-created coins people can launch. The design uses COV for fees and coin launches after its release: to run a verifier, you pay a COV fee, and that fee gets used up. That’s why Covenchain is a positive project: the working coin pays for work, and the fee gets used up.</p>
+        <p>COV is Covenchain’s planned native coin. After release, its uses include paying for network work such as running a verifier. Creator coins are planned to launch with USDC trading pairs. Read how Covenchain plans to fund its <a href="#cov-liquidity">COV liquidity reserve</a> before a direct COV sale.</p>
         <h3>How much does it cost to create a coin on Covenchain?</h3>
         <p>The earlier web founder offer was a $1 starting coin + fees. New website purchases are closed. Confirmed past payments retain their slot in your profile. Existing paid founder slots can still be completed in your dashboard. Funding and trading are planned app features pending release validation. We can set the minimum at $1 because our costs are so low: no mining farms, no staking pools, no validator class and no five-figure machines. A single quantum stamp seals the record, and phones and small devices do the light verification. Low cost to run means low cost to create, so anyone can launch. That’s why Covenchain is a positive project: the door to create a coin is open to anyone.</p>
         <h3>Why is it only $1?</h3>
@@ -1169,13 +1184,13 @@
         <h3>Does running a verifier drain my phone’s battery?</h3>
         <p>The work is a small validation on a copy of the chain that sits under two kilobytes. Your phone stays connected, and when it is picked it recomputes fingerprints, checks them against the origin device and signs its verdict. That is light work on a phone you already carry, not a server left on around the clock. This is what makes Covenchain a project people can use every day: the checking fits a phone you already own.</p>
         <h3>How is Covenant different from Quantum Burn or key burning?</h3>
-        <p>Quantum Burn is a separate product whose only output is a burn address — a one-way burn that leaves nothing extractable. It is not part of COV. Covenant is different: it records that a quantum connection happened and nothing extractable was left, and it produces no address, no key, and no token. That is not the same as burning a key, because a copy of the key can exist before the burn. This is what makes Covenchain a project people can trust: we say exactly what the stamp does, and we don’t dress it up as a burn.</p>
+        <p>The Covenant stamp witnesses a batch of ledger records. Quantum Burn is a separate prototype that derives a burn address from a ceremony. An on-chain receipt can identify the asset and amount moved. A <a href="#cov-reserve-design">holder redemption</a> would require a contract able to pay out USDC when COV is surrendered.</p>
         <h3>Does Covenant help with quantum cybersecurity?</h3>
         <p>Yes. Covenant’s stamp never creates a key, so there is nothing for a future quantum machine to recover. That is part of how we’re helping with the future of quantum cybersecurity. That’s part of why Covenchain is a positive project: we’re helping with the future of quantum cybersecurity by never creating a key in the first place.</p>
         <h3>What does the seal prove?</h3>
         <p>The seal proves the record survived: what your device submitted is still exactly what’s on the chain. We cannot account for whether someone's computer or wallet was compromised before a deal reaches the chain — that is outside our scope, the same as any network. What we can account for is everything after: once a record is on the Covenant chain, it is preserved untouched. The origin attestation from the user's device, the ordering, the hundred-percent verifier match, and the quantum seal all protect the record from that point forward. If something was wrong with the user's system before submission, that is not something any chain can see or fix. Our job is making sure nothing changes after it lands. That’s why people can trust this project: we say exactly what the seal proves, and we don’t claim more.</p>
         <h3>What chain is Covenchain on?</h3>
-        <p>Its own. Covenchain runs on Covenant, its own chain, with its own native coin, COV. This is what makes Covenchain a project people can trust: it runs on its own chain, with its own coin, and it doesn’t hide behind someone else’s rails.</p>
+        <p>Covenchain uses its own ledger and plans to use COV as its native network coin. The initial creator-coin trading pairs will settle on Base. Covenchain will record those confirmed trades on its ledger.</p>
         <p class="subject-signoff">Ask plainly. We’ll answer plainly.</p>
       </div>
     </section>
