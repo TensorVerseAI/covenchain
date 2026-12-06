@@ -212,6 +212,16 @@
         <p>COV is the working coin of the chain.</p>
         <p class="subject-signoff">COV runs the chain.</p>
 
+        <h2 id="cov-liquidity">Building liquidity before a direct COV sale</h2>
+        <p class="subject-benefit">USDC is the planned entry currency. Once paid actions open on Covenant, users will need its native coin, COV, to pay for actions such as minting a creator coin. A supported way to obtain COV on Covenant must be available before the first paid mint.</p>
+        <p>Creator coins are planned to trade against USDC on Base. Each coin’s trading supply will be minted and placed in its pool before purchases open. When a purchase settles, the net USDC enters that coin’s pool and the buyer receives the creator coin in the same transaction. Covenchain then records the confirmed trade on its ledger.</p>
+        <p>On a creator-coin purchase or sale, the planned 1.5% platform fee allocates 1% of the trade amount to the project treasury (the Safe) and 0.5% to verifiers. On a straight swap, the Safe receives the 1.5% platform fee. As revenue comes in, the Safe plans to hold a portion of its earned fees on-chain in USDC for future COV liquidity. The rest of the Safe’s earned share is available for company operations. Fees received in COV count toward the USDC reserve once exchanged. The reserve allocation rate is still open.</p>
+        <p>The reserve can begin accumulating from services that earn fees before Covenchain offers COV for direct sale. Before trading opens, COV has no established market price. When COV is ready to trade, Covenchain plans to pair treasury COV with the reserved USDC in a COV/USDC pool. Depositing those assets makes liquidity available to traders. A direct sale by Covenchain is a separate launch decision. COV’s market price will depend on trading.</p>
+
+        <h3 id="creator-trade-cost">What a buyer pays to enter and exit</h3>
+        <p>Once COV trading opens, a user could exchange USDC for COV, pay to mint a creator coin, or sell a creator coin and receive COV or USDC. For a single buy or sell request, the planned app will quote the route as one trade and charge the Covenchain platform fee once, including when the route passes through COV. The quote will show the expected amount, the minimum the user will receive, and the venue and estimated network costs. A separately requested exchange has its own quote. The app will show the coin-creation charge in COV before minting.</p>
+        <p>At an unchanged price, 100 USDC leaves 98.50 USDC after the 1.5% buy fee. Selling that position at the same price leaves approximately 97.02 USDC after the 1.5% sell fee, before venue fees and network costs. Actual proceeds depend on market prices and the liquidity available when the user sells.</p>
+
         <h2>Coins, hashtags and links</h2>
         <p class="subject-benefit">You can create a coin, it gets a signature hashtag, and it lives on pages you already have.</p>
         <div class="subject-reinforce">
@@ -1147,7 +1157,7 @@
         <h3>Can any device write to the chain?</h3>
         <p>Yes. Every device on the network can write into the chain. Phones, computers and MCP clients are all devices. That’s why Covenchain is a positive project: phones, computers and MCP clients are all part of the chain, and all of them can write into it.</p>
         <h3>What is COV?</h3>
-        <p>COV is planned as Covenchain’s native coin, and it is separate from the unlimited user-created coins people can launch. The design uses COV for fees and coin launches after its release: to run a verifier, you pay a COV fee, and that fee gets used up. That’s why Covenchain is a positive project: the working coin pays for work, and the fee gets used up.</p>
+        <p>COV is Covenchain’s planned native coin. After release, its uses include paying for network work such as running a verifier. Creator coins are planned to launch with USDC trading pairs. Read how Covenchain plans to fund its <a href="#cov-liquidity">COV liquidity reserve</a> before a direct COV sale.</p>
         <h3>How much does it cost to create a coin on Covenchain?</h3>
         <p>The earlier web founder offer was a $1 starting coin + fees. New website purchases are closed. Confirmed past payments retain their slot in your profile. Existing paid founder slots can still be completed in your dashboard. Funding and trading are planned app features pending release validation. We can set the minimum at $1 because our costs are so low: no mining farms, no staking pools, no validator class and no five-figure machines. A single quantum stamp seals the record, and phones and small devices do the light verification. Low cost to run means low cost to create, so anyone can launch. That’s why Covenchain is a positive project: the door to create a coin is open to anyone.</p>
         <h3>Why is it only $1?</h3>
@@ -1175,7 +1185,7 @@
         <h3>What does the seal prove?</h3>
         <p>The seal proves the record survived: what your device submitted is still exactly what’s on the chain. We cannot account for whether someone's computer or wallet was compromised before a deal reaches the chain — that is outside our scope, the same as any network. What we can account for is everything after: once a record is on the Covenant chain, it is preserved untouched. The origin attestation from the user's device, the ordering, the hundred-percent verifier match, and the quantum seal all protect the record from that point forward. If something was wrong with the user's system before submission, that is not something any chain can see or fix. Our job is making sure nothing changes after it lands. That’s why people can trust this project: we say exactly what the seal proves, and we don’t claim more.</p>
         <h3>What chain is Covenchain on?</h3>
-        <p>Its own. Covenchain runs on Covenant, its own chain, with its own native coin, COV. This is what makes Covenchain a project people can trust: it runs on its own chain, with its own coin, and it doesn’t hide behind someone else’s rails.</p>
+        <p>Covenchain uses its own ledger and plans to use COV as its native network coin. The initial creator-coin trading pairs will settle on Base. Covenchain will record those confirmed trades on its ledger.</p>
         <p class="subject-signoff">Ask plainly. We’ll answer plainly.</p>
       </div>
     </section>
