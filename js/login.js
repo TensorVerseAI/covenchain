@@ -64,8 +64,8 @@
   async function finish(res) {
     var me = await A.signedIn(res.data.sessionToken);
     if (!me.ok) { say("Signed in, but this browser blocked the session. Allow cookies for covenchain.xyz and try again.", true); return; }
-    say("You're in. Opening your dashboard…");
-    location.replace("dashboard.html");
+    say("You're signed in.");
+    location.replace(afterSignIn);
   }
   function failText(res, fallback) {
     if (res.status === 429 && !(res.data && res.data.locked)) return "Too many tries. Give it a few minutes.";
@@ -92,18 +92,31 @@
   emailForm.addEventListener("submit", async function (ev) {
     ev.preventDefault();
     var email = emailInput.value.trim();
-    if (!email) return;
+    if (!emailInput.value || !emailInput.validity.valid) { say("Enter a valid email address.", true); emailInput.focus(); return; }
+    if ($("company").value) {
+      $("company").value = "";
+      say("Press Send code again to confirm your email.", true);
+      return;
+    }
+    busy(emailForm, true);
     say("Sending your code…");
-    var res = await A.call("/account/login/start", { email: email, company: $("company").value });
-    if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
-    say("Code sent. Check your inbox.");
-    showCode(email);
+    try {
+      var res = await A.call("/account/login/start", { email: email });
+      if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
+      say("Check your inbox for your six-digit code.");
+      showCode(email);
+    } catch (e) { say("Couldn't reach Covenchain. Check your connection and try again.", true); }
+    finally { busy(emailForm, false); }
   });
   async function verify(email, code) {
-    say("Signing you in…");
-    var res = await A.call("/account/login/verify", { email: email, code: code });
-    if (!res.ok) { say(res.data.error || "That code didn't match. Ask for a new one.", true); return; }
-    await finish(res);
+    if (!/^\d{6}$/.test(code)) { say("Enter the six digits from your email.", true); return; }
+    busy(codeForm, true); say("Signing you in…");
+    try {
+      var res = await A.call("/account/login/verify", { email: email, code: code });
+      if (!res.ok) { say(failText(res, "That code didn't match. Ask for a new one."), true); return; }
+      await finish(res);
+    } catch (e) { say("Couldn't reach Covenchain. Check your connection and try again.", true); }
+    finally { busy(codeForm, false); }
   }
   codeForm.addEventListener("submit", function (ev) { ev.preventDefault(); verify(sentTo.textContent, codeInput.value.replace(/\D/g, "")); });
   $("use-other").addEventListener("click", function () { codeForm.hidden = true; emailForm.hidden = false; say(""); });
@@ -165,7 +178,12 @@
 
   /* ---- arriving from an email link, or already signed in ---- */
   var q = new URLSearchParams(location.search);
+  var afterSignIn = q.get("next") === "beta" ? "beta/" : "dashboard.html";
   var qe = q.get("email"), qc = q.get("code"), qm = q.get("mode");
+  try {
+    if (!qe && qm === "code") qe = sessionStorage.getItem("cc_joined_email");
+    sessionStorage.removeItem("cc_joined_email");
+  } catch (e) {}
   var codeOk = qc && /^\d{6}$/.test(qc);
   if (qe) { ["pw-email", "email"].forEach(function (id) { $(id).value = qe; }); }
   if (qe && codeOk && qm === "signup") {
@@ -185,9 +203,9 @@
     codeInput.value = qc;
     verify(qe, qc);
   } else {
-    show(mode() === "code" ? "code" : "password", { keepFocus: !!qe });
+    show(qm === "code" || mode() !== "password" ? "code" : "password", { keepFocus: !!qe });
     if (/(?:^|;\s*)cc_acct=1/.test(document.cookie)) {
-      A.signedIn().then(function (me) { if (me.ok) location.replace("dashboard.html"); });
+      A.signedIn().then(function (me) { if (me.ok) location.replace(afterSignIn); }).catch(function () {});
     }
   }
 })();

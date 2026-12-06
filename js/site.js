@@ -122,14 +122,12 @@
 
 
   var joined = document.querySelector("#waitlistJoined");
-  function showJoined() {
-    if (!joined) return;
-    joined.hidden = false;
-    try { joined.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) {}
-  }
-  if (/(?:^|[?&])joined=1(?:&|$)/.test(location.search)) {
-    showJoined();
-  }
+  document.querySelector("#waitlistAnother").addEventListener("click", function () {
+    joined.hidden = true;
+    form.hidden = false;
+    say("");
+    form.elements.email.focus();
+  });
 
   var started = false;
   function markStarted() {
@@ -143,9 +141,9 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var data = new FormData(form);
-    if ((data.get("company") || "").toString().trim()) {
-      say("Thanks. You’re on the list.");
-      form.reset();
+    if ((data.get("join_check") || "").toString().trim()) {
+      form.elements.join_check.value = "";
+      say("Tap Join the waitlist again to confirm your signup.", "is-err");
       return;
     }
     var email = (data.get("email") || "").toString().trim();
@@ -155,26 +153,36 @@
       return;
     }
     var btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
     if (btn) btn.disabled = true;
-    say("Sending…");
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 25000);
+    say("Joining the waitlist…");
     fetch(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({ email: email, name: name }),
       mode: "cors",
       cache: "no-store",
+      signal: controller.signal,
     }).then(function (res) {
-      if (!res.ok) throw new Error("not-live");
-      return res.json().catch(function () { return { ok: true }; });
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
     }).then(function (body) {
       if (!body || body.ok !== true) throw new Error("not-live");
-      say("Thanks. You’re on the list for launch updates.");
+      say("");
       try { window.CovenchainAnalytics && CovenchainAnalytics.track("waitlist_signup_submitted"); } catch (err) {}
       form.reset();
-      showJoined();
-    }).catch(function () {
-      say(soon, "is-soon");
+      form.hidden = true;
+      joined.hidden = false;
+      joined.querySelector("h3").focus();
+      joined.querySelector("a").onclick = function () {
+        try { sessionStorage.setItem("cc_joined_email", email); } catch (err) {}
+      };
+    }).catch(function (err) {
+      say(err.message === "429" ? "Too many signup attempts. Please try again in an hour." : soon, "is-err");
     }).then(function () {
+      clearTimeout(timeout);
       if (btn) btn.disabled = false;
     });
   });

@@ -28,6 +28,10 @@
 .waitlist-layout .waitlist-form { margin: 0; width: 100%; max-width: none; }
 .waitlist-detail { margin-top: 1.4rem; color: var(--cream-mute); font-size: .9rem; }
 .waitlist-layout .waitlist-joined { margin-top: 1.3rem; }
+.waitlist-layout [hidden] { display: none !important; }
+.waitlist-note a, .text-action { color: var(--cyan, #00f9fd); text-decoration: underline; text-underline-offset: .2em; }
+.joined-card .btn { margin-top: .75rem; }
+.text-action { display: block; background: none; border: 0; padding: .8rem 0; cursor: pointer; font: inherit; }
 .support-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; }
 .support-grid h2 { margin-bottom: 1rem; }
 .support-grid .cta-row { margin-top: 1.5rem; align-items: center; }
