@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer"><title>Delete your account · Covenchain</title>
+  <link rel="canonical" href="https://covenchain.xyz/delete-account/"><link rel="stylesheet" href="/css/member-actions.css">
+  <script defer src="/js/config.js"></script><script defer src="/js/delete-account.js"></script>
+</head>
+<body><header><a href="/">COVENCHAIN</a></header><main>
+  <h1>Delete your account</h1>
+  <p>Use the email address linked to your Covenchain account. We’ll send a one-time code to verify that the account is yours.</p>
+  <form id="start"><label for="email">Account email</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <button>Send deletion code</button></form>
+  <form id="confirm" hidden><p id="destination"></p><label for="code">Six-digit deletion code</label>
+    <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+    <label class="check"><input id="consent" type="checkbox" required> I understand this permanently deletes my Covenchain account.</label>
+    <button class="danger">Permanently delete account</button><button class="secondary" type="button" id="restart">Change email or resend code</button></form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section><h2>What gets deleted</h2>
+    <p>Your profile, sign-in credentials and sessions, linked wallet addresses, waitlist membership, and off-chain coin listings and content are removed. In the app, use Settings → Clear data on this device to remove private drafts and other local data.</p>
+    <p>Public blockchain transactions and tokens stay on their networks. Your external wallet stays under your control. We may retain payment records as required by law. Backups expire under our data retention policy.</p>
+    <p>Deletion starts when you confirm. If processing continues in the background, keep the reference shown here and contact <a href="mailto:support@covenchain.xyz">support@covenchain.xyz</a> for its status.</p></section>
+</main><footer>NV Care Solutions Inc. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer></body></html>
