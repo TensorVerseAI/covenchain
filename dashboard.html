@@ -60,6 +60,12 @@
     <div class="dash-grid">
       <section class="panel" aria-labelledby="my-coins-h">
         <h2 id="my-coins-h">My coins</h2>
+        <div id="reserve-coin" hidden>
+          <p>Reserve your first coin for the Covenchain app. Choose the name, ticker and supply. There’s no charge to reserve it.</p>
+          <button type="button" class="btn btn-gold" id="reserve-open">Create my coin</button>
+        </div>
+        <p id="reserve-join" hidden><a href="index.html#waitlist">Join the waitlist to reserve a coin</a> using the email shown on your account.</p>
+        <p id="coin-result" class="status" role="status" tabindex="-1" aria-live="polite" hidden></p>
         <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="My coins. Swipe, drag or use the arrow keys.">
           <div class="deck-track" id="deck-track"></div>
         </div>
@@ -160,6 +166,6 @@
   <script src="js/account.js"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js"></script>
-  <script src="js/dashboard.js?v=20261206-referrals"></script>
+  <script src="js/dashboard.js?v=20261208-reserve"></script>
 </body>
 </html>

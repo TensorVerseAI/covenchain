@@ -101,7 +101,7 @@
     busy(emailForm, true);
     say("Sending your code…");
     try {
-      var res = await A.call("/account/login/start", { email: email });
+      var res = await A.call("/account/login/start", { email: email, next: q.get("next") === "coin" ? "coin" : undefined });
       if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
       say("Check your inbox for your six-digit code.");
       showCode(email);
@@ -178,7 +178,7 @@
 
   /* ---- arriving from an email link, or already signed in ---- */
   var q = new URLSearchParams(location.search);
-  var afterSignIn = q.get("next") === "beta" ? "beta/" : "dashboard.html";
+  var afterSignIn = q.get("next") === "beta" ? "beta/" : q.get("next") === "coin" ? "dashboard.html?create=coin" : "dashboard.html";
   var qe = q.get("email"), qc = q.get("code"), qm = q.get("mode");
   try {
     if (!qe && qm === "code") qe = sessionStorage.getItem("cc_joined_email");

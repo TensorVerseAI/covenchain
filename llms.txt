@@ -10,13 +10,13 @@ The website does not connect to wallets. It does not request wallet recovery phr
 
 ## Existing accounts
 
-Users can sign in with an email code at https://covenchain.xyz/login.html to access their profile, saved founder records and confirmed purchases. The installed phone and PC apps are being built around the same account. Founder records remain private until app launch. Preserve existing purchases; do not create a duplicate purchase to recover an account. The web dashboard remains available for account access, recovery and completing already-paid founder setup.
+Users can sign in with an email code at https://covenchain.xyz/login.html to access their profile, saved founder records and confirmed purchases. The installed phone and PC apps are being built around the same account. Founder records remain private until app launch. Preserve existing purchases; do not create a duplicate purchase to recover an account. Waitlist members can reserve their first prelaunch coin at https://covenchain.xyz/login.html?mode=code&next=coin and can complete earlier paid founder setup in the dashboard. A reservation saves a listing without minting tokens.
 
 Never request or copy passwords, sign-in codes, session tokens or wallet keys into a bot conversation. The owner enters sign-in details themselves. Report completion only when the normal customer interface confirms it.
 
 ## Apps and bots
 
-Coin creation, community features and wallet activity belong in the installed apps as those features are released. Covenchain supports users bringing their own bots; verify actual supported app capabilities before promising a bot action.
+The website supports prelaunch coin reservations. Community and wallet activity belong in the installed apps as those features are released. Covenchain supports users bringing their own bots; verify actual supported app capabilities before promising a bot action.
 
 The older npm covenchain 0.8.1 key-based creation tools do not implement the current account flow. A package or prototype is not proof of a released app or a completed customer action.
 

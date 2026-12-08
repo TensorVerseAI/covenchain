@@ -104,7 +104,7 @@
       var empty = el("div", "deck-card");
       var c = el("article", "coin-card");
       c.appendChild(el("h3", "", "Your first coin starts here."));
-      c.appendChild(el("p", "coin-story", "Your created coins will appear here. If you already paid, use Build it beside your confirmed purchase below. New coin creation will be available in the installed apps."));
+      c.appendChild(el("p", "coin-story", "Your saved coins will appear here. If you already paid for a founder slot, choose Build it beside your confirmed purchase below."));
       empty.appendChild(c); track.appendChild(empty);
     }
     state.coins.forEach(function (c, i) {
@@ -265,13 +265,21 @@
   }
 
   function createSheet(slot) {
+    var reservation = !slot;
     var f = {};
-    openSheet("Build your new coin", function (body) {
-      body.appendChild(el("p", "", "Paid and ready. Name it, tell its story, choose how many coins exist, and it joins your account. Your #NameCOV hashtag comes with it."));
+    openSheet(reservation ? "Reserve your coin" : "Build your new coin", function (body) {
+      body.appendChild(el("p", "", reservation ? "Your coin name and ticker will appear in the signed-in app catalog. Reserving saves a listing without minting tokens or moving money." : "Your founder slot is ready. Choose a name, ticker and supply to save the coin to your account."));
       f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
       f.symbol = field(body, "Ticker", "c-sym", "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" });
       body.appendChild(el("p", "empty", T.hint));
       f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
+      f.supply = field(body, reservation ? "Planned supply" : "Supply (set once)", "c-supply", "text", "", { placeholder: "1,000,000", autocomplete: "off", required: "" });
+      if (reservation) {
+        var details = el("details");
+        details.appendChild(el("summary", "", "Add a picture, story or links (optional)"));
+        body.appendChild(details);
+        body = details;
+      }
       f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
       var categoryLabel = el("label", "", "Category");
       f.category = el("select");
@@ -285,8 +293,6 @@
       f.website = field(body, "Website (optional)", "c-site", "url", "");
       f.social = field(body, "X link (optional)", "c-social", "url", "");
       f.posts = field(body, "Posts (optional, one per line)", "c-posts", "textarea", "", { rows: "3" });
-      f.supply = field(body, "Supply: how many coins (set once, never changes)", "c-supply", "text", "", { placeholder: "1,000,000 (500K and 10T work too)", autocomplete: "off", required: "" });
-      body.appendChild(el("p", "empty", "Everyone who pays into your coin gets their share of this supply, based on the dollars they put in."));
       f.picture = field(body, "Coin picture", "c-pic", "file", "", { accept: "image/png,image/jpeg,image/webp,image/gif" });
       f.videoUrl = field(body, "YouTube link (optional)", "c-yt", "url", "", {});
       f.liveUrl = field(body, "Stream link (optional)", "c-live", "url", "", { placeholder: "https://www.twitch.tv/you" });
@@ -298,7 +304,8 @@
     }, async function () {
       var sup = window.CCSupply ? window.CCSupply.parse(f.supply.value) : { value: f.supply.value.trim() };
       if (sup.error) { sheetSay(sup.error, true); return false; }
-      var body = { slotId: slot.slotId, name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: f.category.value, supply: sup.value };
+      var body = { name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: f.category.value, supply: sup.value };
+      if (slot) body.slotId = slot.slotId;
       var tickerError = T.problem(body.symbol, state.canUseShortTickers);
       if (tickerError) { sheetSay(tickerError, true); return false; }
       var website = f.website.value.trim(), social = f.social.value.trim();
@@ -326,12 +333,19 @@
         if (up.error) { sheetSay(up.error, true); return false; }
         body.imageKey = up.key;
       }
-      var res = await A.call("/account/coins/create", body);
-      if (!res.ok) { sheetSay(res.data.error || "That didn't save.", true); return false; }
-      say("Congratulations! " + body.name + " is saved to your profile and will be listed when the Covenchain app launches.");
-      load();
+      var res = await A.call(reservation ? "/account/coins/reserve" : "/account/coins/create", body);
+      if (!res.ok && res.data.code !== "already_reserved") {
+        sheetSay(res.data.error || "That didn't save. Try again.", true);
+        return false;
+      }
+      var message = res.ok ? "Congratulations! " + body.name + " (" + body.symbol + ") is saved for the Covenchain app. Your confirmation will arrive by email." : res.data.error;
+      await load();
+      var result = $("coin-result");
+      result.textContent = message;
+      result.hidden = false;
+      setTimeout(function () { result.focus(); }, 0);
       return true;
-    }, "Create coin");
+    }, reservation ? "Reserve my coin" : "Create coin");
   }
 
   function renderSlots() {
@@ -419,7 +433,7 @@
       catch (err) { say("Could not load your profile. Refresh this page to try again.", true); return; }
     }
     if (!me.ok) {
-      if (me.status === 401 || me.status === 403) location.replace("login.html");
+      if (me.status === 401 || me.status === 403) location.replace(new URLSearchParams(location.search).get("create") === "coin" ? "login.html?mode=code&next=coin" : "login.html");
       else say("Could not load your profile. Refresh this page to try again.", true);
       return;
     }
@@ -442,6 +456,17 @@
       : "Reaper is our top membership tier, with exclusive 3–4-character tickers. Other creators can choose 5–8 characters, including ABCD-EFGH. Membership sales are not open yet.";
     renderDeck(); renderSlots(); renderPassword();
     var q = new URLSearchParams(location.search);
+    var reservation = me.data.waitlistReservation;
+    $("reserve-open").onclick = function () { createSheet(null); };
+    $("reserve-coin").hidden = !(reservation && reservation.member && !reservation.coinId);
+    $("reserve-join").hidden = !(reservation && !reservation.member);
+    if (q.get("create") === "coin" && reservation) {
+      var here = new URL(location.href);
+      here.searchParams.delete("create");
+      history.replaceState(null, "", here);
+      if (!$("reserve-coin").hidden) createSheet(null);
+      else if (reservation.coinId) say("Your coin is already saved in My coins.");
+    }
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
     if (q.get("paid") === "1") say("Your account shows confirmed purchases and created coins. If checkout just finished, refresh in a moment.");
     else if (q.get("canceled") === "1" || q.get("cart_canceled") === "1") say("You returned from checkout. Your account shows the current payment status.");
