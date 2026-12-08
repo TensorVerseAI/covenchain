@@ -13,6 +13,33 @@
 .app-banner-links .btn { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
 
 
+/* The member can select and copy a saved sharing kit from the same profile on any screen. */
+.creator-kit { margin-bottom: 1rem; scroll-margin-top: 5rem; }
+.creator-kit[hidden], .kit-invite[hidden] { display: none; }
+.kit-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; }
+.creator-kit .kit-heading h2 { margin: 0; color: var(--cream); font-family: "Fraunces", Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em; text-transform: none; font-weight: 550; }
+.kit-file summary { cursor: pointer; font-size: .9rem; }
+.kit-file p { color: var(--cream-dim); font-size: .88rem; }
+.kit-heading a { white-space: nowrap; font-size: .9rem; }
+.kit-layout { display: grid; gap: 1.25rem; align-items: start; }
+.kit-invite { min-width: 0; padding: 1.15rem; border: 1px solid var(--line-strong); border-radius: 14px;
+  background: radial-gradient(ellipse at top left, rgba(0,206,204,.13), transparent 76%), var(--ink-3); }
+.kit-invite h3 { margin: 0 0 .4rem; font-size: 1.08rem; }
+.kit-invite p, #kit-caption { font-size: .93rem; line-height: 1.5; color: var(--cream-dim); }
+.kit-invite a { word-break: break-word; font-weight: 650; }
+.kit-invite summary { cursor: pointer; font-weight: 650; }
+#invite-name-result:empty { display: none; }
+.kit-content { min-width: 0; }
+.kit-chooser { display: grid; gap: .35rem; }
+.kit-chooser label { font-size: .82rem; font-weight: 650; color: var(--cream-dim); }
+.kit-chooser select { width: 100%; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--ink-2); color: var(--cream); font: inherit; padding: .5rem .7rem; }
+#sharing-blocks { display: grid; gap: .8rem; }
+.creator-kit .copy-head { margin: 0 0 .18rem; }
+.creator-kit .copy-head button { min-height: 34px; min-width: 56px; }
+.creator-kit .copy-block { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font-size: .86rem; line-height: 1.5; }
+.creator-kit .kit-hashtag .copy-block { color: var(--gold); font-size: 1.1rem; font-weight: 650; }
+@media (min-width: 780px) { .kit-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(1.25rem, 3vw, 3rem); } }
+
 /* ---------- auth pages ---------- */
 .auth-wrap { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
 .auth-card { background: var(--ink-3); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; }

@@ -71,8 +71,21 @@
     head.appendChild(el("span", "", label));
     var btn = el("button", "", "Copy");
     btn.type = "button";
-    btn.addEventListener("click", function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); });
+    btn.setAttribute("aria-label", "Copy " + label.toLowerCase());
+    btn.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", async function () {
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+      } catch (err) {
+        var range = document.createRange();
+        range.selectNodeContents(wrap.querySelector(".copy-block"));
+        var selection = window.getSelection();
+        selection.removeAllRanges(); selection.addRange(range);
+        btn.textContent = document.execCommand("copy") ? "Copied" : "Text selected";
+      }
+      setTimeout(function () { btn.textContent = "Copy"; }, 1900);
     });
     head.appendChild(btn);
     wrap.appendChild(head);

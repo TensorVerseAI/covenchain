@@ -64,8 +64,11 @@
 
   /* ---------- coin deck with swipe/drag ---------- */
   function hashtagOf(c) { return c.hashtag || (H && H.coinHashtag ? H.coinHashtag(c.name || "") : ""); }
-  function coinUrl(c) { return SITE + "/#discover"; }
-  function shareOf(c) { return "My founder coin is waiting for the Covenchain app launch. " + hashtagOf(c) + "\n" + coinUrl(c); }
+  function coinUrl(c) {
+    var block = (c.sharingKit || []).find(function (entry) { return entry.key === "invite"; });
+    return block ? block.value : SITE + "/#discover";
+  }
+  function shareOf(c) { return c.shareText || "My founder coin is waiting for the Covenchain app launch. " + hashtagOf(c) + "\n" + coinUrl(c); }
 
   function coinCard(c) {
     var card = el("article", "coin-card");
@@ -276,10 +279,12 @@
       f.supply = field(body, reservation ? "Planned supply" : "Supply (set once)", "c-supply", "text", "", { placeholder: "1,000,000", autocomplete: "off", required: "" });
       if (reservation) {
         var details = el("details");
-        details.appendChild(el("summary", "", "Add a picture, story or links (optional)"));
+        details.appendChild(el("summary", "", "Add tags, a picture, story or links (optional)"));
         body.appendChild(details);
         body = details;
       }
+      f.tags = field(body, "Related hashtags", "c-tags", "text", "", { maxlength: "240", placeholder: "#community #art" });
+      body.appendChild(el("p", "empty", "Your signature hashtag is automatic. Add up to seven more, separated by spaces or commas."));
       f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
       var categoryLabel = el("label", "", "Category");
       f.category = el("select");
@@ -305,6 +310,11 @@
       var sup = window.CCSupply ? window.CCSupply.parse(f.supply.value) : { value: f.supply.value.trim() };
       if (sup.error) { sheetSay(sup.error, true); return false; }
       var body = { name: f.name.value.trim(), symbol: f.symbol.value.trim().toUpperCase(), description: f.description.value.trim(), story: f.story.value.trim(), categoryId: f.category.value, supply: sup.value };
+      var tags = f.tags.value.trim().split(/[\s,]+/).filter(Boolean).map(function (tag) { return tag.startsWith("#") ? tag : "#" + tag; });
+      if (tags.length > 7 || tags.some(function (tag) { return !/^#[a-z0-9_]{2,32}$/i.test(tag); })) {
+        sheetSay("Add up to seven hashtags, with 2–32 letters, numbers or underscores each.", true); return false;
+      }
+      if (tags.length) body.hashtags = tags;
       if (slot) body.slotId = slot.slotId;
       var tickerError = T.problem(body.symbol, state.canUseShortTickers);
       if (tickerError) { sheetSay(tickerError, true); return false; }
@@ -340,6 +350,10 @@
       }
       var message = res.ok ? "Congratulations! " + body.name + " (" + body.symbol + ") is saved for the Covenchain app. Your confirmation will arrive by email." : res.data.error;
       await load();
+      if (res.ok && res.data.coin && res.data.coin.id) {
+        $("kit-choice").value = res.data.coin.id;
+        showKit();
+      }
       var result = $("coin-result");
       result.textContent = message;
       result.hidden = false;
@@ -425,6 +439,43 @@
   }
 
   /* ---------- load ---------- */
+  function showKit() {
+    var choice = $("kit-choice").value;
+    var coin = state.coins.find(function (entry) { return entry.id === choice; });
+    var blocks = coin ? coin.sharingKit : state.sharingKit;
+    var area = $("sharing-blocks");
+    area.replaceChildren();
+    $("kit-caption").textContent = coin ? "Use your hashtag when you post about " + coin.name + ". Paste the HTML into your website to invite readers."
+      : "Paste the post into social media or add the HTML link to your website.";
+    (blocks || []).forEach(function (item) {
+      if (item.key === "invite") return;
+      var block = M.copyBlock(item.label, item.value);
+      block.className = "kit-block kit-" + item.key;
+      if (item.key === "sitefile") {
+        var fold = el("details", "kit-file");
+        fold.appendChild(el("summary", "", "Website identification file"));
+        fold.appendChild(el("p", "", "Save this text in a file named covenant.txt at the top level of your website."));
+        fold.appendChild(block);
+        area.appendChild(fold);
+      } else area.appendChild(block);
+    });
+  }
+  function renderKits(account) {
+    state.sharingKit = account.sharingKit || [];
+    var picker = $("kit-choice"), previous = picker.value;
+    picker.replaceChildren();
+    picker.add(new Option("My account", ""));
+    state.coins.forEach(function (coin) {
+      if (coin.sharingKit) picker.add(new Option(coin.name + (coin.symbol ? " · " + coin.symbol : ""), coin.id));
+    });
+    picker.value = Array.from(picker.options).some(function (opt) { return opt.value === previous; }) && picker.dataset.ready ? previous
+      : (picker.options[1] ? picker.options[1].value : "");
+    picker.dataset.ready = "1";
+    showKit();
+    $("creator-kit").hidden = !account.waitlistInviteUrl;
+  }
+  $("kit-choice").addEventListener("change", showKit);
+
   function showInvite(url, canName) {
     if (!url) return;
     $("waitlist-invite-link").href = url;
@@ -442,6 +493,7 @@
     try {
       var response = await A.call("/account/invite/name", { name: $("invite-name").value.trim() });
       if (!response.ok) throw new Error(response.data.error || "Could not save your link name.");
+      await load();
       showInvite(response.data.url, response.data.canPersonalize);
       status.textContent = "Your link is ready to copy. Your earlier links still work.";
       $("copy-waitlist-invite").focus();
@@ -460,14 +512,15 @@
       catch (err) { say("Could not load your profile. Refresh this page to try again.", true); return; }
     }
     if (!me.ok) {
-      if (me.status === 401 || me.status === 403) location.replace(new URLSearchParams(location.search).get("create") === "coin" ? "login.html?mode=code&next=coin" : "login.html");
+      if (me.status === 401 || me.status === 403) location.replace(new URLSearchParams(location.search).get("create") === "coin" ? "login.html?mode=code&next=coin" : location.hash === "#creator-kit" ? "login.html?mode=code&next=kit" : "login.html");
       else say("Could not load your profile. Refresh this page to try again.", true);
       return;
     }
     $("who").textContent = "Signed in as " + me.data.account.email;
     showInvite(me.data.account.waitlistInviteUrl, me.data.account.canNameInvite === true);
-    $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "Subscribed members get an email when an invited friend creates their first coin." : "";
+    $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "We’ll email you when an invited friend reserves their first coin." : "";
     state.coins = me.data.coins || [];
+    renderKits(me.data.account);
     state.slots = me.data.slots || [];
     // Existing wallet records stay on the backend; the website does not activate them.
     state.hasPassword = !!(me.data.account && me.data.account.hasPassword);
@@ -479,6 +532,9 @@
     renderDeck(); renderSlots(); renderPassword();
     var q = new URLSearchParams(location.search);
     var reservation = me.data.waitlistReservation;
+    var canReserve = reservation && reservation.member && !reservation.coinId;
+    $("kit-my-coins").textContent = canReserve ? "Create my coin" : "My coins ↓";
+    $("kit-my-coins").onclick = canReserve ? function (event) { event.preventDefault(); createSheet(null); } : null;
     $("reserve-open").onclick = function () { createSheet(null); };
     $("reserve-coin").hidden = !(reservation && reservation.member && !reservation.coinId);
     $("reserve-join").hidden = !(reservation && !reservation.member);
