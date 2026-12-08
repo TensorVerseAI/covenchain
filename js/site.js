@@ -113,13 +113,18 @@
   var status = document.querySelector("#waitlistStatus");
   var endpoint = window.COVENCHAIN_CONFIG.API + "/waitlist";
   var refKey = "cc_waitlist_referral";
-  var ref = new URLSearchParams(location.search).get("ref");
+  var incoming = new URLSearchParams(location.search).get("ref");
+  function validRef(value) { return typeof value === "string" && value.length <= 48 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value); }
+  var ref = incoming;
   try {
     if (ref === null) ref = sessionStorage.getItem(refKey);
     else sessionStorage.removeItem(refKey);
-    if (/^[a-f0-9]{32}$/.test(ref)) sessionStorage.setItem(refKey, ref);
+    if (validRef(ref)) sessionStorage.setItem(refKey, ref);
   } catch (err) {}
-  if (!/^[a-f0-9]{32}$/.test(ref)) ref = "";
+  if (!validRef(ref)) ref = "";
+  if (ref && incoming && !location.hash) {
+    window.requestAnimationFrame(function () { document.getElementById("waitlist").scrollIntoView({ block: "start" }); });
+  }
   var referralNote = document.querySelector("#waitlist-referral-note");
   if (referralNote) referralNote.hidden = !ref;
   var soon = "Sorry, that didn’t go through. Please try again in a moment.";

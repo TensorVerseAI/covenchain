@@ -79,9 +79,18 @@
       <div class="dash-side" style="display:grid;gap:1rem;align-content:start">
         <section class="panel" id="waitlist-invite" aria-labelledby="invite-h" hidden>
           <h2 id="invite-h">Invite a friend</h2>
-          <p>Share your waitlist link. We’ll email you when someone you invite creates their first coin.</p>
+          <p>When someone joins through this link, their signup is credited to your account. <span id="invite-notice-copy"></span></p>
           <p><a id="waitlist-invite-link" href="/#waitlist" style="overflow-wrap:anywhere"></a></p>
           <button id="copy-waitlist-invite" class="btn btn-ghost btn-copy" type="button" data-label="Copy invite link">Copy invite link</button>
+          <details id="invite-name-edit" hidden style="margin-top:1rem"><summary>Choose my link name</summary>
+            <form id="invite-name-form" class="waitlist-form">
+              <label for="invite-name">Public name or handle</label>
+              <input id="invite-name" name="name" type="text" autocomplete="nickname" maxlength="120" required aria-describedby="invite-name-hint">
+              <p id="invite-name-hint">You can choose this name once. Earlier links will still credit you. Shared names get a number at the end.</p>
+              <button type="submit" class="btn btn-ghost">Save link name</button>
+            </form>
+          </details>
+          <p id="invite-name-result" role="status" aria-live="polite"></p>
         </section>
         <section class="panel" aria-labelledby="membership-h">
           <h2 id="membership-h">Membership</h2>
@@ -166,6 +175,6 @@
   <script src="js/account.js"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js"></script>
-  <script src="js/dashboard.js?v=20261208-reserve"></script>
+  <script src="js/dashboard.js?v=20261208-named-invites"></script>
 </body>
 </html>

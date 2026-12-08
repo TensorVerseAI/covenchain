@@ -425,6 +425,33 @@
   }
 
   /* ---------- load ---------- */
+  function showInvite(url, canName) {
+    if (!url) return;
+    $("waitlist-invite-link").href = url;
+    $("waitlist-invite-link").textContent = url;
+    $("copy-waitlist-invite").setAttribute("data-copy", url);
+    $("invite-name-edit").hidden = !canName;
+    $("waitlist-invite").hidden = false;
+  }
+  $("invite-name-form").addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var button = this.querySelector("button");
+    if (button.disabled) return;
+    button.disabled = true;
+    var status = $("invite-name-result");
+    try {
+      var response = await A.call("/account/invite/name", { name: $("invite-name").value.trim() });
+      if (!response.ok) throw new Error(response.data.error || "Could not save your link name.");
+      showInvite(response.data.url, response.data.canPersonalize);
+      status.textContent = "Your link is ready to copy. Your earlier links still work.";
+      $("copy-waitlist-invite").focus();
+    } catch (error) {
+      status.textContent = error.message || "Could not save your link name. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   async function load() {
     var me;
     if (demo) me = { ok: true, data: window.__ccDemoMe };
@@ -438,13 +465,8 @@
       return;
     }
     $("who").textContent = "Signed in as " + me.data.account.email;
-    var invite = me.data.account.waitlistInviteUrl;
-    if (invite) {
-      $("waitlist-invite-link").href = invite;
-      $("waitlist-invite-link").textContent = invite;
-      $("copy-waitlist-invite").setAttribute("data-copy", invite);
-      $("waitlist-invite").hidden = false;
-    }
+    showInvite(me.data.account.waitlistInviteUrl, me.data.account.canNameInvite === true);
+    $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "Subscribed members get an email when an invited friend creates their first coin." : "";
     state.coins = me.data.coins || [];
     state.slots = me.data.slots || [];
     // Existing wallet records stay on the backend; the website does not activate them.
