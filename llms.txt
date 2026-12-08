@@ -18,7 +18,7 @@ Never request or copy passwords, sign-in codes, session tokens or wallet keys in
 
 The website supports prelaunch coin reservations. Community and wallet activity belong in the installed apps as those features are released. Covenchain supports users bringing their own bots; verify actual supported app capabilities before promising a bot action.
 
-The older npm covenchain 0.8.1 key-based creation tools do not implement the current account flow. A package or prototype is not proof of a released app or a completed customer action.
+Use the first-party waitlist MCP at https://covenchain.xyz/builders.html#waitlist-bot for the same signed-in reservation. Ask the owner to review the coin details. Return the coin name and ticker after the service confirms the reservation. The installed app uses the same member directory.
 
 ## Links
 

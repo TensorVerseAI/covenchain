@@ -103,25 +103,22 @@
     <section class="section">
       <div class="wrap">
         <div class="grid-2">
-          <article class="card reveal">
-            <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14l-9 10 9 10M32 14l9 10-9 10M27 10l-6 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h3>The MCP</h3>
-            <p>The on-ramp from Cursor, Claude Code, ChatGPT and other MCP clients. It’s a thin pipe to the Covenchain service, and it carries a full chain copy of its own.</p>
-          <figure class="creator-quote creator-quote-pull reveal">
-            <blockquote>
-              <p>A thin pipe to the same chain — and a copy you can carry.</p>
-            </blockquote>
-            <figcaption>— Covenchain creators</figcaption>
-          </figure>
-
+          <article class="card reveal" id="waitlist-bot">
+            <h3>Reserve a coin with your bot</h3>
+            <p>If you use a personal bot with local MCP support, connect it to your Covenchain account. You can also <a href="login.html?mode=code&amp;next=coin">create your coin on the website</a>.</p>
+            <ol>
+              <li>Add a local MCP server to your bot. Set the command to <code>npx</code> and copy the arguments below. Use Node.js 20.19 or later on the same computer.</li>
+              <li>Ask your bot to reserve your waitlist coin. Open the sign-in link it gives you and enter your email code in that browser window.</li>
+              <li>Review your coin name, ticker and planned supply with your bot. After you confirm, your bot shows the saved coin and we email you congratulations.</li>
+            </ol>
             <div class="copy-block">
               <div class="copy-block-head">
-                <p class="copy-where">Paste in your terminal or CLI</p>
-                <button type="button" class="btn-copy" data-copy="npx covenchain">Copy</button>
+                <p class="copy-where">MCP server arguments (JSON array)</p>
+                <button type="button" class="btn-copy" data-copy='["--yes", "--package=https://covenchain.xyz/release/covenchain-waitlist-1.0.0.tgz", "covenchain-waitlist"]'>Copy</button>
               </div>
-              <pre class="code"><code>npx covenchain</code></pre>
-              <p class="copy-hint">This optional command downloads the <a href="https://www.npmjs.com/package/covenchain" rel="noopener">covenchain npm package</a> and its dependencies if needed and runs the MCP server on your computer. Ask your assistant for get_started, or use join_waitlist for launch updates — the same list as this site. Use draft_coin to plan your coin. Sign in to your <a href="dashboard.html">Covenchain dashboard</a> to complete an already-paid founder slot. New purchases are not available on this website. With your permission, a browser-capable personal bot can help use the visible dashboard controls. Enter your password or sign-in code yourself, then review any profile changes before saving. The older coin-key creation tools in npm version 0.8.1 do not use this profile flow. A draft or checkout link does not confirm payment or coin creation. <a href="whitepaper.html#mcp-tools">See every tool</a>.</p>
+              <pre class="code"><code>["--yes", "--package=https://covenchain.xyz/release/covenchain-waitlist-1.0.0.tgz", "covenchain-waitlist"]</code></pre>
             </div>
+            <p class="copy-hint">The first reservation is free. It saves your listing for the app. Sign in with the same address you used for the waitlist. If you have an existing paid founder slot, you can choose it separately in your dashboard.</p>
           </article>
           <article class="card reveal">
             <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="13" y="6" width="22" height="36" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="36" r="1.6" fill="currentColor"/></svg>
