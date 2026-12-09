@@ -593,10 +593,12 @@
     $("reserve-coin").hidden = false;
     $("coin-price").textContent = credit ? "Your payment is confirmed. Finish this coin with your existing purchase." : "Each coin costs $1.00 plus $0.34 processing. The subtotal is $1.34 before applicable sales tax.";
     var returned = q.get("paid") === "1", canceled = q.get("canceled") === "1";
-    if (q.get("create") === "coin" || returned || canceled) {
+    var cartReturn = !!q.get("cart") && returned, cartCancel = q.get("cart_canceled") === "1";
+    if (q.get("create") === "coin" || returned || canceled || cartCancel) {
       var here = new URL(location.href);
-      ["create", "paid", "canceled"].forEach(function (key) { here.searchParams.delete(key); });
+      ["create", "paid", "canceled", "cart", "cart_canceled"].forEach(function (key) { here.searchParams.delete(key); });
       history.replaceState(null, "", here);
+      if (cartReturn || cartCancel) { say(cartCancel ? "Cart checkout was canceled." : "Your cart payment is being confirmed. Your purchases will appear in My coins."); return; }
       if (returned && pendingSlot()) { await checkCoinPayment(pendingSlot()); return; }
       if (returned && credit) createSheet(credit);
       else if (returned) say("Your payment is being confirmed. Refresh your profile to check your purchase.");
