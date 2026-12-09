@@ -10,7 +10,7 @@ The website does not connect to wallets. It does not request wallet recovery phr
 
 ## Existing accounts
 
-Users can sign in with an email code at https://covenchain.xyz/login.html to access their profile, saved founder records and confirmed purchases. The installed phone and PC apps are being built around the same account. Founder records remain private until app launch. Preserve existing purchases; do not create a duplicate purchase to recover an account. Waitlist members can reserve their first prelaunch coin at https://covenchain.xyz/login.html?mode=code&next=coin and can complete earlier paid founder setup in the dashboard. A reservation saves a listing without minting tokens.
+Users can sign in with an email code at https://covenchain.xyz/login.html to access their profile, saved founder records and confirmed purchases. The installed phone and PC apps are being built around the same account. Founder records remain private until app launch. Preserve existing purchases; do not create a duplicate purchase to recover an account. Each new coin costs $1.00 plus $0.34 processing, or $1.34 before applicable sales tax. Members can purchase a prelaunch listing at https://covenchain.xyz/login.html?mode=code&next=coin and can complete earlier paid founder setup in the dashboard. A reservation saves a listing without minting tokens.
 
 Never request or copy passwords, sign-in codes, session tokens or wallet keys into a bot conversation. The owner enters sign-in details themselves. Report completion only when the normal customer interface confirms it.
 
@@ -20,7 +20,7 @@ The website supports prelaunch coin reservations. Community and wallet activity 
 
 After signing in, use the personal waitlist invite URL returned by account_overview. If a member provides another person’s invite URL, pass it to join_waitlist when registering.
 
-Use the first-party waitlist MCP at https://covenchain.xyz/builders.html#waitlist-bot for the same signed-in reservation. Ask the owner to review the coin details. Return the coin name and ticker after the service confirms the reservation. The installed app uses the same member directory.
+Use the first-party waitlist MCP at https://covenchain.xyz/builders.html#waitlist-bot for the same signed-in reservation. Use an available paid slot or direct the signed-in member to website checkout. Ask the owner to review the coin details. Return the coin name and ticker after the service confirms the reservation. The installed app uses the same member directory.
 
 ## Links
 

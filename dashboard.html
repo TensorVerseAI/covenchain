@@ -89,10 +89,9 @@
       <section class="panel" aria-labelledby="my-coins-h">
         <h2 id="my-coins-h">My coins</h2>
         <div id="reserve-coin" hidden>
-          <p>Reserve your first coin for the Covenchain app. Choose the name, ticker and supply. There’s no charge to reserve it.</p>
+          <p id="coin-price">Each coin costs $1.00 plus $0.34 processing. The subtotal is $1.34 before applicable sales tax.</p>
           <button type="button" class="btn btn-gold" id="reserve-open">Create my coin</button>
         </div>
-        <p id="reserve-join" hidden><a href="index.html#waitlist">Join the waitlist to reserve a coin</a> using the email shown on your account.</p>
         <p id="coin-result" class="status" role="status" tabindex="-1" aria-live="polite" hidden></p>
         <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="My coins. Swipe, drag or use the arrow keys.">
           <div class="deck-track" id="deck-track"></div>
@@ -176,7 +175,7 @@
     </div>
     <div class="wrap footer-legal">
       <p class="footer-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#cookies" class="js-cookie-settings">Cookie settings</a></p>
-      <p>Covenchain is a TensorVerse project. The website provides app release updates, downloads, account access and support. Existing founder records and confirmed purchases remain associated with your account. Coin creation, funding and wallet activity belong in the installed apps as those features become available. This website does not connect to wallets or request wallet recovery phrases or private keys. Covenchain does not provide legal, tax or financial advice.</p>
+      <p>Covenchain is a TensorVerse project. The website provides app release updates, downloads, account access and support. Existing founder records and confirmed purchases remain associated with your account. You can purchase and create a prelaunch coin listing on this website. Wallet and funding features are available in supported app releases. This website does not connect to wallets or request wallet recovery phrases or private keys. Covenchain does not provide legal, tax or financial advice.</p>
     </div>
   </footer>
   <script src="js/config.js"></script>
@@ -188,6 +187,6 @@
   <script src="js/account.js"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js?v=20261208-kit"></script>
-  <script src="js/dashboard.js?v=20261208-sharing-kit"></script>
+  <script src="js/dashboard.js?v=20261209-coin-fee"></script>
 </body>
 </html>

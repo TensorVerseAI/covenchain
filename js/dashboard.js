@@ -252,7 +252,56 @@
     });
   }
 
-  /* Existing paid slots remain recoverable. New purchases move to the apps. */
+  function pendingSlot(value) {
+    var key = "cc_coin_checkout_" + state.email;
+    try {
+      if (value === null) sessionStorage.removeItem(key);
+      else if (value) sessionStorage.setItem(key, value);
+      return sessionStorage.getItem(key);
+    } catch (error) { return null; }
+  }
+
+  function beginCoin(slot) {
+    var credit = slot || state.slots.find(function (s) { return s.state === "paid"; });
+    if (credit && credit.state === "paid") { createSheet(credit); return; }
+    openSheet("Create a coin", function (body) {
+      var lines = [["Coin creation", "$1.00"], ["Processing", "$0.34"], ["Subtotal", "$1.34"]];
+      lines.forEach(function (line) {
+        var row = el("div", "sec-row"); row.appendChild(el("span", "", line[0]));
+        row.appendChild(el("strong", "", line[1])); body.appendChild(row);
+      });
+      var taxNote = state.taxMode === "off" ? "Sales tax collection is currently off. The checkout total is $1.34." : "Checkout shows any applicable sales tax and the final total before you pay.";
+      body.appendChild(el("p", "", taxNote + " After checkout you can choose your name, ticker and supply."));
+    }, async function () {
+      var selected = credit && credit.slotId || pendingSlot();
+      var response = await A.call("/account/web/coin-checkout", selected ? { slotId: selected } : {});
+      if (!response.ok) { sheetSay(response.data.error || "Checkout is temporarily unavailable. Please try again.", true); return false; }
+      var id = response.data.slotId;
+      if (response.data.paid) {
+        pendingSlot(null);
+        if (response.data.coinId) { await load(); say("This coin is already in My coins."); }
+        else setTimeout(function () { createSheet({ state: "paid", slotId: id }); }, 0);
+        return true;
+      }
+      var link = new URL(response.data.url);
+      if (!(link.protocol === "https:" && link.hostname === "checkout.stripe.com" && !link.port && !link.username && !link.password)) {
+        sheetSay("Checkout could not be opened. Please try again from your profile.", true); return false;
+      }
+      pendingSlot(id); location.assign(link.href); return true;
+    }, "Continue to checkout");
+  }
+
+  async function checkCoinPayment(id) {
+    try {
+      var result = await A.call("/account/web/coin-payment-status", { slotId: id });
+      if (!result.ok || !result.data.paid) { say(result.data.error || "Payment is awaiting confirmation. Check its status here before paying again.", !result.ok); return; }
+      pendingSlot(null);
+      await load();
+      if (result.data.coinId) say("Your coin is saved in My coins.");
+      else createSheet({ slotId: id, state: "paid" });
+    } catch (error) { say("Could not confirm the payment yet. Check its status again from this profile.", true); }
+  }
+
 
   /* Upload the picture directly to the signed storage destination. */
   async function uploadPicture(file) {
@@ -268,21 +317,18 @@
   }
 
   function createSheet(slot) {
-    var reservation = !slot;
+    if (!slot || slot.state !== "paid") { beginCoin(); return; }
     var f = {};
-    openSheet(reservation ? "Reserve your coin" : "Build your new coin", function (body) {
-      body.appendChild(el("p", "", reservation ? "Your coin name and ticker will appear in the signed-in app catalog. Reserving saves a listing without minting tokens or moving money." : "Your founder slot is ready. Choose a name, ticker and supply to save the coin to your account."));
+    openSheet("Create your coin", function (body) {
+      body.appendChild(el("p", "", "Your purchase covers this coin. Choose its name, ticker and supply. We’ll save the listing for the app and email your confirmation."));
       f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
       f.symbol = field(body, "Ticker", "c-sym", "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" });
       body.appendChild(el("p", "empty", T.hint));
       f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
-      f.supply = field(body, reservation ? "Planned supply" : "Supply (set once)", "c-supply", "text", "", { placeholder: "1,000,000", autocomplete: "off", required: "" });
-      if (reservation) {
-        var details = el("details");
-        details.appendChild(el("summary", "", "Add tags, a picture, story or links (optional)"));
-        body.appendChild(details);
-        body = details;
-      }
+      f.supply = field(body, "Planned supply", "c-supply", "text", "", { placeholder: "1,000,000", autocomplete: "off", required: "" });
+      var details = el("details");
+      details.appendChild(el("summary", "", "Add tags, a picture, story or links (optional)"));
+      body.appendChild(details); body = details;
       f.tags = field(body, "Related hashtags", "c-tags", "text", "", { maxlength: "240", placeholder: "#community #art" });
       body.appendChild(el("p", "empty", "Your signature hashtag is automatic. Add up to seven more, separated by spaces or commas."));
       f.story = field(body, "Story", "c-story", "textarea", "", { maxlength: "2000", rows: "3" });
@@ -315,7 +361,7 @@
         sheetSay("Add up to seven hashtags, with 2–32 letters, numbers or underscores each.", true); return false;
       }
       if (tags.length) body.hashtags = tags;
-      if (slot) body.slotId = slot.slotId;
+      body.slotId = slot.slotId;
       var tickerError = T.problem(body.symbol, state.canUseShortTickers);
       if (tickerError) { sheetSay(tickerError, true); return false; }
       var website = f.website.value.trim(), social = f.social.value.trim();
@@ -343,12 +389,12 @@
         if (up.error) { sheetSay(up.error, true); return false; }
         body.imageKey = up.key;
       }
-      var res = await A.call(reservation ? "/account/coins/reserve" : "/account/coins/create", body);
-      if (!res.ok && res.data.code !== "already_reserved") {
+      var res = await A.call("/account/coins/create", body);
+      if (!res.ok) {
         sheetSay(res.data.error || "That didn't save. Try again.", true);
         return false;
       }
-      var message = res.ok ? "Congratulations! " + body.name + " (" + body.symbol + ") is saved for the Covenchain app. Your confirmation will arrive by email." : res.data.error;
+      var message = "Congratulations! " + body.name + " (" + body.symbol + ") is saved for the Covenchain app. Your confirmation will arrive by email.";
       await load();
       if (res.ok && res.data.coin && res.data.coin.id) {
         $("kit-choice").value = res.data.coin.id;
@@ -359,20 +405,24 @@
       result.hidden = false;
       setTimeout(function () { result.focus(); }, 0);
       return true;
-    }, reservation ? "Reserve my coin" : "Create coin");
+    }, "Save my coin");
   }
 
   function renderSlots() {
     var box = $("slots"); box.innerHTML = "";
+    var remembered = pendingSlot();
+    if (remembered && !state.slots.some(function (s) { return s.slotId === remembered; })) {
+      var check = el("button", "btn btn-ghost", "Check payment status"); check.type = "button";
+      check.onclick = function () { checkCoinPayment(remembered); }; box.appendChild(check);
+    }
     state.slots.forEach(function (s) {
       var row = el("div", "slot-row");
       var paid = s.state === "paid";
       row.appendChild(el("span", "", paid ? "Payment confirmed. Your coin is ready to build." : "Awaiting payment"));
-      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Payment not confirmed");
+      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Check payment status");
       button.type = "button";
-      button.disabled = !paid;
       button.addEventListener("click", function () {
-        if (paid) createSheet(s);
+        if (paid) createSheet(s); else checkCoinPayment(s.slotId);
       });
       row.appendChild(button);
       box.appendChild(row);
@@ -516,9 +566,11 @@
       else say("Could not load your profile. Refresh this page to try again.", true);
       return;
     }
-    $("who").textContent = "Signed in as " + me.data.account.email;
+    state.email = me.data.account.email;
+    state.taxMode = me.data.rules && me.data.rules.webCoinCreation && me.data.rules.webCoinCreation.taxMode;
+    $("who").textContent = "Signed in as " + state.email;
     showInvite(me.data.account.waitlistInviteUrl, me.data.account.canNameInvite === true);
-    $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "We’ll email you when an invited friend reserves their first coin." : "";
+    $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "We’ll email you when an invited friend creates their first coin." : "";
     state.coins = me.data.coins || [];
     renderKits(me.data.account);
     state.slots = me.data.slots || [];
@@ -531,24 +583,28 @@
       : "Reaper is our top membership tier, with exclusive 3–4-character tickers. Other creators can choose 5–8 characters, including ABCD-EFGH. Membership sales are not open yet.";
     renderDeck(); renderSlots(); renderPassword();
     var q = new URLSearchParams(location.search);
-    var reservation = me.data.waitlistReservation;
-    var canReserve = reservation && reservation.member && !reservation.coinId;
-    $("kit-my-coins").textContent = canReserve ? "Create my coin" : "My coins ↓";
-    $("kit-my-coins").onclick = canReserve ? function (event) { event.preventDefault(); createSheet(null); } : null;
-    $("reserve-open").onclick = function () { createSheet(null); };
-    $("reserve-coin").hidden = !(reservation && reservation.member && !reservation.coinId);
-    $("reserve-join").hidden = !(reservation && !reservation.member);
-    if (q.get("create") === "coin" && reservation) {
+
+    var credit = state.slots.find(function (s) { return s.state === "paid"; });
+    var label = credit ? "Finish creating my coin" : state.coins.length ? "Create another coin" : "Create my coin";
+    $("kit-my-coins").textContent = state.coins.length ? "My coins ↓" : label;
+    $("kit-my-coins").onclick = state.coins.length ? null : function (event) { event.preventDefault(); beginCoin(); };
+    $("reserve-open").textContent = label;
+    $("reserve-open").onclick = function () { beginCoin(); };
+    $("reserve-coin").hidden = false;
+    $("coin-price").textContent = credit ? "Your payment is confirmed. Finish this coin with your existing purchase." : "Each coin costs $1.00 plus $0.34 processing. The subtotal is $1.34 before applicable sales tax.";
+    var returned = q.get("paid") === "1", canceled = q.get("canceled") === "1";
+    if (q.get("create") === "coin" || returned || canceled) {
       var here = new URL(location.href);
-      here.searchParams.delete("create");
+      ["create", "paid", "canceled"].forEach(function (key) { here.searchParams.delete(key); });
       history.replaceState(null, "", here);
-      if (!$("reserve-coin").hidden) createSheet(null);
-      else if (reservation.coinId) say("Your coin is already saved in My coins.");
+      if (returned && pendingSlot()) { await checkCoinPayment(pendingSlot()); return; }
+      if (returned && credit) createSheet(credit);
+      else if (returned) say("Your payment is being confirmed. Refresh your profile to check your purchase.");
+      else if (canceled) say("Checkout was canceled. You can resume it from My coins.");
+      else beginCoin();
     }
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
-    if (q.get("paid") === "1") say("Your account shows confirmed purchases and created coins. If checkout just finished, refresh in a moment.");
-    else if (q.get("canceled") === "1" || q.get("cart_canceled") === "1") say("You returned from checkout. Your account shows the current payment status.");
-    else if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Funding is a planned app feature. Your account retains its existing records; this website does not offer top-ups.");
+    if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Funding is a planned app feature. Your account retains its existing records; this website does not offer top-ups.");
   }
   $("logout").addEventListener("click", async function () { if (!demo) await A.logout(); location.replace("index.html?info=1"); });
 
