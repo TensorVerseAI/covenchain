@@ -82,7 +82,7 @@
     card.appendChild(head);
     var tag = hashtagOf(c);
     if (tag) card.appendChild(el("span", "tag-pill", tag));
-    if (c.supply && window.CCSupply) card.appendChild(el("p", "coin-story", "Supply: " + window.CCSupply.format(c.supply) + " coins, set by you and fixed."));
+    if (c.supply && window.CCSupply) card.appendChild(el("p", "coin-story", "Planned supply: " + window.CCSupply.format(c.supply) + " coins, set by you and fixed."));
     if (c.story || c.tagline) card.appendChild(el("p", "coin-story", c.story || c.tagline));
     var yt = c.videoUrl && M.youtubeEmbed(c.videoUrl);
     if (yt) card.appendChild(M.iframe(yt, (c.name || "Coin") + " video"));
@@ -265,13 +265,13 @@
     var credit = slot || state.slots.find(function (s) { return s.state === "paid"; });
     if (credit && credit.state === "paid") { createSheet(credit); return; }
     openSheet("Create a coin", function (body) {
-      var lines = [["Coin creation", "$1.00"], ["Processing", "$0.34"], ["Subtotal", "$1.34"]];
+      var lines = [["Creation fee", "$1.00"], ["Processing", "$0.34"], ["Subtotal", "$1.34"]];
       lines.forEach(function (line) {
         var row = el("div", "sec-row"); row.appendChild(el("span", "", line[0]));
         row.appendChild(el("strong", "", line[1])); body.appendChild(row);
       });
       var taxNote = state.taxMode === "off" ? "Sales tax collection is currently off. The checkout total is $1.34." : "Checkout shows any applicable sales tax and the final total before you pay.";
-      body.appendChild(el("p", "", taxNote + " After checkout you can choose your name, ticker and supply."));
+      body.appendChild(el("p", "", taxNote + " The fee covers saving a prelaunch listing. Choose its name, ticker and planned supply after checkout. Funding and trading for this listing are closed."));
       if (slot && slot.state === "unpaid") body.appendChild(el("p", "", "Stripe has not confirmed a payment for this listing. If a card was declined, choose another available payment method in checkout or contact the card issuer."));
     }, async function () {
       var selected = credit && credit.slotId || pendingSlot();
@@ -336,12 +336,13 @@
     if (!slot || slot.state !== "paid") { beginCoin(); return; }
     var f = {};
     openSheet("Create your coin", function (body) {
-      body.appendChild(el("p", "", "Your purchase covers this coin. Choose its name, ticker and supply. We’ll save the listing for the app and email your confirmation."));
+      body.appendChild(el("p", "", "Your creation fee covers this listing. Choose its name, ticker and planned supply. We’ll save it for the app and email your confirmation."));
       f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
       f.symbol = field(body, "Ticker", "c-sym", "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" });
       body.appendChild(el("p", "empty", T.hint));
       f.description = field(body, "One-line description", "c-desc", "text", "", { maxlength: "400", required: "" });
       f.supply = field(body, "Planned supply", "c-supply", "text", "", { placeholder: "1,000,000", autocomplete: "off", required: "" });
+      body.appendChild(el("p", "empty", "Enter the number of coins you plan for this listing. Any future trading price comes from the market."));
       var details = el("details");
       details.appendChild(el("summary", "", "Add tags, a picture, story or links (optional)"));
       body.appendChild(details); body = details;
@@ -612,7 +613,7 @@
     $("reserve-open").textContent = label;
     $("reserve-open").onclick = openCoin;
     $("reserve-coin").hidden = false;
-    $("coin-price").textContent = credit ? "Your payment is confirmed. Finish this coin with your existing purchase." : "Each coin costs $1.00 plus $0.34 processing. The subtotal is $1.34 before applicable sales tax.";
+    $("coin-price").textContent = credit ? "Your payment is confirmed. Finish this coin with your existing purchase." : "Each prelaunch listing has a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax.";
     var returned = q.get("paid") === "1", canceled = q.get("canceled") === "1";
     var cartReturn = !!q.get("cart") && returned, cartCancel = q.get("cart_canceled") === "1";
     if (q.get("create") === "coin" || returned || canceled || cartCancel) {

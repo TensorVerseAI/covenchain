@@ -90,15 +90,6 @@
           }
         }
       })();
-      const start = data.starting_amount_usd != null ? data.starting_amount_usd : data.startingAmountUsd;
-      if (start != null && start !== "") {
-        const n = Number(start);
-        if (Number.isFinite(n)) {
-          const el = document.getElementById("starting-amount");
-          el.hidden = false;
-          el.textContent = "Starting amount: $" + n.toFixed(2);
-        }
-      }
       if (data.supply && window.CCSupply) {
         const sp = document.getElementById("coin-supply");
         sp.hidden = false;

@@ -3,7 +3,7 @@
   {
     "kicker": "01  ·  Create a coin",
     "title": "Start with a coin.",
-    "body": "Planned app flow: give your coin a name and a ticker. New creation will be available in the installed apps when released. Existing paid founder setup remains accessible through your website account."
+    "body": "Sign in on the website to create a prelaunch listing with a name, ticker and planned number of coins. The creation fee for each prelaunch listing is $1.00 plus $0.34 processing and applicable sales tax. The fee covers saving the listing. Funding and trading are closed for prelaunch listings."
   },
   {
     "kicker": "02  ·  Hashtag and share",
