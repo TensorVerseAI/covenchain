@@ -18,7 +18,7 @@
     <p class="eyebrow">Private preview</p>
     <h1>Android beta</h1>
     <p class="beta-build">Version 1.0.10 · Build 27 · APK download</p>
-    <p>Try creating a profile, finding coins, and swapping with test funds on Base Sepolia.</p>
+    <p>Sign in with your own email to download the Android app. This build uses test funds for wallet swaps on Base Sepolia.</p>
     <div class="beta-action">
       <p id="beta-state" role="status" aria-live="polite">Checking your invitation…</p>
       <a class="btn btn-gold" id="beta-login" href="../login.html?mode=code&amp;next=beta" hidden>Sign in with an email code</a>
@@ -26,9 +26,18 @@
       <a id="beta-help" href="../#waitlist" hidden>Join the public waitlist</a>
       <noscript>Enable JavaScript to use this private download.</noscript>
     </div>
+    <details>
+      <summary>How to test a wallet swap</summary>
+      <ol>
+        <li>Use a test wallet with an in-app browser and select Base Sepolia, chain ID 84532.</li>
+        <li>Get free <a href="https://faucet.circle.com/" rel="noreferrer">test USDC from Circle</a> and test ETH for network fees from <a href="https://docs.base.org/base-chain/tools/network-faucets" rel="noreferrer">Base’s faucet list</a>. Select Base Sepolia at each faucet.</li>
+        <li>Open Wallet → Swap → Connect test wallet in Covenchain. Sign the connection request in your wallet. If you come back manually, choose Paste wallet confirmation.</li>
+        <li>Enter a small test amount, review the fee and minimum received, approve in your wallet, then check Recent swaps for the receipt.</li>
+      </ol>
+    </details>
   </main>
   <script src="../js/config.js"></script>
   <script src="../js/account-api.js"></script>
-  <script src="../js/beta.js?v=20261206"></script>
+  <script src="../js/beta.js?v=20261210-personal"></script>
 </body>
 </html>

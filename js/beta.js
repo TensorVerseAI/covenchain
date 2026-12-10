@@ -38,7 +38,7 @@
     try {
       var result = await window.CCAccount.call("/account/beta/download", { invite: invite });
       if (result.status === 401) { signIn(); return; }
-      if (result.status === 403) { unavailable("This invitation is invalid or has expired. Ask the person who invited you for a new link."); return; }
+      if (result.status === 403) { unavailable("This invitation is invalid or has expired, or another account claimed it. Open it with the email you first used, or ask for a new invitation."); return; }
       if (!result.ok || !result.data.url) throw new Error();
       return result.data;
     } catch (err) {

@@ -92,7 +92,7 @@
           <p id="coin-price">Each prelaunch listing has a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax.</p>
           <div class="cta-row">
             <button type="button" class="btn btn-gold" id="reserve-open">Create my coin</button>
-            <button type="button" class="btn btn-ghost" id="reserve-promo" hidden>Use a promo code</button>
+            <button type="button" class="btn btn-ghost" id="reserve-paid" hidden>Continue with paid checkout</button>
           </div>
         </div>
         <p id="coin-result" class="status" role="status" tabindex="-1" aria-live="polite" hidden></p>
@@ -142,7 +142,7 @@
     <p class="status" id="dash-status" role="status" aria-live="polite"></p>
   </main>
 
-  <dialog class="sheet" id="sheet">
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
     <form method="dialog" id="sheet-form">
       <h3 id="sheet-title"></h3>
       <div id="sheet-body"></div>
@@ -190,6 +190,6 @@
   <script src="js/account.js?v=20261210-contest-nav"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js?v=20261208-kit"></script>
-  <script src="js/dashboard.js?v=20261210-coin-promo"></script>
+  <script src="js/dashboard.js?v=20261210-promo-first"></script>
 </body>
 </html>

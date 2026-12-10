@@ -204,7 +204,7 @@
     verify(qe, qc);
   } else {
     show(qm === "code" || mode() !== "password" ? "code" : "password", { keepFocus: !!qe });
-    if (/(?:^|;\s*)cc_acct=1/.test(document.cookie)) {
+    if (q.get("next") === "coin" || /(?:^|;\s*)cc_acct=1/.test(document.cookie)) {
       A.signedIn().then(function (me) { if (me.ok) location.replace(afterSignIn); }).catch(function () {});
     }
   }
