@@ -272,6 +272,7 @@
       });
       var taxNote = state.taxMode === "off" ? "Sales tax collection is currently off. The checkout total is $1.34." : "Checkout shows any applicable sales tax and the final total before you pay.";
       body.appendChild(el("p", "", taxNote + " After checkout you can choose your name, ticker and supply."));
+      if (slot && slot.state === "unpaid") body.appendChild(el("p", "", "Stripe has not confirmed a payment for this listing. If a card was declined, choose another available payment method in checkout or contact the card issuer."));
     }, async function () {
       var selected = credit && credit.slotId || pendingSlot();
       var response = await A.call("/account/web/coin-checkout", selected ? { slotId: selected } : {});
@@ -294,7 +295,22 @@
   async function checkCoinPayment(id) {
     try {
       var result = await A.call("/account/web/coin-payment-status", { slotId: id });
-      if (!result.ok || !result.data.paid) { say(result.data.error || "Payment is awaiting confirmation. Check its status here before paying again.", !result.ok); return; }
+      if (!result.ok) {
+        openSheet("Payment status unavailable", function (body) {
+          body.appendChild(el("p", "", result.data.error || "Close this window and check your payment again from My coins."));
+        }, null);
+        return;
+      }
+      if (!result.data.paid) {
+        if (result.data.checkoutState === "ready" || result.data.checkoutState === "retryable") {
+          beginCoin({slotId: id, state: "unpaid"});
+        } else {
+          openSheet("Payment in progress", function (body) {
+            body.appendChild(el("p", "", "We’re waiting for payment confirmation. You can check this purchase again from My coins."));
+          }, null);
+        }
+        return;
+      }
       pendingSlot(null);
       await load();
       if (result.data.coinId) say("Your coin is saved in My coins.");
@@ -410,16 +426,15 @@
 
   function renderSlots() {
     var box = $("slots"); box.innerHTML = "";
-    var remembered = pendingSlot();
-    if (remembered && !state.slots.some(function (s) { return s.slotId === remembered; })) {
-      var check = el("button", "btn btn-ghost", "Check payment status"); check.type = "button";
-      check.onclick = function () { checkCoinPayment(remembered); }; box.appendChild(check);
+    var slots = state.slots.slice(), remembered = pendingSlot();
+    if (remembered && !slots.some(function (s) { return s.slotId === remembered; })) {
+      slots.push({slotId: remembered, state: "unpaid"});
     }
-    state.slots.forEach(function (s) {
+    slots.forEach(function (s) {
       var row = el("div", "slot-row");
       var paid = s.state === "paid";
-      row.appendChild(el("span", "", paid ? "Payment confirmed. Your coin is ready to build." : "Awaiting payment"));
-      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Check payment status");
+      row.appendChild(el("span", "", paid ? "Payment confirmed. Your coin is ready to build." : "Coin creation checkout"));
+      var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Review checkout");
       button.type = "button";
       button.addEventListener("click", function () {
         if (paid) createSheet(s); else checkCoinPayment(s.slotId);
@@ -585,11 +600,17 @@
     var q = new URLSearchParams(location.search);
 
     var credit = state.slots.find(function (s) { return s.state === "paid"; });
-    var label = credit ? "Finish creating my coin" : state.coins.length ? "Create another coin" : "Create my coin";
+    var unpaid = state.slots.filter(function (s) { return s.state === "unpaid"; });
+    var resumeId = pendingSlot() || (unpaid.length === 1 ? unpaid[0].slotId : null);
+    var label = credit ? "Finish creating my coin" : resumeId ? "Resume checkout" : state.coins.length ? "Create another coin" : "Create my coin";
+    function openCoin() {
+      if (!credit && resumeId) return checkCoinPayment(resumeId);
+      beginCoin();
+    }
     $("kit-my-coins").textContent = state.coins.length ? "My coins ↓" : label;
-    $("kit-my-coins").onclick = state.coins.length ? null : function (event) { event.preventDefault(); beginCoin(); };
+    $("kit-my-coins").onclick = state.coins.length ? null : function (event) { event.preventDefault(); openCoin(); };
     $("reserve-open").textContent = label;
-    $("reserve-open").onclick = function () { beginCoin(); };
+    $("reserve-open").onclick = openCoin;
     $("reserve-coin").hidden = false;
     $("coin-price").textContent = credit ? "Your payment is confirmed. Finish this coin with your existing purchase." : "Each coin costs $1.00 plus $0.34 processing. The subtotal is $1.34 before applicable sales tax.";
     var returned = q.get("paid") === "1", canceled = q.get("canceled") === "1";
@@ -599,11 +620,11 @@
       ["create", "paid", "canceled", "cart", "cart_canceled"].forEach(function (key) { here.searchParams.delete(key); });
       history.replaceState(null, "", here);
       if (cartReturn || cartCancel) { say(cartCancel ? "Cart checkout was canceled." : "Your cart payment is being confirmed. Your purchases will appear in My coins."); return; }
-      if (returned && pendingSlot()) { await checkCoinPayment(pendingSlot()); return; }
+      if (returned && (pendingSlot() || (!credit && resumeId))) { await checkCoinPayment(resumeId); return; }
       if (returned && credit) createSheet(credit);
       else if (returned) say("Your payment is being confirmed. Refresh your profile to check your purchase.");
       else if (canceled) say("Checkout was canceled. You can resume it from My coins.");
-      else beginCoin();
+      else openCoin();
     }
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
     if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Funding is a planned app feature. Your account retains its existing records; this website does not offer top-ups.");
