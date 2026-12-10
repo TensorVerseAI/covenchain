@@ -201,7 +201,12 @@
         }
       } catch (err) {}
       joined.querySelector("h3").focus();
-      joined.querySelector("a").onclick = function () {
+      var joinedLink = joined.querySelector("a");
+      if (new URLSearchParams(location.search).get("next") === "contest") {
+        joinedLink.href = "login.html?mode=code&next=contest";
+        joinedLink.textContent = "Sign in to view contests";
+      }
+      joinedLink.onclick = function () {
         try { sessionStorage.setItem("cc_joined_email", email); } catch (err) {}
       };
     }).catch(function (err) {

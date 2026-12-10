@@ -178,7 +178,7 @@
 
   /* ---- arriving from an email link, or already signed in ---- */
   var q = new URLSearchParams(location.search);
-  var afterSignIn = q.get("next") === "beta" ? "beta/" : q.get("next") === "coin" ? "dashboard.html?create=coin" : q.get("next") === "kit" ? "dashboard.html#creator-kit" : "dashboard.html";
+  var afterSignIn = q.get("next") === "contest" ? "contest/" : q.get("next") === "beta" ? "beta/" : q.get("next") === "coin" ? "dashboard.html?create=coin" : q.get("next") === "kit" ? "dashboard.html#creator-kit" : "dashboard.html";
   var qe = q.get("email"), qc = q.get("code"), qm = q.get("mode");
   try {
     if (!qe && qm === "code") qe = sessionStorage.getItem("cc_joined_email");
