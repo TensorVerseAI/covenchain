@@ -14,11 +14,12 @@
   var storageKey = "cc_beta_invitation";
   var pattern = /^[a-zA-Z0-9_-]{43}$/;
   var fragment = location.hash.slice(1);
+  var updateOnly = !fragment && new URLSearchParams(location.search).get("update") === "1";
   var invite = fragment;
   if (location.hash) history.replaceState(null, "", location.pathname);
   try {
     if (fragment) sessionStorage.removeItem(storageKey);
-    else invite = sessionStorage.getItem(storageKey) || "";
+    else if (!updateOnly) invite = sessionStorage.getItem(storageKey) || "";
     if (pattern.test(fragment)) sessionStorage.setItem(storageKey, fragment);
   } catch (err) {
     state.textContent = "Open your invitation in a browser that allows tab storage, then sign in.";
@@ -74,7 +75,7 @@
     if (focus) emailInput.focus();
   }
 
-  if (!pattern.test(invite)) {
+  if (!updateOnly && !pattern.test(invite)) {
     unavailable("Open the full private invitation you received to download the app.");
     return;
   }
@@ -98,7 +99,7 @@
     busy(emailForm, true);
     state.textContent = "Sending your code…";
     try {
-      var result = await A.call("/account/login/start", { email: email, invite: invite });
+      var result = await A.call("/account/login/start", Object.assign({ email: email }, updateOnly ? { purpose: "android-beta" } : { invite: invite }));
       if (!result.ok) {
         state.textContent = signInError(result, "We couldn't send a code. Try again.");
         return;
@@ -129,7 +130,7 @@
     busy(codeForm, true);
     state.textContent = "Signing you in…";
     try {
-      var result = await A.call("/account/login/verify", { email: email, code: code, invite: invite });
+      var result = await A.call("/account/login/verify", Object.assign({ email: email, code: code }, updateOnly ? { purpose: "android-beta" } : { invite: invite }));
       if (!result.ok) {
         state.textContent = signInError(result, "That code didn't match. Request a new one.");
         return;
@@ -153,13 +154,15 @@
     }
   });
 
-  async function getRelease() {
+  async function getRelease(requestDownload) {
     resetActions();
     try {
-      var result = await A.call("/account/beta/download", { invite: invite });
+      var result = updateOnly
+        ? await A.call("/account/beta/update", { download: requestDownload === true })
+        : await A.call("/account/beta/download", { invite: invite });
       describeRelease(result.data);
       if (result.status === 401) {
-        if (result.data.existingAccountOnly) {
+        if (updateOnly || result.data.existingAccountOnly) {
           showEmail(false);
         } else {
           state.textContent = "Sign in with your own email. Enter the six digits in this tab to return to your download.";
@@ -168,7 +171,10 @@
         return;
       }
       if (result.status === 403) {
-        if (result.data.existingAccountOnly) {
+        if (updateOnly) {
+          state.textContent = "Sign in with the account that claimed your beta invitation to download an update.";
+          switchEmail.hidden = false;
+        } else if (result.data.existingAccountOnly) {
           state.textContent = "This invitation is unavailable for your signed-in account. If you already claimed it, use that email.";
           switchEmail.hidden = false;
         } else {
@@ -176,7 +182,7 @@
         }
         return;
       }
-      if (!result.ok || !result.data.url) throw new Error();
+      if (!result.ok || ((!updateOnly || requestDownload) && !result.data.url)) throw new Error();
       return result.data;
     } catch (err) {
       state.textContent = connectionError;
@@ -187,14 +193,14 @@
 
   async function checkAccess() {
     if (await getRelease()) {
-      state.textContent = "Your invitation is active. Open this page on the Android device you want to test.";
+      state.textContent = updateOnly ? "Your beta update is ready. Download it on the Android device where Covenchain is installed." : "Your invitation is active. Open this page on the Android device you want to test.";
       download.textContent = "Download for Android";
       download.hidden = false;
     }
   }
   download.addEventListener("click", async function () {
     state.textContent = "Preparing your download…";
-    var release = await getRelease();
+    var release = await getRelease(true);
     if (release) {
       state.textContent = "Your download is starting. Open the APK on Android to install the app.";
       download.textContent = "Download again";
