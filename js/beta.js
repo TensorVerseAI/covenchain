@@ -47,15 +47,17 @@
     var isBuild30 = data.version === "1.0.12" && data.build === 30;
     var isBuild31 = data.version === "1.0.13" && data.build === 31;
     var isBuild32 = data.version === "1.0.14" && data.build === 32;
-    var hasNativePromo = isBuild30 || isBuild31 || isBuild32;
+    var isBuild33 = data.version === "1.0.15" && data.build === 33;
+    var hasListingChoices = isBuild32 || isBuild33;
+    var hasNativePromo = isBuild30 || isBuild31 || hasListingChoices;
     var hasOlderSwap = isBuild27 || isBuild28or29 || isBuild30;
-    var hasDirectTestWallet = isBuild31 || isBuild32;
+    var hasDirectTestWallet = isBuild31 || hasListingChoices;
     var hasTestWallet = hasOlderSwap || hasDirectTestWallet;
     $("build").textContent = hasVersion ? "Version " + data.version + " · Build " + data.build + " · APK download" : "";
     $("build").hidden = !hasVersion;
     $("existing-info").hidden = data.existingAccountOnly !== true;
     $("listing").hidden = !(isBuild30 || isBuild31);
-    $("listing-current").hidden = !isBuild32;
+    $("listing-current").hidden = !hasListingChoices;
     $("listing-web").hidden = !(isBuild27 || isBuild28or29);
     $("wallet").hidden = !hasTestWallet;
     var walletSummary = hasNativePromo
