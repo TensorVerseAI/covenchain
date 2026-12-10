@@ -107,7 +107,7 @@
       var empty = el("div", "deck-card");
       var c = el("article", "coin-card");
       c.appendChild(el("h3", "", "Your first coin starts here."));
-      c.appendChild(el("p", "coin-story", "Your saved coins will appear here. If you already paid for a founder slot, choose Build it beside your confirmed purchase below."));
+      c.appendChild(el("p", "coin-story", "Your saved coins will appear here. If you have a purchase or a free promo listing ready, choose Build it below."));
       empty.appendChild(c); track.appendChild(empty);
     }
     state.coins.forEach(function (c, i) {
@@ -261,19 +261,82 @@
     } catch (error) { return null; }
   }
 
-  function beginCoin(slot) {
+  function beginCoin(slot, promoOnly) {
     var credit = slot || state.slots.find(function (s) { return s.state === "paid"; });
-    if (credit && credit.state === "paid") { createSheet(credit); return; }
+    var offer = state.firstCoinOffer;
+    var autoApply = offer && offer.autoApply === true;
+    var usePromo = autoApply || promoOnly;
+    if (promoOnly && !offer) return;
+    if (!promoOnly && credit && credit.state === "paid") { createSheet(credit); return; }
+    var promoInput;
+    async function applyPromo() {
+      var promoCode = promoInput.value.trim();
+      if (!promoCode) {
+        sheetSay("Enter a promo code to apply it.", true);
+        promoInput.focus();
+        return false;
+      }
+      var response = await A.call("/account/web/coin-promo", {promoCode: promoCode});
+      if (!promoInput.isConnected) return false;
+      if (!response.ok || response.data.redeemed !== true || !response.data.slotId) {
+        sheetSay(response.data.error || "Could not apply the promo code. Please try again.", true);
+        return false;
+      }
+      var promoSlot = {slotId: response.data.slotId, state: "paid", promo: true};
+      var shouldOpen = sheet.open;
+      await load();
+      if (shouldOpen) setTimeout(function () { if (!sheet.open) createSheet(promoSlot); }, 0);
+      return true;
+    }
     openSheet("Create a coin", function (body) {
-      var lines = [["Creation fee", "$1.00"], ["Processing", "$0.34"], ["Subtotal", "$1.34"]];
+      var lines = [["Creation fee", "$1.00"], ["Processing", "$0.34"]];
+      if (usePromo) lines.push(["CovenChain offer", "−$1.34"], [autoApply ? "Total" : "Total with promo", "$0"]);
+      else lines.push(["Subtotal", "$1.34"]);
       lines.forEach(function (line) {
         var row = el("div", "sec-row"); row.appendChild(el("span", "", line[0]));
         row.appendChild(el("strong", "", line[1])); body.appendChild(row);
       });
-      var taxNote = state.taxMode === "off" ? "Sales tax collection is currently off. The checkout total is $1.34." : "Checkout shows any applicable sales tax and the final total before you pay.";
-      body.appendChild(el("p", "", taxNote + " The fee covers saving a prelaunch listing. Choose its name, ticker and planned supply after checkout. Funding and trading for this listing are closed."));
-      if (slot && slot.state === "unpaid") body.appendChild(el("p", "", "Stripe has not confirmed a payment for this listing. If a card was declined, choose another available payment method in checkout or contact the card issuer."));
+      var priceNote = usePromo ? "The CovenChain offer covers one free prelaunch listing per account."
+        : state.taxMode === "off" ? "Sales tax collection is currently off. The checkout total is $1.34."
+        : "Checkout shows any applicable sales tax and the final total before you pay.";
+      body.appendChild(el("p", "", priceNote + " Funding and trading for this listing are closed."));
+      if (slot && slot.state === "unpaid" && !usePromo) body.appendChild(el("p", "", "Stripe has not confirmed a payment for this listing. If a card was declined, choose another available payment method in checkout or contact the card issuer."));
+      if (!offer) return;
+      promoInput = field(body, "Promo code", "coin-promo-code", "text", autoApply ? offer.code : "", {
+        maxlength: "64", autocomplete: "off", spellcheck: "false", "aria-describedby": "coin-promo-help"
+      });
+      var help = el("p", "empty", autoApply ? "The offer is ready to use." : "Enter " + offer.code + " to use your free listing once on this account.");
+      help.id = "coin-promo-help";
+      body.appendChild(help);
+      promoInput.readOnly = autoApply;
+      if (usePromo) return;
+      var apply = el("button", "btn btn-ghost", "Apply promo code");
+      apply.type = "button";
+      apply.addEventListener("click", async function () {
+        var continueButton = $("sheet-ok");
+        if (continueButton.disabled) return;
+        apply.disabled = true;
+        continueButton.disabled = true;
+        try {
+          if (await applyPromo()) sheet.close();
+        } catch (error) {
+          if (promoInput.isConnected && sheet.open) sheetSay("Could not reach Covenchain. Try applying the promo code again.", true);
+        } finally {
+          apply.disabled = false;
+          continueButton.disabled = false;
+        }
+      });
+      promoInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") { event.preventDefault(); apply.click(); }
+      });
+      body.appendChild(apply);
     }, async function () {
+      if (usePromo) return applyPromo();
+      if (promoInput && promoInput.value.trim()) {
+        sheetSay("Apply the promo code, or clear it to continue to paid checkout.", true);
+        promoInput.focus();
+        return false;
+      }
       var selected = credit && credit.slotId || pendingSlot();
       var response = await A.call("/account/web/coin-checkout", selected ? { slotId: selected } : {});
       if (!response.ok) { sheetSay(response.data.error || "Checkout is temporarily unavailable. Please try again.", true); return false; }
@@ -281,7 +344,7 @@
       if (response.data.paid) {
         pendingSlot(null);
         if (response.data.coinId) { await load(); say("This coin is already in My coins."); }
-        else setTimeout(function () { createSheet({ state: "paid", slotId: id }); }, 0);
+        else setTimeout(function () { createSheet({ state: "paid", slotId: id, promo: response.data.promo === true }); }, 0);
         return true;
       }
       var link = new URL(response.data.url);
@@ -289,7 +352,7 @@
         sheetSay("Checkout could not be opened. Please try again from your profile.", true); return false;
       }
       pendingSlot(id); location.assign(link.href); return true;
-    }, "Continue to checkout");
+    }, autoApply ? "Use free first coin" : promoOnly ? "Apply promo code" : "Continue to checkout");
   }
 
   async function checkCoinPayment(id) {
@@ -314,7 +377,7 @@
       pendingSlot(null);
       await load();
       if (result.data.coinId) say("Your coin is saved in My coins.");
-      else createSheet({ slotId: id, state: "paid" });
+      else createSheet(state.slots.find(function (s) { return s.slotId === id; }) || { slotId: id, state: "paid", promo: result.data.promo === true });
     } catch (error) { say("Could not confirm the payment yet. Check its status again from this profile.", true); }
   }
 
@@ -336,7 +399,7 @@
     if (!slot || slot.state !== "paid") { beginCoin(); return; }
     var f = {};
     openSheet("Create your coin", function (body) {
-      body.appendChild(el("p", "", "Your creation fee covers this listing. Choose its name, ticker and planned supply. We’ll save it for the app and email your confirmation."));
+      body.appendChild(el("p", "", (slot.promo === true ? "Your promo covers this listing. Total $0." : "Your creation fee covers this listing.") + " Choose its name, ticker and planned supply. We’ll save it for the app and email your confirmation."));
       f.name = field(body, "Coin name", "c-name", "text", "", { maxlength: "40", required: "" });
       f.symbol = field(body, "Ticker", "c-sym", "text", "", { maxlength: "9", required: "", placeholder: "SOLAR or MOON-STAR" });
       body.appendChild(el("p", "empty", T.hint));
@@ -434,7 +497,8 @@
     slots.forEach(function (s) {
       var row = el("div", "slot-row");
       var paid = s.state === "paid";
-      row.appendChild(el("span", "", paid ? "Payment confirmed. Your coin is ready to build." : "Coin creation checkout"));
+      var label = s.promo === true ? "Promo applied. Your free listing is ready to build." : "Payment confirmed. Your coin is ready to build.";
+      row.appendChild(el("span", "", paid ? label : "Coin creation checkout"));
       var button = el("button", paid ? "btn btn-gold" : "btn btn-ghost", paid ? "Build it" : "Review checkout");
       button.type = "button";
       button.addEventListener("click", function () {
@@ -590,6 +654,8 @@
     state.coins = me.data.coins || [];
     renderKits(me.data.account);
     state.slots = me.data.slots || [];
+    var offer = me.data.firstCoinOffer;
+    state.firstCoinOffer = offer && offer.totalCents === 0 && offer.code ? offer : null;
     // Existing wallet records stay on the backend; the website does not activate them.
     state.hasPassword = !!(me.data.account && me.data.account.hasPassword);
     state.canUseShortTickers = !!(me.data.account && me.data.account.membership && me.data.account.membership.canUseShortTickers === true);
@@ -600,11 +666,15 @@
     renderDeck(); renderSlots(); renderPassword();
     var q = new URLSearchParams(location.search);
 
-    var credit = state.slots.find(function (s) { return s.state === "paid"; });
+    var promoCredit = state.slots.find(function (s) { return s.state === "paid" && s.promo === true; });
+    var credit = promoCredit || state.slots.find(function (s) { return s.state === "paid"; });
+    var autoApply = state.firstCoinOffer && state.firstCoinOffer.autoApply === true;
     var unpaid = state.slots.filter(function (s) { return s.state === "unpaid"; });
     var resumeId = pendingSlot() || (unpaid.length === 1 ? unpaid[0].slotId : null);
-    var label = credit ? "Finish creating my coin" : resumeId ? "Resume checkout" : state.coins.length ? "Create another coin" : "Create my coin";
+    var label = autoApply ? "Create my first coin for free" : credit ? "Finish creating my coin"
+      : resumeId ? "Resume checkout" : state.coins.length ? "Create another coin" : "Create my coin";
     function openCoin() {
+      if (autoApply) return beginCoin(null, true);
       if (!credit && resumeId) return checkCoinPayment(resumeId);
       beginCoin();
     }
@@ -612,8 +682,13 @@
     $("kit-my-coins").onclick = state.coins.length ? null : function (event) { event.preventDefault(); openCoin(); };
     $("reserve-open").textContent = label;
     $("reserve-open").onclick = openCoin;
+    $("reserve-promo").hidden = !((credit || resumeId) && !autoApply && state.firstCoinOffer);
+    $("reserve-promo").onclick = function () { beginCoin(null, true); };
     $("reserve-coin").hidden = false;
-    $("coin-price").textContent = credit ? "Your payment is confirmed. Finish this coin with your existing purchase." : "Each prelaunch listing has a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax.";
+    $("coin-price").textContent = autoApply ? "Your first prelaunch listing is free. Use the offer once on this account."
+      : promoCredit ? "Promo applied. Finish your prelaunch listing for $0."
+      : credit ? "Your payment is confirmed. Finish this coin with your existing purchase."
+      : "Each prelaunch listing has a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax.";
     var returned = q.get("paid") === "1", canceled = q.get("canceled") === "1";
     var cartReturn = !!q.get("cart") && returned, cartCancel = q.get("cart_canceled") === "1";
     if (q.get("create") === "coin" || returned || canceled || cartCancel) {
