@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src wss://api.elevenlabs.io/v1/convai/conversation https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/head https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/coins; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Covenchain voice chat</title>
+  <link rel="stylesheet" href="./voice.css">
+  <script type="module" src="./voice.bundle.js"></script>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">Opening voice chat…</p>
+    <div class="actions">
+      <button type="button" id="start" disabled>Start conversation</button>
+      <button type="button" id="stop" hidden>End conversation</button>
+    </div>
+    <ol id="messages" role="log" aria-label="Conversation transcript"></ol>
+  </main>
+</body>
+</html>

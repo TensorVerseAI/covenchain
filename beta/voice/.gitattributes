@@ -1,0 +1,5 @@
+# Registry and generated files retain their pinned bytes.
+/audioConcatProcessor.js -text whitespace=-blank-at-eol
+/rawAudioProcessor.js -text whitespace=-blank-at-eol
+/libsamplerate.worklet.js -text whitespace=-blank-at-eol
+/voice.bundle.js -text whitespace=-blank-at-eol

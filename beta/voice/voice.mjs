@@ -1,0 +1,85 @@
+import { Conversation } from "@elevenlabs/client";
+import { getPublicChain, getPublicCoin } from "./public-facts.mjs";
+
+const status = document.getElementById("status");
+const start = document.getElementById("start");
+const stop = document.getElementById("stop");
+const messages = document.getElementById("messages");
+const screens = new Set(["create", "offer", "connect", "wallet", "swap", "chain", "profile", "settings", "assistant"]);
+let credential = null;
+let conversation = null;
+let closing = false;
+let timer;
+
+window.configureCovenchainVoice = (signedUrl) => {
+  if (credential || closing || typeof signedUrl !== "string" ||
+      !signedUrl.startsWith("wss://api.elevenlabs.io/v1/convai/conversation?")) return;
+  credential = signedUrl;
+  start.disabled = false;
+  status.textContent = "Ready. Tap Start conversation when you want to speak.";
+};
+
+function suggestScreen(parameters) {
+  if (!screens.has(parameters?.screen) || closing) return "That screen is unavailable.";
+  window.ReactNativeWebView?.postMessage(`suggest:${parameters.screen}`);
+  return "Suggested in the app. The member chooses whether to open it.";
+}
+
+async function end(message = "Conversation ended. Close voice chat to start a new conversation.") {
+  if (closing) return;
+  closing = true;
+  credential = null;
+  clearTimeout(timer);
+  stop.hidden = true;
+  status.textContent = message;
+  const active = conversation;
+  conversation = null;
+  await active?.endSession().catch(() => {});
+}
+
+start.addEventListener("click", async () => {
+  if (!credential || closing) return;
+  const signedUrl = credential;
+  credential = null;
+  start.hidden = true;
+  stop.hidden = false;
+  status.textContent = "Connecting…";
+  timer = setTimeout(() => void end(), 120000);
+  try {
+    const connected = await Conversation.startSession({
+      signedUrl,
+      connectionType: "websocket",
+      textOnly: false,
+      useWakeLock: false,
+      workletPaths: {
+        rawAudioProcessor: "/beta/voice/rawAudioProcessor.js",
+        audioConcatProcessor: "/beta/voice/audioConcatProcessor.js",
+      },
+      libsampleratePath: "/beta/voice/libsamplerate.worklet.js",
+      clientTools: {
+        suggest_screen: suggestScreen,
+        get_public_chain: getPublicChain,
+        get_public_coin: getPublicCoin,
+      },
+      onConnect: () => { if (!closing) status.textContent = "Listening"; },
+      onModeChange: ({ mode }) => { if (!closing) status.textContent = mode === "speaking" ? "Speaking" : "Listening"; },
+      onDisconnect: () => void end(),
+      onMessage: ({ source, message }) => {
+        if (closing || typeof message !== "string" || !message.trim()) return;
+        const item = document.createElement("li");
+        item.textContent = `${source === "user" ? "You" : "Assistant"} · ${message.slice(0, 1500)}`;
+        messages.append(item);
+        if (messages.children.length > 12) messages.firstElementChild.remove();
+        messages.scrollTop = messages.scrollHeight;
+      },
+    });
+    if (closing) await connected.endSession();
+    else conversation = connected;
+  } catch {
+    void end("Couldn’t start the conversation. Check microphone permission and your connection, then reopen voice chat.");
+  }
+});
+stop.addEventListener("click", () => void end());
+window.addEventListener("pagehide", () => void end());
+if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage("ready");
+else status.textContent = "Open this voice screen from the Covenchain app.";
