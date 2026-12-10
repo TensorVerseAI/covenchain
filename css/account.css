@@ -151,3 +151,34 @@ html.pre-light body.dash { background: #f6f7fb; }
 .hint { font-size: 0.82rem; color: var(--cream-mute); margin: 0.2rem 0 0; }
 .sec-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .sec-row .btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+
+/* Member destinations remain visible when the rest of navigation collapses. */
+.auth .acct-contest, .dash .acct-contest { color: var(--gold); }
+.auth .acct-contest:focus-visible, .dash .acct-contest:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (min-width:760px) and (max-width:1190px) {
+  .auth .brand-tag, .dash .brand-tag {display:none}
+  .auth .site-nav, .dash .site-nav {gap:.65rem}
+}
+@media (max-width:759px) {
+  .auth .nav-wrap, .dash .nav-wrap {gap:.45rem;padding-inline:.7rem}
+  .auth .acct-actions, .dash .acct-actions {gap:.3rem}
+  .auth .acct-btn, .dash .acct-btn {padding:.42rem .48rem;font-size:.8rem;min-height:38px}
+  .auth .nav-toggle, .dash .nav-toggle {flex:none;width:2.1rem;height:2.1rem}
+}
+@media (max-width:365px) {
+  .auth .nav-wrap .brand-mark, .dash .nav-wrap .brand-mark {width:1.3rem;height:1.3rem}
+  .auth .nav-wrap .brand, .dash .nav-wrap .brand {gap:.28rem}
+  .auth .nav-wrap .brand-name, .dash .nav-wrap .brand-name {font-size:.97rem}
+  .auth .acct-btn, .dash .acct-btn {padding-inline:.32rem}
+}
+.auth .brand-tag, .dash .brand-tag {display:none}
+.auth .site-nav, .dash .site-nav {gap:.85rem}
+@media (min-width:760px) and (max-width:1010px) {
+  .auth .nav-toggle, .dash .nav-toggle {display:grid;flex:none}
+  .auth .site-nav, .dash .site-nav {display:none;position:absolute;left:0;right:0;top:var(--header-h);background:var(--ink-2);border-bottom:1px solid var(--line);padding:.75rem 1.25rem}
+  .auth .site-nav.is-open, .dash .site-nav.is-open {display:block}
+  .auth .site-nav a, .dash .site-nav a {display:block;padding:.65rem .2rem}
+}
+@media (max-width:420px) {
+  .auth .acct-login, .dash .acct-login {display:none}
+}

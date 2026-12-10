@@ -101,7 +101,7 @@
     busy(emailForm, true);
     say("Sending your code…");
     try {
-      var res = await A.call("/account/login/start", { email: email, next: q.get("next") === "coin" ? "coin" : undefined });
+      var res = await A.call("/account/login/start", { email: email, next: ["coin", "contest"].includes(q.get("next")) ? q.get("next") : undefined });
       if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
       say("Check your inbox for your six-digit code.");
       showCode(email);

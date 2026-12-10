@@ -23,6 +23,13 @@
       login.href = "login.html";
       login.textContent = "Login";
     }
+    if (document.body.matches(".auth, .dash")) {
+      var contest = document.createElement("a");
+      contest.className = "acct-contest btn btn-ghost acct-btn";
+      contest.href = "/contest/";
+      contest.textContent = "Contest";
+      box.appendChild(contest);
+    }
     box.appendChild(dash);
     box.appendChild(login);
     var toggle = wrap.querySelector(".nav-toggle");
