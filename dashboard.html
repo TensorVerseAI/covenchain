@@ -87,7 +87,8 @@
     </section>
     <div class="dash-grid">
       <section class="panel" aria-labelledby="my-coins-h">
-        <h2 id="my-coins-h">My coins</h2>
+        <h2 id="my-coins-h" tabindex="-1">My coins</h2>
+        <p id="coin-result" class="status" role="status" tabindex="-1" aria-live="polite" hidden></p>
         <div id="reserve-coin" hidden>
           <p id="coin-price">Each prelaunch listing has a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax.</p>
           <div class="cta-row">
@@ -95,7 +96,6 @@
             <button type="button" class="btn btn-ghost" id="reserve-paid" hidden>Continue with paid checkout</button>
           </div>
         </div>
-        <p id="coin-result" class="status" role="status" tabindex="-1" aria-live="polite" hidden></p>
         <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="My coins. Swipe, drag or use the arrow keys.">
           <div class="deck-track" id="deck-track"></div>
         </div>
@@ -190,6 +190,6 @@
   <script src="js/account.js?v=20261210-contest-nav"></script>
   <script src="js/account-api.js"></script>
   <script src="js/media-embed.js?v=20261208-kit"></script>
-  <script src="js/dashboard.js?v=20261210-promo-first"></script>
+  <script src="js/dashboard.js?v=20261210-saved-listing"></script>
 </body>
 </html>

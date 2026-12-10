@@ -308,7 +308,7 @@
   }
 
   function beginCheckout(slot) {
-    openSheet("Create a coin", function (body) {
+    openSheet(state.coins.length ? "Pay for an additional listing" : "Review your listing fee", function (body) {
       var lines = [["Creation fee", "$1.00"], ["Processing", "$0.34"], ["Subtotal", "$1.34"]];
       lines.forEach(function (line) {
         var row = el("div", "sec-row"); row.appendChild(el("span", "", line[0]));
@@ -317,7 +317,7 @@
       var priceNote = state.taxMode === "off" ? "Sales tax collection is currently off. The checkout total is $1.34."
         : "Checkout shows any applicable sales tax and the final total before you pay.";
       body.appendChild(el("p", "", priceNote + " Funding and trading for this listing are closed."));
-      if (slot && slot.state === "unpaid") body.appendChild(el("p", "", "Stripe has not confirmed a payment for this listing. If a card was declined, choose another available payment method in checkout or contact the card issuer."));
+      if (slot && slot.state === "unpaid") body.appendChild(el("p", "", "This checkout is still unpaid. Your saved listings are available in My coins."));
       if (state.firstCoinOffer) {
         var promoButton = el("button", "btn btn-ghost", "Use the free CovenChain offer");
         promoButton.type = "button";
@@ -387,7 +387,7 @@
   }
 
   function createSheet(slot) {
-    if (!slot || slot.state !== "paid") { beginCheckout(); return; }
+    if (!slot || slot.state !== "paid") { say("Refresh My coins to check the status of this listing.", true); return; }
     var f = {};
     openSheet("Create your coin", function (body) {
       body.appendChild(el("p", "", (slot.promo === true ? "Your promo covers this listing. Total $0." : "Your creation fee covers this listing.") + " Choose its name, ticker and planned supply. We’ll save it for the app and email your confirmation."));
@@ -465,7 +465,9 @@
         sheetSay(res.data.error || "That didn't save. Try again.", true);
         return false;
       }
-      var message = "Congratulations! " + body.name + " (" + body.symbol + ") is saved for the Covenchain app. Your confirmation will arrive by email.";
+      var message = "Congratulations! " + body.name + " (" + body.symbol + ") is saved in My coins for the app launch. "
+        + (slot.promo === true ? "CovenChain covered your creation fee. Total $0. " : "")
+        + "Your confirmation will arrive by email.";
       await load();
       if (res.ok && res.data.coin && res.data.coin.id) {
         $("kit-choice").value = res.data.coin.id;
@@ -663,9 +665,10 @@
     var unpaid = state.slots.filter(function (s) { return s.state === "unpaid"; });
     var remembered = pendingSlot();
     var resumeId = remembered || (unpaid.length === 1 ? unpaid[0].slotId : null);
-    var paidLabel = paidCredit ? "Use a paid listing credit" : resumeId ? "Resume checkout" : "Continue with paid checkout";
+    var resumeLabel = state.coins.length ? "Resume checkout for an additional listing" : "Resume checkout";
+    var paidLabel = paidCredit ? "Use a paid listing credit" : resumeId ? resumeLabel : "Continue with paid checkout";
     var label = promoCredit ? "Finish my free coin" : offer ? "Create a free coin"
-      : paidCredit ? "Finish creating my coin" : resumeId ? paidLabel : state.coins.length ? "Create another coin" : "Create my coin";
+      : paidCredit ? "Finish creating my coin" : resumeId ? paidLabel : state.coins.length ? "Create another paid listing" : "Create my coin";
     function openPaidCoin() {
       if (paidCredit) return createSheet(paidCredit);
       if (resumeId) return checkCoinPayment(resumeId);
@@ -700,7 +703,16 @@
       if (returned && paidCredit) createSheet(paidCredit);
       else if (returned) say("Your payment is being confirmed. Refresh your profile to check your purchase.");
       else if (canceled) say("Checkout was canceled. You can resume it from My coins.");
-      else openCoin();
+      else if (promoCredit || offer || paidCredit) openCoin();
+      else {
+        if (state.coins.length) {
+          var result = $("coin-result");
+          result.textContent = state.coins.length === 1 ? state.coins[0].name + " is saved in your account."
+            : "Your " + state.coins.length + " saved listings are in your account.";
+          result.hidden = false;
+        }
+        $("my-coins-h").focus();
+      }
     }
     if (q.get("live")) { var c = state.coins.find(function (x) { return x.liveUrl; }); if (c) M.showPip(c.name, c.liveUrl); }
     if (q.get("topup") === "paid" || q.get("topup") === "canceled") say("Funding is a planned app feature. Your account retains its existing records; this website does not offer top-ups.");
