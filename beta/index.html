@@ -19,7 +19,8 @@
     <p class="eyebrow">Private preview</p>
     <h1>Android beta</h1>
     <p class="beta-build" id="beta-build" hidden></p>
-    <p id="beta-listing" hidden>You can sign into the app with your Covenchain account and use the CovenChain offer for one free prelaunch listing per account.</p>
+    <p id="beta-listing" hidden>Sign into the app with your Covenchain account. Open <strong>Create → Create a coin</strong>, save your draft, and use the CovenChain offer for one free prelaunch listing per account.</p>
+    <p id="beta-listing-web" hidden>Use the CovenChain offer for one free prelaunch listing per account in the <a href="../login.html?mode=code&amp;next=coin">website coin creator</a>.</p>
     <p id="beta-wallet" hidden></p>
     <div class="beta-action">
       <p id="beta-state" role="status" aria-live="polite">Checking your invitation…</p>
@@ -52,14 +53,14 @@
       <ol>
         <li>Use a test wallet with an in-app browser and select Base Sepolia, chain ID 84532.</li>
         <li>Get free <a href="https://faucet.circle.com/" rel="noreferrer">test USDC from Circle</a> and test ETH for network fees from <a href="https://docs.base.org/base-chain/tools/network-faucets" rel="noreferrer">Base’s faucet list</a>. Select Base Sepolia at each faucet.</li>
-        <li id="beta-swap-build27" hidden>Open Wallet → Swap → Connect test wallet in Covenchain. Sign the connection request in your wallet. If you come back manually, choose Paste wallet confirmation.</li>
-        <li id="beta-swap-build30" hidden>Open Wallet → Swap in Covenchain. Approve the connection request in your wallet.</li>
+        <li id="beta-swap-older" hidden>Open <strong>Wallet → Swap → Connect test wallet</strong> in Covenchain. Approve the connection request in your wallet. <span id="beta-swap-build27" hidden>If you come back manually, choose Paste wallet confirmation.</span></li>
+        <li id="beta-swap-build31" hidden>Open <strong>Wallet → Connect test wallet</strong> and approve the connection request in your wallet. Return to Covenchain and open <strong>Swap</strong>. <strong>Save address</strong> is for the Receive QR.</li>
         <li>Enter a small test amount, review the fee and minimum received, approve in your wallet, then check Recent swaps for the receipt.</li>
       </ol>
     </details>
   </main>
   <script src="../js/config.js"></script>
   <script src="../js/account-api.js"></script>
-  <script src="../js/beta.js?v=20261210-existing-account"></script>
+  <script src="../js/beta.js?v=20261210-wallet-guide"></script>
 </body>
 </html>

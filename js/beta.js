@@ -42,18 +42,27 @@
   function describeRelease(data) {
     var hasVersion = typeof data.version === "string" && Number.isInteger(data.build);
     var isBuild27 = data.version === "1.0.10" && data.build === 27;
+    var isBuild28or29 = data.version === "1.0.11" && (data.build === 28 || data.build === 29);
     var isBuild30 = data.version === "1.0.12" && data.build === 30;
+    var isBuild31 = data.version === "1.0.13" && data.build === 31;
+    var hasNativePromo = isBuild30 || isBuild31;
+    var hasOlderSwap = isBuild27 || isBuild28or29 || isBuild30;
+    var hasTestWallet = hasOlderSwap || isBuild31;
     $("build").textContent = hasVersion ? "Version " + data.version + " · Build " + data.build + " · APK download" : "";
     $("build").hidden = !hasVersion;
     $("existing-info").hidden = data.existingAccountOnly !== true;
-    $("listing").hidden = !isBuild30;
-    $("wallet").hidden = !isBuild27 && !isBuild30;
-    $("wallet").textContent = isBuild30
-      ? "Creator markets and wallet swaps use Base Sepolia test funds. Keep real funds out of these tests. Mainnet wallet payments and pool funding with real funds are unavailable. Stripe coin funding is closed."
-      : "Wallet swaps use Base Sepolia test funds. Keep real funds out of these tests.";
-    $("swap-guide").hidden = !isBuild27 && !isBuild30;
+    $("listing").hidden = !hasNativePromo;
+    $("listing-web").hidden = !(isBuild27 || isBuild28or29);
+    $("wallet").hidden = !hasTestWallet;
+    var walletSummary = hasNativePromo
+      ? "Creator markets and wallet swaps use Base Sepolia test funds."
+      : "Wallet swaps use Base Sepolia test funds.";
+    $("wallet").textContent = walletSummary + " Use test USDC for swaps and test ETH for network fees. Keep real funds out of these tests."
+      + (hasNativePromo ? " Mainnet wallet payments and pool funding with real funds are unavailable. Stripe coin funding is closed." : "");
+    $("swap-guide").hidden = !hasTestWallet;
+    $("swap-older").hidden = !hasOlderSwap;
     $("swap-build27").hidden = !isBuild27;
-    $("swap-build30").hidden = !isBuild30;
+    $("swap-build31").hidden = !isBuild31;
   }
 
   function showEmail(focus) {
