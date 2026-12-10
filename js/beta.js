@@ -1,65 +1,197 @@
 (async function () {
   "use strict";
-  var state = document.getElementById("beta-state");
-  var login = document.getElementById("beta-login");
-  var download = document.getElementById("beta-download");
-  var help = document.getElementById("beta-help");
+  var A = window.CCAccount;
+  var $ = function (name) { return document.getElementById("beta-" + name); };
+  var state = $("state");
+  var login = $("login");
+  var download = $("download");
+  var help = $("help");
+  var switchEmail = $("switch");
+  var emailForm = $("email-form");
+  var codeForm = $("code-form");
+  var emailInput = $("email");
+  var codeInput = $("code");
   var storageKey = "cc_beta_invitation";
-  window.addEventListener("hashchange", function () {
-    if (location.hash) location.reload();
-  });
   var pattern = /^[a-zA-Z0-9_-]{43}$/;
   var fragment = location.hash.slice(1);
   var invite = fragment;
+  if (location.hash) history.replaceState(null, "", location.pathname);
   try {
     if (fragment) sessionStorage.removeItem(storageKey);
     else invite = sessionStorage.getItem(storageKey) || "";
     if (pattern.test(fragment)) sessionStorage.setItem(storageKey, fragment);
-    if (fragment) history.replaceState(null, "", location.pathname);
   } catch (err) {
     state.textContent = "Open your invitation in a browser that allows tab storage, then sign in.";
     return;
   }
+  window.addEventListener("hashchange", function () {
+    if (location.hash) location.reload();
+  });
+
+  function resetActions() {
+    [login, download, help, switchEmail, emailForm, codeForm].forEach(function (item) {
+      item.hidden = true;
+    });
+  }
   function unavailable(message) {
+    resetActions();
     state.textContent = message;
-    download.hidden = true;
     help.hidden = false;
   }
-  function signIn() {
-    download.hidden = true;
-    state.textContent = "Sign in with your own email. Enter the six digits in this tab to return to your download.";
-    login.hidden = false;
+
+  function describeRelease(data) {
+    var hasVersion = typeof data.version === "string" && Number.isInteger(data.build);
+    var isBuild27 = data.version === "1.0.10" && data.build === 27;
+    var isBuild30 = data.version === "1.0.12" && data.build === 30;
+    $("build").textContent = hasVersion ? "Version " + data.version + " · Build " + data.build + " · APK download" : "";
+    $("build").hidden = !hasVersion;
+    $("existing-info").hidden = data.existingAccountOnly !== true;
+    $("listing").hidden = !isBuild30;
+    $("wallet").hidden = !isBuild27 && !isBuild30;
+    $("wallet").textContent = isBuild30
+      ? "Creator markets and wallet swaps use Base Sepolia test funds. Keep real funds out of these tests. Mainnet wallet payments and pool funding with real funds are unavailable. Stripe coin funding is closed."
+      : "Wallet swaps use Base Sepolia test funds. Keep real funds out of these tests.";
+    $("swap-guide").hidden = !isBuild27 && !isBuild30;
+    $("swap-build27").hidden = !isBuild27;
+    $("swap-build30").hidden = !isBuild30;
   }
+
+  function showEmail(focus) {
+    resetActions();
+    state.textContent = "Sign in with your existing Covenchain account.";
+    codeInput.value = "";
+    $("sent-to").textContent = "";
+    emailForm.hidden = false;
+    if (focus) emailInput.focus();
+  }
+
   if (!pattern.test(invite)) {
     unavailable("Open the full private invitation you received to download the app.");
     return;
   }
-  async function getRelease() {
+
+  var connectionError = "Couldn't reach Covenchain. Check your connection and try again.";
+  function signInError(result, fallback) {
+    if (result.status === 429) return "Too many tries. Give it a few minutes.";
+    return result.data.error || fallback;
+  }
+
+  function busy(form, on) {
+    form.querySelectorAll("button, input").forEach(function (control) {
+      control.disabled = on;
+    });
+  }
+
+  switchEmail.addEventListener("click", function () { showEmail(true); });
+  emailForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var email = emailInput.value.trim();
+    busy(emailForm, true);
+    state.textContent = "Sending your code…";
     try {
-      var result = await window.CCAccount.call("/account/beta/download", { invite: invite });
-      if (result.status === 401) { signIn(); return; }
-      if (result.status === 403) { unavailable("This invitation is invalid or has expired, or another account claimed it. Open it with the email you first used, or ask for a new invitation."); return; }
+      var result = await A.call("/account/login/start", { email: email, invite: invite });
+      if (!result.ok) {
+        state.textContent = signInError(result, "We couldn't send a code. Try again.");
+        return;
+      }
+      emailForm.hidden = true;
+      $("sent-to").textContent = email;
+      codeForm.hidden = false;
+      state.textContent = "Check your inbox for the code. It works once and lasts 15 minutes.";
+      codeInput.focus();
+    } catch (err) {
+      state.textContent = connectionError;
+    } finally {
+      busy(emailForm, false);
+    }
+  });
+  $("other").addEventListener("click", function () {
+    emailInput.value = "";
+    showEmail(true);
+  });
+  $("resend").addEventListener("click", function () {
+    // Return to the email step so any rate limit applies to an intentional request.
+    showEmail(true);
+  });
+  codeForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var email = $("sent-to").textContent;
+    var code = codeInput.value;
+    busy(codeForm, true);
+    state.textContent = "Signing you in…";
+    try {
+      var result = await A.call("/account/login/verify", { email: email, code: code, invite: invite });
+      if (!result.ok) {
+        state.textContent = signInError(result, "That code didn't match. Request a new one.");
+        return;
+      }
+      // Replace a saved session if this browser uses the first-party bearer fallback.
+      A.adopt(result.data.sessionToken);
+      var member = await A.signedIn(result.data.sessionToken);
+      if (!member.ok || member.data.account?.email !== result.data.email) {
+        showEmail(true);
+        state.textContent = "This browser couldn't save the new sign-in. Allow cookies and request a new code.";
+        return;
+      }
+      emailInput.value = "";
+      codeInput.value = "";
+      $("sent-to").textContent = "";
+      await checkAccess();
+    } catch (err) {
+      state.textContent = connectionError;
+    } finally {
+      busy(codeForm, false);
+    }
+  });
+
+  async function getRelease() {
+    resetActions();
+    try {
+      var result = await A.call("/account/beta/download", { invite: invite });
+      describeRelease(result.data);
+      if (result.status === 401) {
+        if (result.data.existingAccountOnly) {
+          showEmail(false);
+        } else {
+          state.textContent = "Sign in with your own email. Enter the six digits in this tab to return to your download.";
+          login.hidden = false;
+        }
+        return;
+      }
+      if (result.status === 403) {
+        if (result.data.existingAccountOnly) {
+          state.textContent = "This invitation is unavailable for your signed-in account. If you already claimed it, use that email.";
+          switchEmail.hidden = false;
+        } else {
+          unavailable("This invitation is invalid or has expired, or another account claimed it. Open it with the email you first used, or ask for a new invitation.");
+        }
+        return;
+      }
       if (!result.ok || !result.data.url) throw new Error();
       return result.data;
     } catch (err) {
-      state.textContent = "Couldn't reach Covenchain. Check your connection and try again.";
+      state.textContent = connectionError;
       download.textContent = "Try again";
       download.hidden = false;
     }
   }
+
+  async function checkAccess() {
+    if (await getRelease()) {
+      state.textContent = "Your invitation is active. Open this page on the Android device you want to test.";
+      download.textContent = "Download for Android";
+      download.hidden = false;
+    }
+  }
   download.addEventListener("click", async function () {
-    download.disabled = true;
     state.textContent = "Preparing your download…";
     var release = await getRelease();
     if (release) {
-      state.textContent = "Your download is starting. Once installed, open Wallet and choose Swap to try the test network.";
+      state.textContent = "Your download is starting. Open the APK on Android to install the app.";
       download.textContent = "Download again";
+      download.hidden = false;
       window.location.assign(release.url);
     }
-    download.disabled = false;
   });
-  if (await getRelease()) {
-    state.textContent = "Your invitation is active. Open this page on the Android device you want to test.";
-    download.hidden = false;
-  }
+  await checkAccess();
 })();

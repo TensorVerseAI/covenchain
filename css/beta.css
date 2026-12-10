@@ -4,6 +4,8 @@
 .beta-card p { line-height: 1.55; }
 .beta-card .beta-build { color: #a9bdc2; margin-bottom: 1.5rem; }
 .beta-card .beta-action { border-top: 1px solid #344047; margin-top: 1.5rem; padding-top: 1rem; }
+.beta-card #beta-existing-info { color: #c3d2d6; }
+.beta-action form { margin-top: 1rem; }
 .beta-action .btn, #beta-help { margin-top: .85rem; }
 #beta-help { color: #5ce9e7; text-decoration: underline; display: inline-block; }
 .beta-card [hidden] { display: none !important; }

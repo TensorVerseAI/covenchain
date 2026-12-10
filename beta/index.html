@@ -10,34 +10,56 @@
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/buttery.css">
-  <link rel="stylesheet" href="../css/beta.css">
+  <link rel="stylesheet" href="../css/account.css?v=20261210-contest-nav">
+  <link rel="stylesheet" href="../css/beta.css?v=20261210-existing-account">
 </head>
 <body>
   <header class="beta-header"><a class="brand" href="../"><img src="../img/mark.svg" alt="" width="43" height="32"><span class="brand-name">Covenchain</span></a></header>
   <main class="beta-card">
     <p class="eyebrow">Private preview</p>
     <h1>Android beta</h1>
-    <p class="beta-build">Version 1.0.10 · Build 27 · APK download</p>
-    <p>Sign in with your own email to download the Android app. This build uses test funds for wallet swaps on Base Sepolia.</p>
+    <p class="beta-build" id="beta-build" hidden></p>
+    <p id="beta-listing" hidden>You can sign into the app with your Covenchain account and use the CovenChain offer for one free prelaunch listing per account.</p>
+    <p id="beta-wallet" hidden></p>
     <div class="beta-action">
       <p id="beta-state" role="status" aria-live="polite">Checking your invitation…</p>
+      <p id="beta-existing-info" hidden>The invitation has no scheduled expiry and is claimed by one eligible account. Use an email that already had a Covenchain account when this link was issued.</p>
       <a class="btn btn-gold" id="beta-login" href="../login.html?mode=code&amp;next=beta" hidden>Sign in with an email code</a>
+      <button class="btn btn-gold" type="button" id="beta-switch" hidden>Use a different email</button>
+      <form id="beta-email-form" method="post" hidden>
+        <div class="field">
+          <label for="beta-email">Existing account email</label>
+          <input id="beta-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+        </div>
+        <button class="btn btn-gold" type="submit">Email me a code</button>
+      </form>
+      <form id="beta-code-form" method="post" hidden>
+        <p>Enter the six-digit code sent to <strong id="beta-sent-to"></strong>.</p>
+        <div class="field">
+          <label for="beta-code">Sign-in code</label>
+          <input id="beta-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        </div>
+        <button class="btn btn-gold" type="submit">Sign in</button>
+        <button class="btn btn-ghost" type="button" id="beta-other">Use a different email</button>
+        <button class="btn btn-ghost" type="button" id="beta-resend">Request a new code</button>
+      </form>
       <button class="btn btn-gold" type="button" id="beta-download" hidden>Download for Android</button>
       <a id="beta-help" href="../#waitlist" hidden>Join the public waitlist</a>
       <noscript>Enable JavaScript to use this private download.</noscript>
     </div>
-    <details>
+    <details id="beta-swap-guide" hidden>
       <summary>How to test a wallet swap</summary>
       <ol>
         <li>Use a test wallet with an in-app browser and select Base Sepolia, chain ID 84532.</li>
         <li>Get free <a href="https://faucet.circle.com/" rel="noreferrer">test USDC from Circle</a> and test ETH for network fees from <a href="https://docs.base.org/base-chain/tools/network-faucets" rel="noreferrer">Base’s faucet list</a>. Select Base Sepolia at each faucet.</li>
-        <li>Open Wallet → Swap → Connect test wallet in Covenchain. Sign the connection request in your wallet. If you come back manually, choose Paste wallet confirmation.</li>
+        <li id="beta-swap-build27" hidden>Open Wallet → Swap → Connect test wallet in Covenchain. Sign the connection request in your wallet. If you come back manually, choose Paste wallet confirmation.</li>
+        <li id="beta-swap-build30" hidden>Open Wallet → Swap in Covenchain. Approve the connection request in your wallet.</li>
         <li>Enter a small test amount, review the fee and minimum received, approve in your wallet, then check Recent swaps for the receipt.</li>
       </ol>
     </details>
   </main>
   <script src="../js/config.js"></script>
   <script src="../js/account-api.js"></script>
-  <script src="../js/beta.js?v=20261210-personal"></script>
+  <script src="../js/beta.js?v=20261210-existing-account"></script>
 </body>
 </html>
