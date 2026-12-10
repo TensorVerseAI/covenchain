@@ -46,13 +46,16 @@
     var isBuild28or29 = data.version === "1.0.11" && (data.build === 28 || data.build === 29);
     var isBuild30 = data.version === "1.0.12" && data.build === 30;
     var isBuild31 = data.version === "1.0.13" && data.build === 31;
-    var hasNativePromo = isBuild30 || isBuild31;
+    var isBuild32 = data.version === "1.0.14" && data.build === 32;
+    var hasNativePromo = isBuild30 || isBuild31 || isBuild32;
     var hasOlderSwap = isBuild27 || isBuild28or29 || isBuild30;
-    var hasTestWallet = hasOlderSwap || isBuild31;
+    var hasDirectTestWallet = isBuild31 || isBuild32;
+    var hasTestWallet = hasOlderSwap || hasDirectTestWallet;
     $("build").textContent = hasVersion ? "Version " + data.version + " · Build " + data.build + " · APK download" : "";
     $("build").hidden = !hasVersion;
     $("existing-info").hidden = data.existingAccountOnly !== true;
-    $("listing").hidden = !hasNativePromo;
+    $("listing").hidden = !(isBuild30 || isBuild31);
+    $("listing-current").hidden = !isBuild32;
     $("listing-web").hidden = !(isBuild27 || isBuild28or29);
     $("wallet").hidden = !hasTestWallet;
     var walletSummary = hasNativePromo
@@ -63,7 +66,7 @@
     $("swap-guide").hidden = !hasTestWallet;
     $("swap-older").hidden = !hasOlderSwap;
     $("swap-build27").hidden = !isBuild27;
-    $("swap-build31").hidden = !isBuild31;
+    $("swap-build31").hidden = !hasDirectTestWallet;
   }
 
   function showEmail(focus) {
