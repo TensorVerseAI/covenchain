@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><title>Creator profile and assistants · Covenchain</title>
+  <link rel="stylesheet" href="/css/member-actions.css"><link rel="stylesheet" href="/assistants/profile.css">
+</head><body><header><a href="/">COVENCHAIN</a></header><main>
+  <h1>Creator profile</h1><p id="status" role="status" aria-live="polite">Checking your account…</p>
+  <a href="/login.html?mode=code&amp;next=assistants" id="login" hidden>Sign in to manage your profile</a>
+  <div id="member" hidden>
+    <form id="profile"><label>Creator display name<input id="display-name" maxlength="50" required></label>
+      <label>Bio<textarea id="bio" maxlength="280" rows="3"></textarea></label><button>Save profile</button></form>
+    <h2>Connected assistants</h2><p id="capacity"></p><div id="connections"></div>
+    <form id="connect"><h3>Connect an assistant</h3>
+      <label>Connection name<input id="name" maxlength="50" placeholder="My assistant" required></label>
+      <fieldset><legend>Allow this assistant to</legend>
+        <label><input type="checkbox" name="scope" value="profile.read"> Read my creator name and bio</label>
+        <label><input type="checkbox" name="scope" value="profile.edit"> Change my creator name and bio</label>
+        <label><input type="checkbox" name="scope" value="coins.read"> View my coin listings</label>
+        <label><input type="checkbox" name="scope" value="trade.propose"> Prepare test trades for my wallet review</label>
+      </fieldset>
+      <label><input type="checkbox" id="agree" required> I authorize these actions and accept the <a href="/terms.html#connected-assistants" target="_blank" rel="noopener">connected assistant terms</a>.</label>
+      <button>Create access key</button>
+    </form>
+    <section id="issued" hidden><h3>Your assistant access key</h3>
+      <p>Save this once in the MCP client's secret settings as <code>COVENCHAIN_ASSISTANT_KEY</code>. Anyone with the key can use the permissions you selected.</p>
+      <label>Access key<input id="key" readonly type="password" autocomplete="off"></label>
+      <button id="copy" type="button">Copy access key</button> <button id="dismiss" type="button">Done</button>
+    </section>
+  </div><p><a href="/dashboard.html">Back to your account</a></p>
+</main><script src="/js/config.js"></script><script src="/js/account-api.js"></script><script src="/assistants/profile.js"></script></body></html>

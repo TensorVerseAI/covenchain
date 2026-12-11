@@ -50,7 +50,8 @@
     var isBuild33 = data.version === "1.0.15" && data.build === 33;
     var isBuild34 = data.version === "1.0.16" && data.build === 34;
     var isBuild35 = data.version === "1.0.17" && data.build === 35;
-    var hasListingChoices = isBuild32 || isBuild33 || isBuild34 || isBuild35;
+    var isBuild37 = data.version === "1.0.19" && data.build === 37;
+    var hasListingChoices = isBuild32 || isBuild33 || isBuild34 || isBuild35 || isBuild37;
     var hasNativePromo = isBuild30 || isBuild31 || hasListingChoices;
     var hasOlderSwap = isBuild27 || isBuild28or29 || isBuild30;
     var hasDirectTestWallet = isBuild31 || hasListingChoices;
@@ -71,6 +72,10 @@
     $("swap-older").hidden = !hasOlderSwap;
     $("swap-build27").hidden = !isBuild27;
     $("swap-build31").hidden = !hasDirectTestWallet;
+    if (isBuild37) {
+      $("wallet").textContent = "Wallet → Swap test tokens uses Base Sepolia. Swap on Base and Buy USDC show current availability after sign-in.";
+      $("swap-build31").textContent = "Choose Wallet → Connect test wallet, approve in your wallet, then open Swap test tokens.";
+    }
   }
 
   function showEmail(focus) {

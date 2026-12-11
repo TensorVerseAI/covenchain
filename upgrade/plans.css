@@ -1,0 +1,12 @@
+#current { color: #63e0dc; margin-left: .45em; }
+#plans { display: grid; gap: .8rem; }
+#plans section { border: 1px solid #2d4149; border-radius: .9rem; padding: 1rem 1.2rem; }
+#plans h2 { margin: 0; }
+#plans p { margin: .4rem 0; }
+#plans button { margin-top: .5rem; }
+#plans .price { color: #63e0dc; font-weight: 650; }
+#plans ul { padding-left: 1.2rem; margin: .7rem 0; }
+#plans li { line-height: 1.5; }
+#media-packs article { margin: .65rem 0; border: 1px solid #2d4149; border-radius: .9rem; padding: .8rem 1rem; }
+@media (min-width: 46rem) { #plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#sign-in { display: inline-block; padding: .65rem 0; }

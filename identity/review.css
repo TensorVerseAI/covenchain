@@ -1,0 +1,22 @@
+@font-face{font-family:Instrument;src:url('/fonts/InstrumentSans-Variable.ttf') format('truetype');font-display:swap}
+:root{color-scheme:dark}
+body{background:#0d1011;color:#f5f0e4;font-family:Instrument,Arial,sans-serif;margin:0;min-height:100vh;line-height:1.5}
+[hidden]{display:none!important}
+.identity-nav,main,footer{max-width:44rem;margin-inline:auto;padding:1.25rem}
+.identity-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #424749}
+.identity-nav .brand{display:flex;align-items:center;gap:.55rem;font-weight:650;color:#f5f0e4;text-decoration:none}
+main{padding-block:clamp(1.8rem,5vw,4.5rem);min-height:55vh}
+h1{font-family:Georgia,serif;font-size:clamp(2.5rem,8vw,4rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 1.15rem}
+h2{font-size:1.33rem;margin:0 0 .6rem}h3{font-size:1rem}p{margin:.35rem 0 1rem}
+section,#document-form{border-top:1px solid #424749;padding:1.4rem 0;margin-top:1.25rem}
+a{color:#eacb83}code{display:inline-block;overflow-wrap:anywhere;color:#eddbad}
+label:not(.consent){display:block;margin:1rem 0 .35rem;font-weight:600}
+input:not([type=checkbox]),select{color:#f4f0e9;border:1px solid #626967;background:#171b1c;padding:.65rem .8rem;border-radius:.35rem;width:100%;font:inherit;box-sizing:border-box}
+.hint,footer,#expiry{color:#c4c7c1}.hint{font-size:.94rem}
+.consent{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0}.consent input{width:1.1rem;height:1.1rem;flex:none;margin-top:.2rem;accent-color:#e8c579}
+.action,.secondary,.danger{display:inline-block;border:1px solid transparent;border-radius:.38rem;padding:.65rem 1.05rem;min-height:44px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.action{background:#edcf8b;color:#1a170f}.secondary{border-color:#686c69;background:transparent;color:#ebe5d8}.danger{background:#74342d;color:#fff}
+button:disabled{opacity:.5;cursor:default}#preview-box{margin:1.3rem 0}#preview{max-width:100%;max-height:22rem;object-fit:contain}
+#error{color:#ffb8a7;overflow-wrap:anywhere}footer{padding-bottom:2rem}
+summary{color:#eacb83;cursor:pointer;padding:.45rem 0}details[open] summary{margin-bottom:.4rem}
+:focus-visible{outline:3px solid #87e5d5;outline-offset:3px}
