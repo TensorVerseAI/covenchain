@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src wss://api.elevenlabs.io/v1/convai/conversation https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/head https://swxjtkbp04.execute-api.us-east-1.amazonaws.com/coins; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Covenchain voice chat</title>
-  <link rel="stylesheet" href="./voice.css">
-  <script type="module" src="./voice.bundle.js"></script>
+  <link rel="stylesheet" href="./voice.css?v=2">
+  <script type="module" src="./voice.bundle.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -17,7 +17,11 @@
       <button type="button" id="start" disabled>Start conversation</button>
       <button type="button" id="stop" hidden>End conversation</button>
     </div>
-    <ol id="messages" role="log" aria-label="Conversation transcript"></ol>
+    <div id="transcript-controls" class="actions" role="group" aria-label="Transcript navigation" hidden>
+      <button type="button" id="earlier-captions" aria-controls="messages">Earlier captions</button>
+      <button type="button" id="latest-captions" aria-controls="messages">Latest captions</button>
+    </div>
+    <ol id="messages" role="log" aria-label="Conversation transcript" aria-live="off" tabindex="0"></ol>
   </main>
 </body>
 </html>

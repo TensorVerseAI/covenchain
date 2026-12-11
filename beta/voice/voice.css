@@ -2,8 +2,10 @@
 body { margin: 0; }
 main { padding: 12px; }
 #status { color: #ced6e0; margin: 0 0 10px; }
-.actions { display: flex; gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#transcript-controls { margin-top: 8px; }
+#transcript-controls[hidden], #messages:empty { display: none; }
 button { border: 1px solid #657983; background: #192731; border-radius: 8px; min-height: 44px; color: #b4f7ff; padding: 7px 12px; font: inherit; }
-button:disabled { opacity: 0.55; }
-#messages { overflow-wrap: anywhere; padding: 0; margin: 12px 0 0; list-style: none; max-height: 190px; overflow-y: auto; }
+button:disabled, button[aria-disabled="true"] { opacity: 0.55; }
+#messages { overflow-wrap: anywhere; padding: 0; margin: 8px 0 0; list-style: none; max-height: min(190px, 45vh); overflow-y: auto; }
 #messages li { background: #222d3a; margin-bottom: 7px; padding: 8px; border-radius: 8px; }

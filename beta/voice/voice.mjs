@@ -6,12 +6,45 @@ const status = document.getElementById("status");
 const start = document.getElementById("start");
 const stop = document.getElementById("stop");
 const messages = document.getElementById("messages");
+const transcriptControls = document.getElementById("transcript-controls");
+const earlierCaptions = document.getElementById("earlier-captions");
+const latestCaptions = document.getElementById("latest-captions");
 const screens = new Set(["create", "offer", "connect", "wallet", "swap", "chain", "profile", "settings", "assistant"]);
 let credential = null;
 let conversation = null;
 let closing = false;
 let timer;
 let connectionBlocked = false;
+
+function atLatestCaption() {
+  return messages.scrollHeight - messages.clientHeight - messages.scrollTop <= 2;
+}
+
+function setScrollBoundary(button, disabled) {
+  if (button.getAttribute("aria-disabled") !== String(disabled)) {
+    button.setAttribute("aria-disabled", String(disabled));
+  }
+}
+
+function updateTranscriptControls() {
+  if (!transcriptControls || !earlierCaptions || !latestCaptions) return;
+  transcriptControls.hidden = messages.scrollHeight - messages.clientHeight <= 2;
+  setScrollBoundary(earlierCaptions, messages.scrollTop <= 2);
+  setScrollBoundary(latestCaptions, atLatestCaption());
+}
+
+earlierCaptions?.addEventListener("click", () => {
+  if (messages.scrollTop <= 2) return;
+  messages.scrollTop = Math.max(0, messages.scrollTop - Math.max(1, messages.clientHeight - 24));
+  updateTranscriptControls();
+});
+latestCaptions?.addEventListener("click", () => {
+  if (atLatestCaption()) return;
+  messages.scrollTop = messages.scrollHeight;
+  updateTranscriptControls();
+});
+messages.addEventListener("scroll", updateTranscriptControls, { passive: true });
+new ResizeObserver(updateTranscriptControls).observe(messages);
 
 document.addEventListener("securitypolicyviolation", (event) => {
   if (event.effectiveDirective === "connect-src") connectionBlocked = true;
@@ -76,11 +109,13 @@ start.addEventListener("click", async () => {
       onDisconnect: (details) => void end(details?.reason === "error" ? VOICE_CONNECTION_LOST : undefined),
       onMessage: ({ source, message }) => {
         if (closing || typeof message !== "string" || !message.trim()) return;
+        const followLatest = atLatestCaption();
         const item = document.createElement("li");
         item.textContent = `${source === "user" ? "You" : "Assistant"} · ${message.slice(0, 1500)}`;
         messages.append(item);
         if (messages.children.length > 12) messages.firstElementChild.remove();
-        messages.scrollTop = messages.scrollHeight;
+        if (followLatest) messages.scrollTop = messages.scrollHeight;
+        updateTranscriptControls();
       },
     });
     if (closing) await connected.endSession();
