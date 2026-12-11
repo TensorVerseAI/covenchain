@@ -89,6 +89,13 @@
   /* ---- emailed one-time code sign-in ---- */
   var emailForm = $("email-form"), codeForm = $("code-form"), emailInput = $("email"), codeInput = $("code"), sentTo = $("sent-to");
   function showCode(email) { emailForm.hidden = true; codeForm.hidden = false; sentTo.textContent = email; codeInput.focus(); }
+  $("use-existing-code")?.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    if (!emailInput.value.trim() || !emailInput.validity.valid) {
+      say("Enter the email address where you received your code.", true); emailInput.focus(); return;
+    }
+    say(""); showCode(emailInput.value.trim());
+  });
   emailForm.addEventListener("submit", async function (ev) {
     ev.preventDefault();
     var email = emailInput.value.trim();
@@ -102,6 +109,9 @@
     say("Sending your code…");
     try {
       var res = await A.call("/account/login/start", { email: email, next: ["coin", "contest", "base-swap", "base-fund", "membership", "identity", "assistants"].includes(q.get("next")) ? q.get("next") : undefined });
+      if (res.status === 429) {
+        say("This hour’s email-code limit has been reached. Use a code already in your inbox or request a new one after the hour changes.", true); return;
+      }
       if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
       say("Check your inbox for your six-digit code.");
       showCode(email);

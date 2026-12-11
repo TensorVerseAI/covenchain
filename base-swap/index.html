@@ -10,7 +10,8 @@
 <section id="wallet-section" hidden><h2>Your wallet</h2><p id="wallet-address"></p>
 <button id="connect" type="button">Connect wallet</button><div id="wallets"></div>
 <button id="verify-wallet" type="button" hidden>Verify wallet ownership</button></section>
-<section id="fund-section" hidden><h2>Buy USDC on Base</h2><p id="fund-info">Buy USDC from Coinbase for delivery to your connected wallet. Coinbase shows any fees before you pay.</p><button id="fund" type="button" hidden>Continue to Coinbase</button></section>
+<section id="fund-section" hidden><h2>Buy USDC on Base</h2><p id="fund-info">Coinbase shows its fees before you pay and delivers USDC to your connected wallet. Return here to check your balance.</p><button id="fund" type="button" hidden>Continue to Coinbase</button></section>
+<section id="balance-section" hidden><h2>Your USDC on Base</h2><p id="balance" aria-live="polite"></p><button id="balance-refresh" type="button">Check wallet balance</button></section>
 <form id="order" hidden><div class="fields"><label>Action<select id="direction"><option value="buy">Buy with USDC</option><option value="sell">Sell for USDC</option></select></label>
 <label>Asset<select id="asset"></select></label></div>
 <label><span id="amount-label">Amount in USDC</span><input id="amount" required inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
