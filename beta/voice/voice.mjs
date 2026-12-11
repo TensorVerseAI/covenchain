@@ -1,5 +1,6 @@
 import { Conversation } from "@elevenlabs/client";
 import { getPublicChain, getPublicCoin } from "./public-facts.mjs";
+import { VOICE_BROWSER_UNSUPPORTED, VOICE_CONNECTION_LOST, voiceStartFailure } from "./voice-start-failure.mjs";
 
 const status = document.getElementById("status");
 const start = document.getElementById("start");
@@ -10,6 +11,11 @@ let credential = null;
 let conversation = null;
 let closing = false;
 let timer;
+let connectionBlocked = false;
+
+document.addEventListener("securitypolicyviolation", (event) => {
+  if (event.effectiveDirective === "connect-src") connectionBlocked = true;
+});
 
 window.configureCovenchainVoice = (signedUrl) => {
   if (credential || closing || typeof signedUrl !== "string" ||
@@ -43,6 +49,10 @@ start.addEventListener("click", async () => {
   credential = null;
   start.hidden = true;
   stop.hidden = false;
+  if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext || !window.AudioWorkletNode) {
+    void end(VOICE_BROWSER_UNSUPPORTED);
+    return;
+  }
   status.textContent = "Connecting…";
   timer = setTimeout(() => void end(), 120000);
   try {
@@ -63,7 +73,7 @@ start.addEventListener("click", async () => {
       },
       onConnect: () => { if (!closing) status.textContent = "Listening"; },
       onModeChange: ({ mode }) => { if (!closing) status.textContent = mode === "speaking" ? "Speaking" : "Listening"; },
-      onDisconnect: () => void end(),
+      onDisconnect: (details) => void end(details?.reason === "error" ? VOICE_CONNECTION_LOST : undefined),
       onMessage: ({ source, message }) => {
         if (closing || typeof message !== "string" || !message.trim()) return;
         const item = document.createElement("li");
@@ -75,8 +85,8 @@ start.addEventListener("click", async () => {
     });
     if (closing) await connected.endSession();
     else conversation = connected;
-  } catch {
-    void end("Couldn’t start the conversation. Check microphone permission and your connection, then reopen voice chat.");
+  } catch (error) {
+    void end(voiceStartFailure(error, connectionBlocked));
   }
 });
 stop.addEventListener("click", () => void end());
