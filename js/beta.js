@@ -48,7 +48,8 @@
     var isBuild31 = data.version === "1.0.13" && data.build === 31;
     var isBuild32 = data.version === "1.0.14" && data.build === 32;
     var isBuild33 = data.version === "1.0.15" && data.build === 33;
-    var hasListingChoices = isBuild32 || isBuild33;
+    var isBuild34 = data.version === "1.0.16" && data.build === 34;
+    var hasListingChoices = isBuild32 || isBuild33 || isBuild34;
     var hasNativePromo = isBuild30 || isBuild31 || hasListingChoices;
     var hasOlderSwap = isBuild27 || isBuild28or29 || isBuild30;
     var hasDirectTestWallet = isBuild31 || hasListingChoices;
