@@ -101,7 +101,7 @@
     busy(emailForm, true);
     say("Sending your code…");
     try {
-      var res = await A.call("/account/login/start", { email: email, next: ["coin", "contest"].includes(q.get("next")) ? q.get("next") : undefined });
+      var res = await A.call("/account/login/start", { email: email, next: ["coin", "contest", "base-swap", "base-fund"].includes(q.get("next")) ? q.get("next") : undefined });
       if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
       say("Check your inbox for your six-digit code.");
       showCode(email);
@@ -178,7 +178,8 @@
 
   /* ---- arriving from an email link, or already signed in ---- */
   var q = new URLSearchParams(location.search);
-  var afterSignIn = q.get("next") === "contest" ? "contest/" : q.get("next") === "beta" ? "beta/" : q.get("next") === "coin" ? "dashboard.html?create=coin" : q.get("next") === "kit" ? "dashboard.html#creator-kit" : "dashboard.html";
+  var returnPages = new Map([["contest","contest/"], ["beta","beta/"], ["coin","dashboard.html?create=coin"], ["kit","dashboard.html#creator-kit"], ["base-swap","base-swap/"], ["base-fund","base-swap/?action=fund"]]);
+  var afterSignIn = returnPages.get(q.get("next")) || "dashboard.html";
   var qe = q.get("email"), qc = q.get("code"), qm = q.get("mode");
   try {
     if (!qe && qm === "code") qe = sessionStorage.getItem("cc_joined_email");
