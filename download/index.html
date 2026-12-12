@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#030307">
+  <meta name="description" content="Invited testers can download Covenchain Beta 37 for Android. Preview only. The app has not launched.">
+  <title>Covenchain · Android Beta 37 preview</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/buttery.css">
+  <link rel="stylesheet" href="/css/account.css?v=20261210-contest-nav">
+  <link rel="stylesheet" href="/css/depth.css?v=40">
+  <link rel="stylesheet" href="/css/download.css?v=preview37">
+  <script defer src="/js/depth.js?v=40"></script>
+  <script defer src="/js/config.js"></script>
+  <script defer src="/js/account-api.js"></script>
+  <script defer src="/js/beta.js?v=preview37"></script>
+</head>
+<body data-preview="37">
+  <header class="download-header">
+    <a class="brand" href="/"><img src="/img/mark.svg" alt="" class="brand-mark" width="43" height="32"><span class="brand-name">Covenchain</span></a>
+    <a href="/#support">Help</a>
+  </header>
+  <main class="page-hero">
+    <section aria-labelledby="preview-title">
+      <p class="eyebrow">Android preview</p>
+      <h1 id="preview-title"><span class="depth-title">Beta <span class="grad">37</span></span></h1>
+      <p class="intro"><strong>Preview only.</strong> The app hasn’t launched yet. Use test funds only for wallet features.</p>
+      <p class="file-info">Android APK &nbsp; · &nbsp; v1.0.19 &nbsp; · &nbsp; 97.7 MB</p>
+      <div class="beta-action">
+        <p id="beta-state" role="status" aria-live="polite">Checking beta access…</p>
+        <form id="beta-email-form" method="post" hidden>
+          <div class="field">
+            <label for="beta-email">Covenchain email</label>
+            <input id="beta-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+          </div>
+          <button class="btn btn-gold" type="submit">Email me a code</button>
+        </form>
+        <form id="beta-code-form" method="post" hidden>
+          <p>Check <strong id="beta-sent-to"></strong></p>
+          <div class="field">
+            <label for="beta-code">Six-digit code</label>
+            <input id="beta-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+          </div>
+          <button class="btn btn-gold" type="submit">Sign in</button>
+          <button class="btn btn-ghost" type="button" id="beta-other">Change email</button>
+          <button class="btn btn-ghost" type="button" id="beta-resend">Request a new code</button>
+        </form>
+        <button class="btn btn-gold" type="button" id="beta-switch" hidden>Use another email</button>
+        <button class="btn btn-gold" type="button" id="beta-download" hidden>Download Beta 37 for Android</button>
+        <a id="beta-help" href="/#support" hidden>Contact support</a>
+        <noscript>Enable JavaScript to check beta access.</noscript>
+      </div>
+      <p class="invite">New tester? Open your personal invite link first.<br>No invitation? <a href="/#waitlist">Join the waitlist</a></p>
+    </section>
+    <div class="art" aria-hidden="true"><span class="coin-relief"><img src="/img/mark.svg" alt=""></span></div>
+  </main>
+  <footer>
+    <p>By TensorVerse, a subsidiary of NV Care Solutions Inc.</p>
+    <nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav>
+  </footer>
+</body>
+</html>

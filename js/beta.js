@@ -13,10 +13,13 @@
   var codeInput = $("code");
   var storageKey = "cc_beta_invitation";
   var pattern = /^[a-zA-Z0-9_-]{43}$/;
-  var fragment = location.hash.slice(1);
-  var updateOnly = !fragment && new URLSearchParams(location.search).get("update") === "1";
+  // The public preview page can only read a member's existing grant.
+  // Private invitation links continue to be handled exclusively at /beta/.
+  var preview37 = document.body.dataset.preview === "37";
+  var fragment = preview37 ? "" : location.hash.slice(1);
+  var updateOnly = preview37 || (!fragment && new URLSearchParams(location.search).get("update") === "1");
   var invite = fragment;
-  if (location.hash) history.replaceState(null, "", location.pathname);
+  if (!preview37 && location.hash) history.replaceState(null, "", location.pathname);
   try {
     if (fragment) sessionStorage.removeItem(storageKey);
     else if (!updateOnly) invite = sessionStorage.getItem(storageKey) || "";
@@ -26,11 +29,11 @@
     return;
   }
   window.addEventListener("hashchange", function () {
-    if (location.hash) location.reload();
+    if (!preview37 && location.hash) location.reload();
   });
 
   function resetActions() {
-    [login, download, help, switchEmail, emailForm, codeForm].forEach(function (item) {
+    [login, download, help, switchEmail, emailForm, codeForm].filter(Boolean).forEach(function (item) {
       item.hidden = true;
     });
   }
@@ -80,7 +83,7 @@
 
   function showEmail(focus) {
     resetActions();
-    state.textContent = "Sign in with your existing Covenchain account.";
+    state.textContent = preview37 ? "Sign in with the email you used to claim your beta invitation." : "Sign in with your existing Covenchain account.";
     codeInput.value = "";
     $("sent-to").textContent = "";
     emailForm.hidden = false;
@@ -119,7 +122,9 @@
       emailForm.hidden = true;
       $("sent-to").textContent = email;
       codeForm.hidden = false;
-      state.textContent = "Check your inbox for the code. It works once and lasts 15 minutes.";
+      state.textContent = preview37
+        ? "Only accounts with a claimed invitation receive a code. It works once and lasts 15 minutes."
+        : "Check your inbox for the code. It works once and lasts 15 minutes.";
       codeInput.focus();
     } catch (err) {
       state.textContent = connectionError;
@@ -166,13 +171,25 @@
     }
   });
 
+  function matchesPreview(data, requestDownload) {
+    if (data.build !== 37 || data.version !== "1.0.19") return false;
+    if (!requestDownload) return true;
+    if (data.sha256 !== "598a8484f4bf45123c4e2cdcbaba61523450d687fc433eff080b4f883b7daaec") return false;
+    var url = new URL(data.url);
+    return url.protocol === "https:" && !url.port && !url.username && !url.password
+      && /^covenchain-artifacts-\d{12}\.s3(\.us-east-1)?\.amazonaws\.com$/.test(url.hostname)
+      && url.pathname === "/beta/android/build-37/Covenchain-1.0.19-build37.apk";
+  }
+
+  var retryCheck = false;
   async function getRelease(requestDownload) {
     resetActions();
+    retryCheck = false;
     try {
       var result = updateOnly
         ? await A.call("/account/beta/update", { download: requestDownload === true })
         : await A.call("/account/beta/download", { invite: invite });
-      describeRelease(result.data);
+      if (!preview37) describeRelease(result.data);
       if (result.status === 401) {
         if (updateOnly || result.data.existingAccountOnly) {
           showEmail(false);
@@ -184,7 +201,7 @@
       }
       if (result.status === 403) {
         if (updateOnly) {
-          state.textContent = "Sign in with the account that claimed your beta invitation to download an update.";
+          state.textContent = preview37 ? "This account has no active beta invitation. If you received a personal invite link, open it first." : "Sign in with the account that claimed your beta invitation to download an update.";
           switchEmail.hidden = false;
         } else if (result.data.existingAccountOnly) {
           state.textContent = "This invitation is unavailable for your signed-in account. If you already claimed it, use that email.";
@@ -195,8 +212,13 @@
         return;
       }
       if (!result.ok || ((!updateOnly || requestDownload) && !result.data.url)) throw new Error();
+      if (preview37 && !matchesPreview(result.data, requestDownload)) {
+        unavailable("Beta 37 is unavailable. No other build will download from this page.");
+        return;
+      }
       return result.data;
     } catch (err) {
+      retryCheck = preview37 && !requestDownload;
       state.textContent = connectionError;
       download.textContent = "Try again";
       download.hidden = false;
@@ -206,11 +228,13 @@
   async function checkAccess() {
     if (await getRelease()) {
       state.textContent = updateOnly ? "Your beta update is ready. Download it on the Android device where Covenchain is installed." : "Your invitation is active. Open this page on the Android device you want to test.";
-      download.textContent = "Download for Android";
+      if (preview37) state.textContent = "You have access. Open the downloaded APK on Android to install the preview.";
+      download.textContent = preview37 ? "Download Beta 37 for Android" : "Download for Android";
       download.hidden = false;
     }
   }
   download.addEventListener("click", async function () {
+    if (retryCheck) return checkAccess();
     state.textContent = "Preparing your download…";
     var release = await getRelease(true);
     if (release) {
