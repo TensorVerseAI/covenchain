@@ -37,6 +37,14 @@
     await call("/account/logout", {});
     try { localStorage.removeItem(FALLBACK); } catch (e) {}
     hint(false);
+    // A cookie-based session may have no fallback token to trigger a storage event.
+    if ("BroadcastChannel" in window) {
+      try {
+        var channel = new BroadcastChannel("cc_session");
+        channel.postMessage("signed-out");
+        channel.close();
+      } catch (e) { /* The contest also rechecks access when a tab is shown. */ }
+    }
   }
   // After a password change the old session ends: keep the new token if this browser relies on the fallback.
   function adopt(token) { if (token && fallback()) { try { localStorage.setItem(FALLBACK, token); } catch (e) {} } }

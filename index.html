@@ -23,10 +23,10 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/buttery.css">
-  <link rel="stylesheet" href="css/app-landing.css?v=20261206">
+  <link rel="stylesheet" href="css/app-landing.css?v=contest-preview">
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/depth.css?v=40">
-  <script defer src="js/depth.js?v=40"></script>
+  <link rel="stylesheet" href="css/depth.css?v=41">
+  <script defer src="js/depth.js?v=41"></script>
 </head>
 <body class="home app-first">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,9 +34,14 @@
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html"><img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32"><span class="brand-name">Covenchain</span></a>
+      <a class="contest-shortcut" href="/contest/">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12v5c0 4-2.6 7-6 7s-6-3-6-7V3ZM6 5H2v2c0 3 2 5 5 5m11-7h4v2c0 3-2 5-5 5M12 15v5m-4 1h8"/>
+        </svg>Contests
+      </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#the-app">The app</a><a href="login.html?mode=code&amp;next=coin">Create a coin</a><a href="#downloads">Downloads</a><a href="#waitlist">Join the waitlist</a><a href="login.html">My account</a><a href="#support">Support</a>
+        <a href="#the-app">The app</a><a href="login.html?mode=code&amp;next=coin">Create a coin</a><a href="/contest/">Contests</a><a href="#downloads">Downloads</a><a href="#waitlist">Join the waitlist</a><a href="login.html">My account</a><a href="#support">Support</a>
       </nav>
     </div>
   </header>
@@ -146,7 +151,7 @@
     <div class="wrap footer-legal"><p class="footer-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#cookies" class="js-cookie-settings">Cookie settings</a> · <a href="whitepaper.html">Project documentation</a></p><p>Release availability is shown above. Existing founder records remain private until the app launch. Covenchain does not request your wallet recovery phrase or private key.</p></div>
   </footer>
   <script src="js/config.js"></script>
-  <script src="js/site.js?v=20261210-contest"></script>
+  <script src="js/site.js?v=contest-preview"></script>
   <script src="js/consent.js"></script>
 </body>
 </html>

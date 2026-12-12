@@ -203,6 +203,7 @@
       joined.querySelector("h3").focus();
       var joinedLink = joined.querySelector("a");
       if (new URLSearchParams(location.search).get("next") === "contest") {
+        joined.querySelector(".joined-card p").textContent = "Sign in with the same email to read the contest rules. No purchase is required.";
         joinedLink.href = "login.html?mode=code&next=contest";
         joinedLink.textContent = "Sign in to view contests";
       }

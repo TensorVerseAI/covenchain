@@ -3,6 +3,7 @@
   display: block;
   width: fit-content;
   max-width: 100%;
+  word-spacing: .065em;
   overflow-wrap: anywhere;
   text-wrap: balance;
   transform-origin: 32% 55%;
@@ -131,6 +132,31 @@ main > aside.wrap:has(+ .page-hero) { padding-inline: 1.25rem !important; }
   .home .app-hero .hero-inner { gap: 2rem; }
   .home .app-hero .mark-stage { width: min(72vw,19rem); margin-inline: auto; }
   .app-hero .hero-signature { margin-top: 1.25rem; }
+}
+.depth-title.depth-section {
+  text-shadow: .01em .02em #9aa9d2, .02em .04em #504784, .045em .085em .1em #0009;
+  transform-origin: 36% 55%;
+}
+.sec-head .depth-section { margin-inline: auto; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .depth-title { transform-style: preserve-3d; }
+  .depth-title > :is(.depth-word, .grad) {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+    transform-origin: 50% 62%;
+    transform: translate3d(calc(var(--plane) * var(--travel-x,0px)), calc(var(--plane) * var(--travel-y,0px)), calc(var(--plane) * var(--lift,0px)));
+  }
+  .depth-title.in-depth > :is(.depth-word, .grad) {
+    animation: word-arrive .83s cubic-bezier(.22,.74,.22,1) var(--arrival,0ms) backwards;
+  }
+  .home .app-hero .depth-title.in-depth > :is(.depth-word, .grad) {
+    animation-delay: calc(.16s + var(--arrival,0ms));
+  }
+  @keyframes word-arrive {
+    from { transform: translate3d(0,.52em,-220px) rotateX(-42deg); }
+    72% { transform: translate3d(0,-.04em,23px) rotateX(4deg); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .depth-title, .home .depth-title { transform: none; }

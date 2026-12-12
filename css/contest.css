@@ -38,3 +38,37 @@ button.contest-card-action:disabled{opacity:.65;cursor:wait}
 .contest-card-link{position:relative}
 button.contest-card-action::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
 .contest-home span{display:inline-block}
+.contest-access h1 { margin-top:.55em }
+.contest-page .contest-hero h1 { font-size:clamp(2.12rem, 9.6vw, 5.3rem) }
+.contest-page .contest-hero .depth-title { max-width:14ch }
+#contest-member .contest-hero { padding-block:clamp(2rem,5vw,4rem) }
+#contest-member h1 { margin-top:.34em }
+#contest-member .contest-lead { color:#fff; font-weight:600; max-width:36rem; text-wrap:balance }
+#contest-member .contest-side dl div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; font-size:clamp(.88rem, 3.9vw, 1rem) }
+#contest-member .contest-side dt { text-wrap:balance; overflow-wrap:anywhere }
+#contest-member .contest-side dd { text-align:right }
+.contest-intro { max-width:40rem; color:var(--cream-dim); margin-top:.85rem }
+.contest-prizes { margin-top:2rem }
+.contest-prizes h2 { font-size:clamp(1.6rem,3vw,2.2rem) }
+.contest-prizes ol {
+  list-style:none; margin:1rem 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem
+}
+.contest-prizes li {
+  background:linear-gradient(125deg,#111520,#10101a); border:1px solid #28283e;
+  border-radius:1rem; color:#c0c0d4; padding:clamp(.85rem,2vw,1.5rem); font-size:.9rem
+}
+.contest-prizes li:first-child { background:linear-gradient(125deg,#083139,#121329); border-color:#266572 }
+.contest-prizes strong { display:block; font:700 clamp(1.9rem,4vw,3rem)/1.15 var(--display); color:#fff }
+.contest-prizes li:first-child strong { color:var(--cyan) }
+.contest-notes { margin-top:1rem }
+.contest-notes strong { color:#fff }
+@media(max-width:640px) {
+  .contest-prizes ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .contest-access .cta-row .btn { width:100% }
+  .contest-page .nav-wrap { gap:.5rem }
+  .contest-page .brand { gap:.5rem }
+  .contest-page .brand-name { font-size:1.1rem }
+  .contest-page .contest-hero { padding-top:2rem }
+  .contest-page .contest-library { padding-bottom:2.5rem }
+}

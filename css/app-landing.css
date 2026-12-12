@@ -1,5 +1,34 @@
 /* App release landing. Reuses the site's fonts, palette, logo and waitlist. */
 .app-first .site-nav { gap: 1.8rem; }
+.home .contest-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid #285963;
+  color: #e6fcff;
+  background: linear-gradient(110deg, #082327, #151329);
+  font: 600 .94rem var(--display);
+  text-decoration: none;
+}
+.home .contest-shortcut svg { color: var(--cyan); }
+.home .contest-shortcut:is(:hover, :focus-visible) { border-color: var(--cyan); }
+@media (max-width: 430px) {
+  .home .nav-wrap { gap: .55rem; padding-inline: .85rem; }
+  .home .nav-wrap .brand { gap: .45rem; }
+  .home .nav-wrap .brand-mark { width: 2rem; height: auto; }
+  .home .nav-wrap .brand-name { font-size: 1.12rem; }
+  .home .contest-shortcut { font-size: .86rem; padding-inline: .75rem; gap: .35rem; }
+  .home .nav-toggle { flex-shrink: 0; }
+}
+@media (max-width: 360px) {
+  .home .contest-shortcut svg { display: none; }
+  .home .nav-wrap { padding-inline: .6rem; gap: .4rem; }
+}
 .app-first .hero { padding-bottom: 5rem; }
 .app-first .hero-inner { align-items: center; }
 .app-first .hero-copy { position: relative; z-index: 1; }

@@ -10,8 +10,7 @@
     status.textContent = message; retry.hidden = !canRetry;
   }
   function denied(code) {
-    locked(code === 403 ? "Join the waitlist with the same email you use to sign in, then try again."
-      : "Sign in with your waitlist email to see the contests.");
+    locked(code === 403 ? "Join the waitlist with the same email you use to sign in, then try again." : "");
   }
   async function check() {
     const run = ++revision;
@@ -45,7 +44,7 @@
       if (String.fromCharCode(...bytes.slice(0, 5)) !== "%PDF-") throw Error();
       const url = URL.createObjectURL(new Blob([bytes], {type: "application/pdf"}));
       const link = document.createElement("a");
-      link.href = url; link.download = "Covenchain-Comment-Challenge-Rules-Preview.pdf";
+      link.href = url; link.download = "Covenchain-Contest-Rules-Preview.pdf";
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       notice.textContent = "PDF downloaded. Open it from your downloads.";
@@ -54,6 +53,29 @@
     } finally { open.disabled = false; }
   }
   retry.addEventListener("click", check);
+  // A member may sign out in another tab. Recheck before revealing the content again.
+  let recheck = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !member.hidden) {
+      recheck = true;
+      ++revision;
+      locked("Checking your membership…");
+    } else if (!document.hidden && recheck) {
+      recheck = false;
+      check();
+    }
+  });
+  function signedOut() {
+    ++revision;
+    locked("");
+  }
+  addEventListener("storage", event => {
+    if (event.key === "cc_session_fallback" && !event.newValue) signedOut();
+  });
+  if ("BroadcastChannel" in window) {
+    const channel = new BroadcastChannel("cc_session");
+    channel.onmessage = event => { if (event.data === "signed-out") signedOut(); };
+  }
   addEventListener("pageshow", check);
   addEventListener("pagehide", () => { ++revision; member.hidden = true; member.replaceChildren(); gate.hidden = false; });
 })();
