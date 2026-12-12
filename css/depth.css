@@ -1,0 +1,142 @@
+/* Keep the lettering selectable and the rest of the page on the normal reading plane. */
+.depth-title {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  transform-origin: 32% 55%;
+  transform: perspective(1050px) rotateY(var(--yaw, -5deg)) rotateX(var(--pitch, 3deg));
+  text-shadow: .004em .01em #c1cee8, .01em .02em #909cc2,
+    .015em .03em #6f7bac, .02em .04em #4e5984, .025em .05em #333758,
+    .03em .06em #252748, .035em .07em #1d1d39, .06em .14em .10em #000c;
+}
+.depth-title .grad {
+  display: inline-block;
+  text-shadow: none;
+  filter: drop-shadow(1px 2px 0 #5344ae) drop-shadow(1px 2px 0 #282052);
+  background-image: linear-gradient(108deg,#5ffbff 1%,#16d1ff 21%,#829aff 43%,#b881ff 65%,#ff50ef 92%);
+  padding-right: .045em;
+}
+.page-hero .depth-title, .contest-hero .depth-title {
+  max-width: 20ch;
+}
+.home .app-hero .hero-inner {
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+.home .app-hero h1 {
+  margin-block: .24em .18em;
+  font-size: clamp(2.85rem,6.35vw,5.25rem);
+  font-weight: 740;
+  line-height: 1.015;
+  letter-spacing: -.045em;
+}
+.home .depth-title {
+  transform-origin: 24% 53%;
+  transform: perspective(1150px) rotateY(var(--yaw,-8deg)) rotateX(var(--pitch,4deg));
+}
+.home .depth-title .grad {
+  display: inline-block;
+  font-size: 1.09em;
+  padding-bottom: .055em;
+  -webkit-text-stroke: .008em #ffffff26;
+}
+.home .app-hero .hero-lead { margin-top: 1.15rem; }
+.home .app-hero .mark-stage {
+  position: relative;
+  padding: 0;
+  gap: 1rem;
+  isolation: isolate;
+}
+.app-hero .mark-stage::before {
+  width: 155%;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 35% 36%,#00dcff38,transparent 34%),
+    radial-gradient(ellipse at 68% 63%,#b631ff38,transparent 33%),
+    radial-gradient(circle,#5324ce28,transparent 64%);
+}
+.coin-relief {
+  position: relative;
+  width: min(90%,26rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: perspective(1080px) rotateY(var(--coin-yaw,-19deg)) rotateX(var(--coin-pitch,10deg)) rotateZ(-9deg);
+  background: conic-gradient(from 19deg,#1b2141,#9988d3 7%,#040720 19%,#cc60ff 32%,#682aa8 35%,#101029 43%,#9caaff 54%,#161435 62%,#1eb8ed 73%,#a9ffff 81%,#323964 87%,#1b2141);
+  box-shadow: inset 0 0 2px 1px #fff7, 1px 2px #13162d, 3px 4px #57609a, 5px 6px #151433,
+    7px 8px #484f88, 9px 10px #110e2a, 11px 12px #414177, 13px 14px #171535, 15px 16px #363367,
+    17px 18px #15102e, 22px 34px 46px #000b;
+}
+.coin-relief::before, .coin-relief::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.coin-relief::before {
+  inset: 1.1%;
+  background:
+    repeating-conic-gradient(#fff3 0deg .25deg, transparent .5deg 3deg),
+    linear-gradient(139deg,#244761,#0d0e24 30%,#25294f 55%,#160e2e 75%,#7227ac);
+  box-shadow: inset 0 0 0 2px #000a, inset 0 0 14px #0009;
+}
+.coin-relief::after {
+  inset: 5%;
+  background:
+    linear-gradient(128deg,transparent 18%,#91c2ff12 35%,transparent 42%,#d2dcff09 62%,transparent 68%),
+    repeating-radial-gradient(circle at 52% 45%,#b7ccff04 0 .55px,transparent .8px 3px),
+    radial-gradient(ellipse at 18% 16%,#12364c,transparent 54%),
+    radial-gradient(ellipse at 85% 85%,#44115e,transparent 54%),#080a19;
+  border: 1px solid #a7b6ff59;
+  box-shadow: 0 0 0 3px #08091dae, inset 0 0 0 4px #070b199c, inset 0 0 0 5px #85d4ff38, inset 0 0 45px #030514;
+}
+.home .app-hero .coin-relief svg {
+  width: 63%;
+  position: relative;
+  z-index: 1;
+  left: 4%;
+  animation: none;
+  filter: drop-shadow(1px 2px 0 #322485) drop-shadow(2px 4px 0 #170b45) drop-shadow(2px 7px 7px #000a);
+}
+.app-hero .hero-signature { margin-top: 1.6rem; }
+/* Keep planning notices and navigation aligned with the page title. */
+main > aside.wrap:has(+ .page-hero) { padding-inline: 1.25rem !important; }
+@media (min-width: 1024px) {
+  main > aside.wrap:has(+ .page-hero) { padding-inline: 2rem !important; }
+}
+@media (max-width: 520px) {
+  .nav-wrap:has(.acct-actions) { gap: .45rem; padding-inline: .7rem; }
+  .nav-wrap .acct-actions { gap: .3rem; }
+  .nav-wrap .acct-btn { padding: .42rem .48rem; font-size: .8rem; min-height: 40px; }
+  .nav-wrap .nav-toggle { flex-shrink: 0; }
+  .nav-wrap:has(.acct-actions) .brand-mark { width: 1.6rem; height: auto; }
+  .nav-wrap:has(.acct-actions) .brand { gap: .35rem; }
+  .nav-wrap:has(.acct-actions) .brand-name { font-size: 1.02rem; }
+}
+@media (max-width: 365px) {
+  .nav-wrap:has(.acct-actions) .brand-mark { display: none; }
+}
+@media (min-width: 760px) {
+  .home .app-hero .hero-inner { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 2.2vw; }
+}
+@media (max-width: 759px) {
+  .home .app-hero { padding-top: 2.25rem; }
+  .home .app-hero h1 { font-size: clamp(2.25rem,11.8vw,5rem); }
+  .home .app-hero .hero-inner { gap: 2rem; }
+  .home .app-hero .mark-stage { width: min(72vw,19rem); margin-inline: auto; }
+  .app-hero .hero-signature { margin-top: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-title, .home .depth-title { transform: none; }
+}
+@media (forced-colors: active), print {
+  .depth-title, .home .depth-title, .depth-title .grad, .coin-relief { text-shadow:none; filter: none; transform: none; }
+  .depth-title .grad { color: inherit; background: none; -webkit-text-stroke: 0; }
+  .coin-relief, .coin-relief::before, .coin-relief::after { box-shadow: none; background: none; }
+}
