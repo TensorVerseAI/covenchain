@@ -1,6 +1,6 @@
 /* App release landing. Reuses the site's fonts, palette, logo and waitlist. */
 .app-first .site-nav { gap: 1.8rem; }
-.home .contest-shortcut {
+.home .download-shortcut {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -15,18 +15,18 @@
   font: 600 .94rem var(--display);
   text-decoration: none;
 }
-.home .contest-shortcut svg { color: var(--cyan); }
-.home .contest-shortcut:is(:hover, :focus-visible) { border-color: var(--cyan); }
+.home .download-shortcut svg { color: var(--cyan); }
+.home .download-shortcut:is(:hover, :focus-visible) { border-color: var(--cyan); }
 @media (max-width: 430px) {
   .home .nav-wrap { gap: .55rem; padding-inline: .85rem; }
   .home .nav-wrap .brand { gap: .45rem; }
   .home .nav-wrap .brand-mark { width: 2rem; height: auto; }
   .home .nav-wrap .brand-name { font-size: 1.12rem; }
-  .home .contest-shortcut { font-size: .86rem; padding-inline: .75rem; gap: .35rem; }
+  .home .download-shortcut { font-size: .86rem; padding-inline: .75rem; gap: .35rem; }
   .home .nav-toggle { flex-shrink: 0; }
 }
 @media (max-width: 360px) {
-  .home .contest-shortcut svg { display: none; }
+  .home .download-shortcut svg { display: none; }
   .home .nav-wrap { padding-inline: .6rem; gap: .4rem; }
 }
 .app-first .hero { padding-bottom: 5rem; }
