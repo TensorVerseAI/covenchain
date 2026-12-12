@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tensorverse.covenchain",
+      "sha256_cert_fingerprints": [
+        "7F:BE:D9:1E:A6:B4:B8:69:92:AA:91:F1:DE:9E:8F:16:2E:0E:6C:8F:7F:62:45:FD:F3:51:BD:FC:CA:09:01:7A"
+      ]
+    }
+  }
+]
