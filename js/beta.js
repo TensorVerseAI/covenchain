@@ -15,11 +15,11 @@
   var pattern = /^[a-zA-Z0-9_-]{43}$/;
   // The public preview page can only read a member's existing grant.
   // Private invitation links continue to be handled exclusively at /beta/.
-  var preview37 = document.body.dataset.preview === "37";
-  var fragment = preview37 ? "" : location.hash.slice(1);
-  var updateOnly = preview37 || (!fragment && new URLSearchParams(location.search).get("update") === "1");
+  var previewPage = document.body.hasAttribute("data-preview");
+  var fragment = previewPage ? "" : location.hash.slice(1);
+  var updateOnly = previewPage || (!fragment && new URLSearchParams(location.search).get("update") === "1");
   var invite = fragment;
-  if (!preview37 && location.hash) history.replaceState(null, "", location.pathname);
+  if (!previewPage && location.hash) history.replaceState(null, "", location.pathname);
   try {
     if (fragment) sessionStorage.removeItem(storageKey);
     else if (!updateOnly) invite = sessionStorage.getItem(storageKey) || "";
@@ -29,7 +29,7 @@
     return;
   }
   window.addEventListener("hashchange", function () {
-    if (!preview37 && location.hash) location.reload();
+    if (!previewPage && location.hash) location.reload();
   });
 
   function resetActions() {
@@ -54,7 +54,8 @@
     var isBuild34 = data.version === "1.0.16" && data.build === 34;
     var isBuild35 = data.version === "1.0.17" && data.build === 35;
     var isBuild37 = data.version === "1.0.19" && data.build === 37;
-    var hasListingChoices = isBuild32 || isBuild33 || isBuild34 || isBuild35 || isBuild37;
+    var isBuild47 = data.version === "1.0.29" && data.build === 47;
+    var hasListingChoices = isBuild32 || isBuild33 || isBuild34 || isBuild35 || isBuild37 || isBuild47;
     var hasNativePromo = isBuild30 || isBuild31 || hasListingChoices;
     var hasOlderSwap = isBuild27 || isBuild28or29 || isBuild30;
     var hasDirectTestWallet = isBuild31 || hasListingChoices;
@@ -75,7 +76,7 @@
     $("swap-older").hidden = !hasOlderSwap;
     $("swap-build27").hidden = !isBuild27;
     $("swap-build31").hidden = !hasDirectTestWallet;
-    if (isBuild37) {
+    if (isBuild37 || isBuild47) {
       $("wallet").textContent = "Wallet → Swap test tokens uses Base Sepolia. Swap on Base and Buy USDC show current availability after sign-in.";
       $("swap-build31").textContent = "Choose Wallet → Connect test wallet, approve in your wallet, then open Swap test tokens.";
     }
@@ -83,7 +84,7 @@
 
   function showEmail(focus) {
     resetActions();
-    state.textContent = preview37 ? "Sign in with the email you used to claim your beta invitation." : "Sign in with your existing Covenchain account.";
+    state.textContent = previewPage ? "Sign in with the email you used to claim your beta invitation." : "Sign in with your existing Covenchain account.";
     codeInput.value = "";
     $("sent-to").textContent = "";
     emailForm.hidden = false;
@@ -122,7 +123,7 @@
       emailForm.hidden = true;
       $("sent-to").textContent = email;
       codeForm.hidden = false;
-      state.textContent = preview37
+      state.textContent = previewPage
         ? "Only accounts with a claimed invitation receive a code. It works once and lasts 15 minutes."
         : "Check your inbox for the code. It works once and lasts 15 minutes.";
       codeInput.focus();
@@ -172,13 +173,13 @@
   });
 
   function matchesPreview(data, requestDownload) {
-    if (data.build !== 37 || data.version !== "1.0.19") return false;
+    if (data.build !== 47 || data.version !== "1.0.29") return false;
     if (!requestDownload) return true;
-    if (data.sha256 !== "598a8484f4bf45123c4e2cdcbaba61523450d687fc433eff080b4f883b7daaec") return false;
+    if (data.sha256 !== "d1be5af2401a2fe8736ca3d6e4f18d25ccfdc6c2d69595ea2b0df6f0c59e8a21") return false;
     var url = new URL(data.url);
     return url.protocol === "https:" && !url.port && !url.username && !url.password
-      && /^covenchain-artifacts-\d{12}\.s3(\.us-east-1)?\.amazonaws\.com$/.test(url.hostname)
-      && url.pathname === "/beta/android/build-37/Covenchain-1.0.19-build37.apk";
+      && /^covenchain-artifacts-776648109894\.s3(\.us-east-1)?\.amazonaws\.com$/.test(url.hostname)
+      && url.pathname === "/beta/android/build-47/Covenchain-1.0.29-build47.apk";
   }
 
   var retryCheck = false;
@@ -189,7 +190,7 @@
       var result = updateOnly
         ? await A.call("/account/beta/update", { download: requestDownload === true })
         : await A.call("/account/beta/download", { invite: invite });
-      if (!preview37) describeRelease(result.data);
+      if (!previewPage) describeRelease(result.data);
       if (result.status === 401) {
         if (updateOnly || result.data.existingAccountOnly) {
           showEmail(false);
@@ -201,7 +202,7 @@
       }
       if (result.status === 403) {
         if (updateOnly) {
-          state.textContent = preview37 ? "This account has no active beta invitation. If you received a personal invite link, open it first." : "Sign in with the account that claimed your beta invitation to download an update.";
+          state.textContent = previewPage ? "This account has no active beta invitation. If you received a personal invite link, open it first." : "Sign in with the account that claimed your beta invitation to download an update.";
           switchEmail.hidden = false;
         } else if (result.data.existingAccountOnly) {
           state.textContent = "This invitation is unavailable for your signed-in account. If you already claimed it, use that email.";
@@ -212,13 +213,13 @@
         return;
       }
       if (!result.ok || ((!updateOnly || requestDownload) && !result.data.url)) throw new Error();
-      if (preview37 && !matchesPreview(result.data, requestDownload)) {
-        unavailable("Beta 37 is unavailable. No other build will download from this page.");
+      if ((previewPage || result.data.build === 47) && !matchesPreview(result.data, requestDownload)) {
+        unavailable("Beta 47 is unavailable. No other build will download from this page.");
         return;
       }
       return result.data;
     } catch (err) {
-      retryCheck = preview37 && !requestDownload;
+      retryCheck = previewPage && !requestDownload;
       state.textContent = connectionError;
       download.textContent = "Try again";
       download.hidden = false;
@@ -228,8 +229,8 @@
   async function checkAccess() {
     if (await getRelease()) {
       state.textContent = updateOnly ? "Your beta update is ready. Download it on the Android device where Covenchain is installed." : "Your invitation is active. Open this page on the Android device you want to test.";
-      if (preview37) state.textContent = "You have access. Open the downloaded APK on Android to install the preview.";
-      download.textContent = preview37 ? "Download Beta 37 for Android" : "Download for Android";
+      if (previewPage) state.textContent = "You have access. Open the downloaded APK on Android to install the preview.";
+      download.textContent = previewPage ? "Download Beta 47 for Android" : "Download for Android";
       download.hidden = false;
     }
   }
