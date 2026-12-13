@@ -189,6 +189,7 @@
   /* ---- arriving from an email link, or already signed in ---- */
   var q = new URLSearchParams(location.search);
   var returnPages = new Map([["contest","contest/"], ["beta","beta/"], ["coin","dashboard.html?create=coin"], ["kit","dashboard.html#creator-kit"], ["base-swap","base-swap/"], ["base-fund","base-swap/?action=fund"], ["membership","upgrade/"], ["assistants","assistants/"], ["identity","identity/"]]);
+  returnPages.set("analytics", "analytics-admin.html");
   var afterSignIn = returnPages.get(q.get("next")) || "dashboard.html";
   var qe = q.get("email"), qc = q.get("code"), qm = q.get("mode");
   try {

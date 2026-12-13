@@ -678,6 +678,13 @@
     $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "We’ll email you when an invited friend creates their first coin." : "";
     state.coins = me.data.coins || [];
     if (!demo && window.CCSocialLinks) window.CCSocialLinks.load(state.coins);
+    var analytics = $("contest-admin");
+    if (!demo && analytics && !analytics.dataset.checked) {
+      analytics.dataset.checked = "1";
+      A.call("/account/admin/analytics", {action:"status"}).then(function (r) {
+        analytics.hidden = !(r.ok && r.data && r.data.role === "analytics");
+      }).catch(function () { analytics.hidden = true; });
+    }
     renderKits(me.data.account);
     if (!demo && me.data.account.waitlistInviteUrl && $("invite-activity").hidden) {
       $("invite-activity").hidden = false;

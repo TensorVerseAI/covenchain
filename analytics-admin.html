@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self' data:; connect-src 'self' https://3pfm8rvr0i.execute-api.us-east-1.amazonaws.com; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <title>Contest analytics | Covenchain</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/analytics-admin.css?v=analytics59">
+  <script src="js/config.js" defer></script>
+  <script src="js/account-api.js" defer></script>
+  <script src="js/analytics-admin.js?v=analytics59" defer></script>
+</head>
+<body class="dash analytics-admin">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/mark.svg" alt="" width="43" height="32">
+        <span class="brand-name">Covenchain</span>
+      </a>
+      <a class="btn btn-ghost" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+  <main id="main" class="analytics-wrap">
+    <header class="analytics-title">
+      <h1>Contest analytics</h1>
+      <p>Check credited invite signups and first coin creations.</p>
+    </header>
+    <p id="access-status" role="status" aria-live="polite">Checking access…</p>
+    <div id="access-actions" class="analytics-actions" hidden>
+      <a id="admin-sign-in" class="btn btn-gold" href="login.html?mode=code&amp;next=analytics" hidden>Sign in</a>
+      <button id="admin-refresh" class="btn btn-ghost" type="button">Refresh access</button>
+    </div>
+    <div id="analytics-controls" hidden>
+      <section class="analytics-card" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Check a referral claim</h2>
+        <form id="report-form" method="post">
+          <div class="field">
+            <label for="member-selector">Covenchain handle or affiliate link</label>
+            <input id="member-selector" name="member" required maxlength="256" type="text" autocomplete="off" spellcheck="false" placeholder="@handle">
+          </div>
+          <div class="analytics-dates">
+            <div class="field">
+              <label for="report-start">From date (Arizona)</label>
+              <input id="report-start" name="from" type="date">
+            </div>
+            <div class="field">
+              <label for="report-end">Through date (Arizona)</label>
+              <input id="report-end" name="through" type="date">
+            </div>
+          </div>
+          <button id="report-submit" class="btn btn-gold" type="submit">Check referrals</button>
+        </form>
+        <p id="report-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="report-results" class="analytics-card" aria-labelledby="results-title" hidden>
+        <div class="analytics-report-header">
+          <div>
+            <h2 id="results-title" tabindex="-1">Referral report</h2>
+            <p id="report-period"></p>
+          </div>
+          <div class="analytics-actions">
+            <button id="download-report" class="btn btn-ghost" type="button">Download CSV</button>
+            <button id="print-report" class="btn btn-ghost" type="button">Print or save as PDF</button>
+          </div>
+        </div>
+        <dl id="referral-totals" class="analytics-metrics"></dl>
+        <p id="report-empty" hidden>No attributed signups in this period.</p>
+        <p id="report-truncation" hidden></p>
+        <div id="referral-evidence" class="analytics-table-wrap" tabindex="0" aria-label="Anonymous referral evidence" hidden>
+          <table>
+            <caption>Anonymous referral evidence</caption>
+            <thead><tr><th scope="col">Reference</th><th scope="col">Joined (Arizona)</th><th scope="col">First coin (Arizona)</th><th scope="col">Coin receipt</th><th scope="col">Creator credit</th></tr></thead>
+            <tbody id="evidence-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>
