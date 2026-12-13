@@ -566,6 +566,7 @@
     var choice = $("kit-choice").value;
     var coin = state.coins.find(function (entry) { return entry.id === choice; });
     var blocks = coin ? coin.sharingKit : state.sharingKit;
+    if (window.CCSocialLinks) window.CCSocialLinks.share(coin && hashtagOf(coin));
     var area = $("sharing-blocks");
     area.replaceChildren();
     $("kit-caption").textContent = coin ? "Use your hashtag when you post about " + coin.name + ". Paste the HTML into your website to invite readers."
@@ -597,6 +598,37 @@
     showKit();
     $("creator-kit").hidden = !account.waitlistInviteUrl;
   }
+  async function refreshInviteStats(manual) {
+    var activity = $("invite-activity"), button = $("invite-activity-refresh");
+    if (demo || activity.hidden || button.getAttribute("aria-disabled") === "true") return;
+    var counts = $("invite-counts"), status = $("invite-activity-status");
+    button.setAttribute("aria-disabled", "true");
+    status.textContent = "Loading invite activity…";
+    var response;
+    try { response = await A.call("/account/invite/stats", {}); }
+    catch (err) { response = null; }
+    finally { button.removeAttribute("aria-disabled"); }
+    if (activity.hidden) return;
+
+    var data = response && response.ok && response.data;
+    var values = data ? [data.joined, data.creators, data.last30Days] : [];
+    if (data && data.ok === true && values.every(function (value) { return Number.isSafeInteger(value) && value >= 0; })) {
+      ["invite-joined", "invite-creators", "invite-last-30-days"].forEach(function (id, index) {
+        $(id).textContent = values[index].toLocaleString();
+      });
+      counts.hidden = false;
+      status.textContent = data.joined === 0 ? "No one has joined through your link yet. Copy it above to invite someone."
+        : manual ? "Invite activity updated." : "";
+    } else if (response && (response.status === 401 || response.status === 403)) {
+      counts.hidden = true;
+      status.textContent = "Sign in again to see your invite activity.";
+    } else {
+      status.textContent = counts.hidden ? "Couldn’t load invite activity. Select Refresh to try again."
+        : "Couldn’t refresh invite activity. These are the last loaded counts.";
+    }
+  }
+  $("invite-activity-refresh").addEventListener("click", function () { refreshInviteStats(true); });
+
   $("kit-choice").addEventListener("change", showKit);
 
   function showInvite(url, canName) {
@@ -645,7 +677,12 @@
     showInvite(me.data.account.waitlistInviteUrl, me.data.account.canNameInvite === true);
     $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "We’ll email you when an invited friend creates their first coin." : "";
     state.coins = me.data.coins || [];
+    if (!demo && window.CCSocialLinks) window.CCSocialLinks.load(state.coins);
     renderKits(me.data.account);
+    if (!demo && me.data.account.waitlistInviteUrl && $("invite-activity").hidden) {
+      $("invite-activity").hidden = false;
+      refreshInviteStats(false);
+    }
     state.slots = me.data.slots || [];
     var offer = me.data.firstCoinOffer;
     state.firstCoinOffer = offer && offer.totalCents === 0 && offer.code ? offer : null;

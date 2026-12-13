@@ -16,6 +16,51 @@
   // The download page offers email-verified account creation without claiming private grants.
   // Private invitation links continue to be handled exclusively at /beta/.
   var previewPage = document.body.hasAttribute("data-preview");
+  // A referral is separate from beta access. Never enroll a visitor on page load or sign-in.
+  var referralBox = previewPage && $("referral");
+  var ref = "";
+  if (referralBox) {
+    var refs = new URLSearchParams(location.search).getAll("ref");
+    try {
+      if (refs.length) sessionStorage.removeItem("cc_waitlist_referral");
+      var source = refs.length ? (refs.length === 1 ? refs[0] : "") : sessionStorage.getItem("cc_waitlist_referral");
+      if (source && source.length <= 48 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(source)) {
+        ref = source;
+        sessionStorage.setItem("cc_waitlist_referral", ref);
+        $("updates").querySelector("a").href = "/?ref=" + encodeURIComponent(ref) + "#waitlist";
+      }
+    } catch (_) {}
+  }
+  function offerReferral(member) {
+    if (!referralBox || !ref || !member || !member.account || !member.account.email ||
+        !member.waitlistReservation || member.waitlistReservation.member !== false) return;
+    var address = member.account.email;
+    var btn = $("referral-join");
+    var message = $("referral-detail");
+    $("updates").hidden = true;
+    referralBox.hidden = false;
+    btn.onclick = async function () {
+      if (btn.disabled || !ref) return;
+      btn.disabled = true;
+      try {
+        var current = await A.signedIn();
+        if (!current.ok || current.data.account.email !== address) throw new Error();
+        var response = await fetch(window.COVENCHAIN_CONFIG.API + "/waitlist", {
+          method: "POST", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify({ email: address, name: "", ref: ref }),
+          signal: AbortSignal.timeout(25000)
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        message.textContent = "You're on the waitlist. Watch your email for launch updates.";
+        btn.hidden = true;
+        ref = "";
+        try { sessionStorage.removeItem("cc_waitlist_referral"); } catch (_) {}
+      } catch (_) {
+        message.textContent = "We couldn't confirm your waitlist signup. Your download is still available. Refresh to check before trying again.";
+      }
+    };
+  }
   var fragment = previewPage ? "" : location.hash.slice(1);
   var updateOnly = previewPage || (!fragment && new URLSearchParams(location.search).get("update") === "1");
   var invite = fragment;
@@ -166,6 +211,7 @@
       codeInput.value = "";
       $("sent-to").textContent = "";
       await checkAccess();
+      if (!download.hidden && !retryCheck) offerReferral(member.data);
     } catch (err) {
       state.textContent = connectionError;
     } finally {
@@ -247,4 +293,10 @@
     }
   });
   await checkAccess();
+  if (ref && !download.hidden && !retryCheck) {
+    try {
+      var currentMember = await A.signedIn();
+      if (currentMember.ok) offerReferral(currentMember.data);
+    } catch (_) { /* A missing invite must never block the verified app download. */ }
+  }
 })();

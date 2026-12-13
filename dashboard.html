@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk=' 'sha256-FdVs8rSEfJLyi1QwCZ25RDR6dk3TfZQqC22/259a390='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://swxjtkbp04.execute-api.us-east-1.amazonaws.com https://3pfm8rvr0i.execute-api.us-east-1.amazonaws.com https://covenchain-images-776648109894.s3.us-east-1.amazonaws.com https://covenchain-images-776648109894.s3.amazonaws.com; frame-src https://www.youtube-nocookie.com https://player.twitch.tv https://player.kick.com; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dashboard — Covenant | Your coins on Covenchain</title>
   <meta name="description" content="Your Covenchain dashboard: chain status, every coin on your account, coins on the market, YouTube video, live links, chat and posts.">
@@ -20,6 +22,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/account.css?v=20261210-contest-nav">
+  <link rel="stylesheet" href="css/social-links.css?v=49">
   <script>document.documentElement.classList.add("js");</script>
   <script>try{if(localStorage.getItem("cc_theme")==="light")document.documentElement.classList.add("pre-light");}catch(e){}</script>
 </head>
@@ -57,6 +60,13 @@
         <button class="btn btn-ghost" type="button" id="logout">Sign out</button>
       </div>
     </div>
+    <details class="panel social-links" id="connected-socials" hidden>
+      <summary>Connected socials</summary>
+      <p>Connect a profile and include the Covenchain @mention and your coin’s exact hashtag in your posts.</p>
+      <p>Checks look at up to 20 recent posts from the last seven days, starting when you connect.</p>
+      <p id="social-notice" role="status" aria-live="polite"></p>
+      <div id="social-providers" class="social-providers"></div>
+    </details>
     <section class="panel creator-kit" id="creator-kit" aria-labelledby="creator-kit-title" hidden>
       <div class="kit-heading">
         <h2 id="creator-kit-title">Your sharing kit</h2>
@@ -77,10 +87,24 @@
             </form>
           </details>
           <p id="invite-name-result" role="status" aria-live="polite"></p>
+          <section class="invite-activity" id="invite-activity" aria-labelledby="invite-activity-h" hidden>
+            <div class="invite-activity-heading">
+              <h4 id="invite-activity-h">Invite activity</h4>
+              <button class="btn btn-ghost" id="invite-activity-refresh" type="button" aria-label="Refresh invite activity">Refresh</button>
+            </div>
+            <p>Only you can see these counts for your personal link.</p>
+            <dl class="invite-counts" id="invite-counts" hidden>
+              <div><dt>Waitlist joins</dt><dd id="invite-joined"></dd></div>
+              <div><dt>Created a coin</dt><dd id="invite-creators"></dd></div>
+              <div><dt>Joins in last 30 days</dt><dd id="invite-last-30-days"></dd></div>
+            </dl>
+            <p id="invite-activity-status" role="status"></p>
+          </section>
         </section>
         <div class="kit-content">
           <div class="kit-chooser"><label for="kit-choice">Sharing materials for</label><select id="kit-choice"></select></div>
           <p id="kit-caption"></p>
+          <div id="social-sharing" hidden></div>
           <div id="sharing-blocks"></div>
         </div>
       </div>
@@ -190,6 +214,7 @@
   <script src="js/account.js?v=20261210-contest-nav"></script>
   <script src="js/account-api.js?v=logout2"></script>
   <script src="js/media-embed.js?v=20261208-kit"></script>
-  <script src="js/dashboard.js?v=20261210-saved-listing"></script>
+  <script src="js/social-links.js?v=49"></script>
+  <script src="js/dashboard.js?v=20261212-connected-socials"></script>
 </body>
 </html>

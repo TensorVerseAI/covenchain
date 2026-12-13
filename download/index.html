@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://3pfm8rvr0i.execute-api.us-east-1.amazonaws.com https://swxjtkbp04.execute-api.us-east-1.amazonaws.com; base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="theme-color" content="#030307">
   <meta name="description" content="Create a free account or sign in to download Covenchain Beta 48 for Android. Preview only. The app has not launched.">
   <title>Covenchain · Android Beta 48 preview</title>
@@ -12,11 +13,11 @@
   <link rel="stylesheet" href="/css/buttery.css">
   <link rel="stylesheet" href="/css/account.css?v=20261210-contest-nav">
   <link rel="stylesheet" href="/css/depth.css?v=41">
-  <link rel="stylesheet" href="/css/download.css?v=preview48">
+  <link rel="stylesheet" href="/css/download.css?v=preview48-invites">
   <script defer src="/js/depth.js?v=41"></script>
   <script defer src="/js/config.js"></script>
   <script defer src="/js/account-api.js"></script>
-  <script defer src="/js/beta.js?v=preview48"></script>
+  <script defer src="/js/beta.js?v=preview48-invites"></script>
 </head>
 <body data-preview="48">
   <header class="download-header">
@@ -53,7 +54,11 @@
         <a id="beta-help" href="/#support" hidden>Contact support</a>
         <noscript>Enable JavaScript to check beta access.</noscript>
       </div>
-      <p class="invite">No invite needed. Use the same email in the app.<br><a href="/#waitlist">Get launch updates</a></p>
+      <p class="invite" id="beta-updates">No invite needed. Use the same email in the app.<br><a href="/#waitlist">Get launch updates</a></p>
+      <div id="beta-referral" hidden>
+        <p id="beta-referral-detail" role="status">Want launch emails? Join the waitlist with your signed-in email. Your inviter gets credit and a notification when you create your first coin.</p>
+        <button class="btn btn-ghost" type="button" id="beta-referral-join">Join through my invite</button>
+      </div>
     </section>
     <div class="art" aria-hidden="true"><span class="coin-relief"><img src="/img/mark.svg" alt=""></span></div>
   </main>

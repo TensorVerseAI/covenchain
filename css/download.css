@@ -43,6 +43,9 @@ body {
 .btn-gold { width: 100%; }
 .btn-ghost { font-size: .875rem; padding: .55rem .9rem; }
 .page-hero .invite { margin-top: 1.2rem; line-height: 1.65; }
+#beta-referral { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+#beta-referral-detail { margin: 0 0 .75rem; font-size: .925rem; color: #c5c8da; line-height: 1.5; }
+#beta-referral-join { min-height: 44px; max-width: 100%; white-space: normal; }
 .art {
   display: grid;
   place-items: center;
