@@ -56,7 +56,7 @@
       cell.append(num,element("small","",label)); remaining.append(cell); return num;
     });
     const refresh = button("Refresh","cc-score-link");
-    const note = element("p","cc-score-note","Each verified action earns 1 point. Conversations and referrals can earn more. Scores are provisional.");
+    const note = element("p","cc-score-note","X posts and replies earn 2 points. Telegram chat, likes and reposts earn 1 each. Scores are provisional.");
     const personal = element("div","cc-score-personal");
     const state = element("p","cc-score-message");
     state.setAttribute("role","status");
@@ -263,7 +263,7 @@
       if (String.fromCharCode(...bytes.slice(0, 5)) !== "%PDF-") throw Error();
       const url = URL.createObjectURL(new Blob([bytes], {type: "application/pdf"}));
       const link = document.createElement("a");
-      link.href = url; link.download = "Covenchain-Contest-Rules-v10.pdf";
+      link.href = url; link.download = "Covenchain-Contest-Rules-v11.pdf";
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       notice.textContent = "PDF downloaded. Open it from your downloads.";
