@@ -56,7 +56,7 @@
       cell.append(num,element("small","",label)); remaining.append(cell); return num;
     });
     const refresh = button("Refresh","cc-score-link");
-    const note = element("p","cc-score-note","X posts and replies earn 2 points. Telegram chat, likes and reposts earn 1 each. Scores are provisional.");
+    const note = element("p","cc-score-note","X posts and replies earn 2 points. Telegram chat, likes and reposts earn 1 each. Leaderboard categories have no point caps. Scores are provisional.");
     const personal = element("div","cc-score-personal");
     const state = element("p","cc-score-message");
     state.setAttribute("role","status");
@@ -135,13 +135,9 @@
       identity.append(window.CCIdentity.icon(item.avatar),name);
       summary.append(rank,identity,element("strong","cc-score-total",String(item.points)));
       const details = element("div","cc-score-breakdown");
-      for(const [k,label,max] of [["reach","Reach",40],["quality","Thoughtful replies",35],["conversation","Back-and-forth",25],["bonus","Bonus",10]]) {
+      for(const [k,label] of [["reach","Reach"],["quality","Thoughtful replies"],["conversation","Back-and-forth"],["bonus","Bonus"]]) {
         const pair=element("div");
-        pair.append(element("span","",label),element("strong","",(validNumber(item[k])?item[k]:"\u2013")+" / "+max));
-        const meter=element("progress");
-        meter.max=max; meter.value=validNumber(item[k])?item[k]:0;
-        meter.setAttribute("aria-label",label);
-        pair.append(meter);
+        pair.append(element("span","",label),element("strong","",validNumber(item[k])?String(item[k]):"\u2013"));
         details.append(pair);
       }
       const counts = element("dl","cc-score-counts");
