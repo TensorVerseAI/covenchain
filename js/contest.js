@@ -26,18 +26,8 @@
     return data && !data.unavailable && ["upcoming","open","closed"].includes(data.state) &&
       ["start","end","now"].every(k => Number.isFinite(Date.parse(data[k]))) &&
       typeof data.me?.label === "string" && typeof data.me.joined === "boolean" &&
-      Array.isArray(data.me.links) && Array.isArray(data.rows) && data.rows.every(r =>
+      Array.isArray(data.rows) && data.rows.every(r =>
         typeof r?.label === "string" && validNumber(r.rank) && validNumber(r.points));
-  }
-  function proofLink(value) {
-    try {
-      const link = new URL(value);
-      if (link.protocol !== "https:" || link.username || link.password || link.port) return "";
-      const x = /^(?:(?:www|mobile)\.)?(?:x|twitter)\.com$/.test(link.hostname) &&
-        /^\/[a-z0-9_]{1,15}\/status\/[0-9]+\/?$/i.test(link.pathname);
-      const tg = link.hostname === "t.me" && /^\/CovenChainxyz\/[0-9]+\/?$/i.test(link.pathname);
-      return x || tg ? link.origin + link.pathname : "";
-    } catch { return ""; }
   }
   function mountBoard(initial, run) {
     const anchor = member.querySelector(".contest-prizes");
@@ -66,7 +56,7 @@
       cell.append(num,element("small","",label)); remaining.append(cell); return num;
     });
     const refresh = button("Refresh","cc-score-link");
-    const note = element("p","cc-score-note","Scores are provisional. We review submitted links before counting them. This page does not issue payouts.");
+    const note = element("p","cc-score-note","Scores are provisional. We update points after reviewing activity.");
     const personal = element("div","cc-score-personal");
     const state = element("p","cc-score-message");
     state.setAttribute("role","status");
@@ -104,10 +94,10 @@
           throw Error();
         }
         if (!validBoard(result.data.board)) throw Error();
-        if (silent && (document.hidden || panel.contains(document.activeElement) || personal.querySelector("#cc-score-url")?.value)) return;
-        render(result.data.board, !!payload);
+        if (silent && (document.hidden || panel.contains(document.activeElement))) return;
+        render(result.data.board);
         if (silent) return;
-        message(({join:"You joined the contest.",leave:"You left the contest.",evidence:"Link sent for review.",handle:"Handle saved."})[payload?.action] || "Checked for new scores.");
+        message(({handle:"Handle saved."})[payload?.action] || "Checked for new scores.");
       } catch {
         if (active() && !silent) message(payload ? "We couldn\u2019t confirm the change. Refresh before trying again." :
           "We couldn\u2019t refresh the scores. Try again shortly.",true);
@@ -116,19 +106,19 @@
     refresh.addEventListener("click",()=>update());
     const poll=setInterval(()=>{
       if (active() && !busy && !document.hidden && !panel.contains(document.activeElement)
-          && !personal.querySelector("#cc-score-url")?.value && !personal.querySelector(".arena-edit[open]")) update(undefined,true);
+          && !personal.querySelector(".arena-edit[open]")) update(undefined,true);
     }, 5*60*1000);
     function memberTools() {
       const {me} = board;
       const score = board.rows.find(r=>r.mine===true);
       const card = element("div","cc-score-id");
       const info = element("div");
-      info.append(element("small","","Your display name"),element("strong","",me.label));
+      info.append(element("small","","Your handle"),element("strong","",me.label));
       card.append(info);
       if (score && me.joined) card.append(element("strong","cc-score-value","#"+score.rank+" \u00b7 "+score.points+" pts"));
       if (!score) card.append(element("strong","cc-score-value","0 pts"));
       const edit=element("details","arena-edit");
-      edit.append(element("summary","",me.handle?"Edit handle":"Choose handle"));
+      edit.append(element("summary","","Change"));
       const formName=element("form"), input=element("input");
       input.placeholder="e.g. moon_rider";
       input.autocomplete="off"; input.spellcheck=false; input.maxLength=21;
@@ -139,56 +129,6 @@
       formName.onsubmit=e=>{ e.preventDefault(); update({action:"handle",handle:input.value.trim()}); };
       edit.append(formName);
       personal.replaceChildren(card,edit);
-      if (!me.joined) {
-        if (board.state==="open") {
-          const join = button("Join contest","cc-score-primary");
-          join.addEventListener("click",()=>update({action:"join"}));
-          personal.append(element("p","","Join to compete under your handle. Other members can see your points and activity counts. We show your chosen handle, first name or a short email prefix. Your full email stays private."),join);
-        } else personal.append(element("p","",board.state==="upcoming" ? "Come back when entries open to join." : "Entries have closed."));
-        return;
-      }
-      if (board.state==="open") {
-        const form = element("form");
-        const label = element("label","","Submit a public reply");
-        const field = element("input");
-        field.type = "url"; field.id = "cc-score-url"; field.required = true; field.autocomplete = "off";
-        field.placeholder = "Paste a link";
-        field.maxLength = 500;
-        field.setAttribute("aria-describedby","cc-score-help");
-        label.htmlFor = field.id;
-        const hint = element("p","","Paste one link to an X reply or a public message in CovenChainxyz on Telegram.");
-        hint.id = "cc-score-help";
-        const send = button("Submit link","cc-score-primary");
-        send.type = "submit";
-        const line = element("div","cc-score-submit");
-        line.append(field,send);
-        form.append(label,hint,line);
-        form.addEventListener("submit",e=>{
-          e.preventDefault();
-          const url = proofLink(field.value.trim());
-          if (!url) { field.focus(); return message("Use a public X reply link or a t.me/CovenChainxyz message link.",true); }
-          update({action:"evidence",url});
-        });
-        personal.append(form);
-      }
-      const footer = element("div","cc-score-actions");
-      const links = me.links.filter(x=>typeof x==="string").map(proofLink).filter(Boolean);
-      if (links.length) {
-        const pending = element("details");
-        pending.append(element("summary","","Your submitted links ("+links.length+")"));
-        for (const url of links) {
-          const a = element("a","",url);
-          a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
-          pending.append(a);
-        }
-        footer.append(pending);
-      }
-      const leave = button("Leave contest","cc-score-link");
-      leave.addEventListener("click",()=>{
-        if (window.confirm("Leave this contest and remove your name from the leaderboard?")) update({action:"leave"});
-      });
-      footer.append(leave);
-      personal.append(footer);
     }
     function scoreRow(item, opened) {
       const row = element("details","cc-score-row");
@@ -198,7 +138,6 @@
       const rank = element("span","cc-score-rank",item.waiting?"–":String(item.rank));
       if (item.rank>0 && item.rank<=3) rank.classList.add("is-podium");
       const name = element("strong","cc-score-name",item.label);
-      if(item.waiting) name.append(element("small","","Unranked"));
       if(item.mine===true) name.append(element("small","","You"));
       summary.append(rank,name,element("strong","cc-score-total",String(item.points)));
       const details = element("div","cc-score-breakdown");
@@ -217,7 +156,7 @@
         stat.append(element("dt","",label),element("dd","",validNumber(item[k])?String(item[k]):"\u2013"));
         counts.append(stat);
       }
-      if(item.waiting) row.append(summary,element("p","cc-score-note","Signed-in member. Only members who join the contest are ranked."));
+      if(item.waiting) row.append(summary,element("p","cc-score-note","No points recorded yet."));
       else row.append(summary,details,counts);
       return row;
     }
@@ -236,21 +175,18 @@
       const opened=new Set([...rows.querySelectorAll("details[open] .cc-score-name")].map(n=>n.firstChild?.textContent));
       const waitingMembers=(board.members||[]).map(label=>({label,points:0,rank:0,waiting:true}));
       const list=[...board.rows,...waitingMembers].filter(row=>row.label.toLowerCase().includes(query));
-      count.textContent=board.rows.length+" "+(board.rows.length===1?"entrant":"entrants");
-      if(waitingMembers.length) count.textContent+=" · "+waitingMembers.length+" unranked";
+      count.textContent=(board.rows.length+waitingMembers.length)+" "+(board.rows.length+waitingMembers.length===1?"member":"members");
       search.hidden=board.rows.length===0 && !waitingMembers.length && !query;
       labels.hidden=!list.length;
       more.hidden=shown>=list.length;
       rows.replaceChildren(...list.slice(0,shown).map(row=>scoreRow(row,opened)));
-      if (!list.length) rows.append(element("p","cc-score-empty",query ? "No matching handle." :
+      if (!list.length) rows.append(element("p","cc-score-empty",query ? "No matching member." :
         board.state==="upcoming" ? "Rankings will appear after the contest starts." : "No scores have been posted yet."));
     }
     more.addEventListener("click",()=>{shown+=10;listing();});
     search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();shown=10;listing();});
-    function render(data, reset=false){
+    function render(data){
       clearInterval(timer);
-      const draft=personal.querySelector("#cc-score-url")?.value;
-      const same=board?.me?.label===data?.me?.label;
       if(!validBoard(data)) {
         phase.textContent="Unavailable";
         schedule.textContent="Scores are unavailable right now. You can still read the contest rules below.";
@@ -259,12 +195,11 @@
       }
       board=data;
       personal.hidden=standings.hidden=note.hidden=false;
-      phase.textContent=({upcoming:"Upcoming",open:"Entries open",closed:"Closed"})[data.state];
+      phase.textContent=({upcoming:"Upcoming",open:"In progress",closed:"Closed"})[data.state];
       schedule.textContent="Starts "+fmt(data.start)+" \u00b7 Ends "+fmt(Date.parse(data.end)-60000)+" Central";
       const published=Date.parse(data.asOf);
       when.textContent=Number.isFinite(published) ? "Last updated "+fmt(data.asOf)+" CT" : "Awaiting the first score update";
       memberTools();
-      if (!reset && same && draft && personal.querySelector("#cc-score-url")) personal.querySelector("#cc-score-url").value=draft;
       listing();
       values.forEach(node=>node.textContent="00");
       if(data.state==="closed") return;
