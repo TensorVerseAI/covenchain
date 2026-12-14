@@ -45,7 +45,13 @@
     const panel = element("section", "cc-score");
     panel.id = "leaderboard";
     panel.setAttribute("aria-labelledby","cc-score-heading");
-    anchor.before(panel);
+    anchor.after(panel);
+    const rules=member.querySelector("#contest-rules");
+    member.querySelector("#read-rules")?.addEventListener("click",e=>{
+      if(!rules)return;
+      e.preventDefault(); rules.open=true; rules.scrollIntoView({block:"start"});
+      rules.querySelector("summary")?.focus({preventScroll:true});
+    });
     const top = element("header","cc-score-head");
     const heading = element("h2", "", "Leaderboard");
     heading.id = "cc-score-heading";
@@ -53,7 +59,12 @@
     const schedule = element("p","cc-score-schedule");
     const snapshot = element("div","cc-score-clock");
     const when = element("span");
-    const remaining = element("strong");
+    const remaining = member.querySelector("#arena-timer") || element("strong");
+    const values=["Days","Hours","Min","Sec"].map(label=>{
+      const cell=element("div","arena-digit");
+      const num=element("strong","","00");
+      cell.append(num,element("small","",label)); remaining.append(cell); return num;
+    });
     const refresh = button("Refresh","cc-score-link");
     const note = element("p","cc-score-note","Scores are provisional. We review submitted links before counting them. This page does not issue payouts.");
     const personal = element("div","cc-score-personal");
@@ -61,8 +72,8 @@
     state.setAttribute("role","status");
     const standings = element("div","cc-score-standings");
     top.append(heading,phase);
-    snapshot.append(when,remaining,refresh);
-    panel.append(top,schedule,snapshot,personal,state,standings,note);
+    snapshot.append(when,refresh);
+    panel.append(top,personal,state,standings,snapshot,note);
     let board, timer, busy = false, shown = 10, query = "", waiting = false, sequence = 0;
     const active = () => revision === run && panel.isConnected;
     closeBoard = () => { clearInterval(timer); clearInterval(poll); };
@@ -93,10 +104,10 @@
           throw Error();
         }
         if (!validBoard(result.data.board)) throw Error();
-        if (silent && (document.hidden || panel.contains(document.activeElement) || personal.querySelector("input")?.value)) return;
+        if (silent && (document.hidden || panel.contains(document.activeElement) || personal.querySelector("#cc-score-url")?.value)) return;
         render(result.data.board, !!payload);
         if (silent) return;
-        message(({join:"You joined the contest.",leave:"You left the contest.",evidence:"Link sent for review."})[payload?.action] || "Checked for new scores.");
+        message(({join:"You joined the contest.",leave:"You left the contest.",evidence:"Link sent for review.",handle:"Handle saved."})[payload?.action] || "Checked for new scores.");
       } catch {
         if (active() && !silent) message(payload ? "We couldn\u2019t confirm the change. Refresh before trying again." :
           "We couldn\u2019t refresh the scores. Try again shortly.",true);
@@ -105,22 +116,34 @@
     refresh.addEventListener("click",()=>update());
     const poll=setInterval(()=>{
       if (active() && !busy && !document.hidden && !panel.contains(document.activeElement)
-          && !personal.querySelector("input")?.value) update(undefined,true);
+          && !personal.querySelector("#cc-score-url")?.value && !personal.querySelector(".arena-edit[open]")) update(undefined,true);
     }, 5*60*1000);
     function memberTools() {
       const {me} = board;
       const score = board.rows.find(r=>r.mine===true);
       const card = element("div","cc-score-id");
       const info = element("div");
-      info.append(element("small","",me.joined ? "Your entry" : "Your contest name"),element("strong","",me.label));
+      info.append(element("small","","Your handle"),element("strong","",me.label));
       card.append(info);
       if (score && me.joined) card.append(element("strong","cc-score-value","#"+score.rank+" \u00b7 "+score.points+" pts"));
-      personal.replaceChildren(card);
+      if (!score) card.append(element("strong","cc-score-value","0 pts"));
+      const edit=element("details","arena-edit");
+      edit.append(element("summary","",me.handle?"Edit handle":"Choose handle"));
+      const formName=element("form"), input=element("input");
+      input.placeholder="e.g. moon_rider";
+      input.autocomplete="off"; input.spellcheck=false; input.maxLength=21;
+      input.setAttribute("aria-label","Covenchain handle"); input.value=me.handle||"";
+      const save=button("Save handle","cc-score-primary"); save.type="submit";
+      const inline=element("div","cc-score-submit"); inline.append(input,save);
+      formName.append(element("p","","3–20 letters, numbers or underscores. Start with a letter. Never use your email or legal name. Clear to restore your alias."),inline);
+      formName.onsubmit=e=>{ e.preventDefault(); update({action:"handle",handle:input.value.trim()}); };
+      edit.append(formName);
+      personal.replaceChildren(card,edit);
       if (!me.joined) {
         if (board.state==="open") {
           const join = button("Join contest","cc-score-primary");
           join.addEventListener("click",()=>update({action:"join"}));
-          personal.append(element("p","","Only after you join will other members see this contest name, your rank, your scores and counts on the board. Your invite name may be used as your contest name."),join);
+          personal.append(element("p","","Join to compete under your handle. Other members can see your points and activity counts. Your email and invite name stay private."),join);
         } else personal.append(element("p","",board.state==="upcoming" ? "Come back when entries open to join." : "Entries have closed."));
         return;
       }
@@ -172,9 +195,10 @@
       row.open=opened.has(item.label);
       row.classList.toggle("is-mine", item.mine===true);
       const summary = element("summary");
-      const rank = element("span","cc-score-rank",String(item.rank));
+      const rank = element("span","cc-score-rank",item.waiting?"–":String(item.rank));
       if (item.rank>0 && item.rank<=3) rank.classList.add("is-podium");
       const name = element("strong","cc-score-name",item.label);
+      if(item.waiting) name.append(element("small","","Unranked"));
       if(item.mine===true) name.append(element("small","","You"));
       summary.append(rank,name,element("strong","cc-score-total",String(item.points)));
       const details = element("div","cc-score-breakdown");
@@ -193,11 +217,12 @@
         stat.append(element("dt","",label),element("dd","",validNumber(item[k])?String(item[k]):"\u2013"));
         counts.append(stat);
       }
-      row.append(summary,details,counts);
+      if(item.waiting) row.append(summary,element("p","cc-score-note","Automatically assigned member alias. Only members who join the contest are ranked."));
+      else row.append(summary,details,counts);
       return row;
     }
     const search=element("input");
-    search.type="search"; search.placeholder="Find a contest name";
+    search.type="search"; search.placeholder="Find a handle";
     search.setAttribute("aria-label",search.placeholder);
     const rows=element("div");
     const more=button("Show more","cc-score-link");
@@ -209,20 +234,22 @@
     standings.append(intro,labels,rows,more);
     function listing(){
       const opened=new Set([...rows.querySelectorAll("details[open] .cc-score-name")].map(n=>n.firstChild?.textContent));
-      const list=board.rows.filter(row=>row.label.toLowerCase().includes(query));
+      const waitingMembers=(board.members||[]).map(label=>({label,points:0,rank:0,waiting:true}));
+      const list=[...board.rows,...waitingMembers].filter(row=>row.label.toLowerCase().includes(query));
       count.textContent=board.rows.length+" "+(board.rows.length===1?"entrant":"entrants");
-      search.hidden=board.rows.length===0 && !query;
+      if(waitingMembers.length) count.textContent+=" · "+waitingMembers.length+" unranked";
+      search.hidden=board.rows.length===0 && !waitingMembers.length && !query;
       labels.hidden=!list.length;
       more.hidden=shown>=list.length;
       rows.replaceChildren(...list.slice(0,shown).map(row=>scoreRow(row,opened)));
-      if (!list.length) rows.append(element("p","cc-score-empty",query ? "No matching contest name." :
+      if (!list.length) rows.append(element("p","cc-score-empty",query ? "No matching handle." :
         board.state==="upcoming" ? "Rankings will appear after the contest starts." : "No scores have been posted yet."));
     }
     more.addEventListener("click",()=>{shown+=10;listing();});
     search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();shown=10;listing();});
     function render(data, reset=false){
       clearInterval(timer);
-      const draft=personal.querySelector("input")?.value;
+      const draft=personal.querySelector("#cc-score-url")?.value;
       const same=board?.me?.label===data?.me?.label;
       if(!validBoard(data)) {
         phase.textContent="Unavailable";
@@ -237,9 +264,9 @@
       const published=Date.parse(data.asOf);
       when.textContent=Number.isFinite(published) ? "Last updated "+fmt(data.asOf)+" CT" : "Awaiting the first score update";
       memberTools();
-      if (!reset && same && draft && personal.querySelector("input")) personal.querySelector("input").value=draft;
+      if (!reset && same && draft && personal.querySelector("#cc-score-url")) personal.querySelector("#cc-score-url").value=draft;
       listing();
-      remaining.textContent="";
+      values.forEach(node=>node.textContent="00");
       if(data.state==="closed") return;
       const delta=Date.parse(data.end)-Date.parse(data.now);
       const untilStart=Date.parse(data.start)-Date.parse(data.now);
@@ -250,7 +277,9 @@
         const seconds=Math.max(0,Math.ceil((delta-elapsed)/1000));
         const days=Math.floor(seconds/86400);
         const time=[Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(v=>String(v).padStart(2,"0")).join(":");
-        remaining.textContent=seconds ? "Ends in "+(days?days+"d ":"")+time : "Contest ended";
+        [String(days).padStart(2,"0"),...time.split(":")].forEach((v,i)=>{
+          if (values[i].textContent!==v) values[i].textContent=v;
+        });
         if ((!seconds || (data.state==="upcoming" && elapsed>=untilStart)) && !waiting && !busy && delta>0) {
           waiting=true;
           if (!seconds) clearInterval(timer);
