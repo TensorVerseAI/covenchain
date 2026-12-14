@@ -56,7 +56,7 @@
       cell.append(num,element("small","",label)); remaining.append(cell); return num;
     });
     const refresh = button("Refresh","cc-score-link");
-    const note = element("p","cc-score-note","Scores are provisional. We update points after reviewing activity.");
+    const note = element("p","cc-score-note","Each verified action earns 1 point. Conversations and referrals can earn more. Scores are provisional.");
     const personal = element("div","cc-score-personal");
     const state = element("p","cc-score-message");
     state.setAttribute("role","status");
@@ -145,7 +145,7 @@
         details.append(pair);
       }
       const counts = element("dl","cc-score-counts");
-      for(const [k,label] of [["joins","Joins"],["firstCoins","First coins"],["posts","Posts"],["x","Verified X"],["telegram","Verified Telegram"]]) {
+      for(const [k,label] of [["actions","Activity points"],["joins","Joins"],["firstCoins","First coins"],["posts","Posts"],["x","Verified X"],["telegram","Verified Telegram"]]) {
         const stat=element("div");
         stat.append(element("dt","",label),element("dd","",validNumber(item[k])?String(item[k]):"\u2013"));
         counts.append(stat);
@@ -263,7 +263,7 @@
       if (String.fromCharCode(...bytes.slice(0, 5)) !== "%PDF-") throw Error();
       const url = URL.createObjectURL(new Blob([bytes], {type: "application/pdf"}));
       const link = document.createElement("a");
-      link.href = url; link.download = "Covenchain-Contest-Rules-v9.pdf";
+      link.href = url; link.download = "Covenchain-Contest-Rules-v10.pdf";
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       notice.textContent = "PDF downloaded. Open it from your downloads.";
