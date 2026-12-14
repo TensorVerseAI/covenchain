@@ -123,7 +123,7 @@
       const score = board.rows.find(r=>r.mine===true);
       const card = element("div","cc-score-id");
       const info = element("div");
-      info.append(element("small","","Your handle"),element("strong","",me.label));
+      info.append(element("small","","Your display name"),element("strong","",me.label));
       card.append(info);
       if (score && me.joined) card.append(element("strong","cc-score-value","#"+score.rank+" \u00b7 "+score.points+" pts"));
       if (!score) card.append(element("strong","cc-score-value","0 pts"));
@@ -135,7 +135,7 @@
       input.setAttribute("aria-label","Covenchain handle"); input.value=me.handle||"";
       const save=button("Save handle","cc-score-primary"); save.type="submit";
       const inline=element("div","cc-score-submit"); inline.append(input,save);
-      formName.append(element("p","","3–20 letters, numbers or underscores. Start with a letter. Never use your email or legal name. Clear to restore your alias."),inline);
+      formName.append(element("p","","3–20 letters, numbers or underscores. Start with a letter. Never use your email or legal name. Clear to restore your first name or shortened email prefix."),inline);
       formName.onsubmit=e=>{ e.preventDefault(); update({action:"handle",handle:input.value.trim()}); };
       edit.append(formName);
       personal.replaceChildren(card,edit);
@@ -143,7 +143,7 @@
         if (board.state==="open") {
           const join = button("Join contest","cc-score-primary");
           join.addEventListener("click",()=>update({action:"join"}));
-          personal.append(element("p","","Join to compete under your handle. Other members can see your points and activity counts. Your email and invite name stay private."),join);
+          personal.append(element("p","","Join to compete under your handle. Other members can see your points and activity counts. We show your chosen handle, first name or a short email prefix. Your full email stays private."),join);
         } else personal.append(element("p","",board.state==="upcoming" ? "Come back when entries open to join." : "Entries have closed."));
         return;
       }
@@ -217,12 +217,12 @@
         stat.append(element("dt","",label),element("dd","",validNumber(item[k])?String(item[k]):"\u2013"));
         counts.append(stat);
       }
-      if(item.waiting) row.append(summary,element("p","cc-score-note","Automatically assigned member alias. Only members who join the contest are ranked."));
+      if(item.waiting) row.append(summary,element("p","cc-score-note","Signed-in member. Only members who join the contest are ranked."));
       else row.append(summary,details,counts);
       return row;
     }
     const search=element("input");
-    search.type="search"; search.placeholder="Find a handle";
+    search.type="search"; search.placeholder="Find a member";
     search.setAttribute("aria-label",search.placeholder);
     const rows=element("div");
     const more=button("Show more","cc-score-link");
