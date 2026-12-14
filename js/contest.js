@@ -56,7 +56,7 @@
       cell.append(num,element("small","",label)); remaining.append(cell); return num;
     });
     const refresh = button("Refresh","cc-score-link");
-    const note = element("p","cc-score-note","X posts and replies earn 2 points. Telegram chat, likes and reposts earn 1 each. Leaderboard categories have no point caps. Scores are provisional.");
+    const note = element("p","cc-score-note","X posts and replies earn 2 points. Telegram chat, likes and reposts earn 1 each. No point limits. Moon Bots are welcome. Scores are provisional.");
     const personal = element("div","cc-score-personal");
     const state = element("p","cc-score-message");
     state.setAttribute("role","status");
@@ -133,7 +133,9 @@
       if(item.mine===true) name.append(element("small","","You"));
       const identity=element("span","cc-ranked-id");
       identity.append(window.CCIdentity.icon(item.avatar),name);
-      summary.append(rank,identity,element("strong","cc-score-total",String(item.points)));
+      const total=element("strong","cc-score-total",String(item.points));
+      if(total.textContent.length>5) total.dataset.wide="";
+      summary.append(rank,identity,total);
       const details = element("div","cc-score-breakdown");
       for(const [k,label] of [["reach","Reach"],["quality","Thoughtful replies"],["conversation","Back-and-forth"],["bonus","Bonus"]]) {
         const pair=element("div");
@@ -259,7 +261,7 @@
       if (String.fromCharCode(...bytes.slice(0, 5)) !== "%PDF-") throw Error();
       const url = URL.createObjectURL(new Blob([bytes], {type: "application/pdf"}));
       const link = document.createElement("a");
-      link.href = url; link.download = "Covenchain-Contest-Rules-v11.pdf";
+      link.href = url; link.download = "Covenchain-Contest-Rules-v12.pdf";
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       notice.textContent = "PDF downloaded. Open it from your downloads.";
