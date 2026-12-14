@@ -239,4 +239,10 @@ button.contest-card-action::after{content:"";position:absolute;inset:0;border-ra
 .arena .cc-score-id>div{flex:1 1 11rem;min-width:0}
 .arena .cc-score-value{white-space:nowrap}
 .arena .arena-title h1 .grad{background:linear-gradient(135deg,#0fffff,#fc82ff);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px #5b428a)}
-@media(max-width:730px){.arena-title h1{margin-top:1.8rem}.arena-pot strong{letter-spacing:-.055em}.arena .cc-score-id{flex-basis:100%}}
+#contest-member .arena-pot strong{letter-spacing:-.04em}
+#contest-member .arena-digit strong{letter-spacing:-.03em}
+@media(max-width:730px){
+  #contest-member .arena-title h1{margin-top:2.15rem}
+  .arena .cc-score-id{flex-basis:100%}
+  #contest-member .arena .contest-prizes li strong{letter-spacing:-.028em}
+}
