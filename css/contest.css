@@ -246,3 +246,47 @@ button.contest-card-action::after{content:"";position:absolute;inset:0;border-ra
   .arena .cc-score-id{flex-basis:100%}
   #contest-member .arena .contest-prizes li strong{letter-spacing:-.028em}
 }
+
+.arena .cc-score-id{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.arena .cc-score-id>.cc-id-strip{flex:1 1 14rem}
+.arena .cc-ranked-id{display:flex;gap:clamp(8px,1.3vw,17px);align-items:center;min-width:0;--face:clamp(38px,5.1vw,56px)}
+.arena .cc-score-name,.arena .cc-id-name strong{min-width:0;overflow-wrap:anywhere}
+.arena .cc-score-name{line-height:1.21}
+.arena .cc-score-row.is-mine .cc-face{box-shadow:0 0 0 2px #06dadf}
+.arena .cc-score-message:empty{display:none}
+.arena .cc-score-standings{margin-top:10px}
+@media(max-width:510px){
+  .arena .cc-score-id{position:relative;gap:0}
+  .arena .cc-score-id .cc-id-name{padding-bottom:21px}
+  .arena .cc-score-id .cc-score-value{position:absolute;bottom:0;left:70px;font-size:.8rem;color:#63faff}
+  .arena .cc-score-id:has(.cc-id-hidden) .cc-id-name{padding-bottom:0}
+  .arena .cc-score-row>summary,.arena .cc-score-labels{grid-template-columns:2.15rem minmax(0,1fr) auto .58rem;column-gap:7px;padding-inline:11px}
+  .arena .cc-score-name{font-size:1.04rem}
+  .arena .cc-score-total{font-size:1.63rem}
+  .arena .cc-score-rank{font-size:1.23rem}
+}
+@media(max-width:340px){
+  .arena .cc-score-id .cc-score-value{left:57px}
+  .arena .cc-ranked-id{--face:32px;gap:7px}
+  .arena .cc-score-id .cc-id-strip{flex-basis:100%}
+}
+
+@media(max-width:510px){
+  .arena .cc-score-id .cc-id-name small{font-size:.65rem;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+  .arena .cc-score-id .cc-id-strip{gap:9px}
+  .arena .cc-id-change{padding-inline:12px}
+  .arena .cc-score-id .cc-score-value{left:65px}
+}
+@media(max-width:340px){
+  .arena .cc-score-id .cc-score-value{left:57px}
+  .arena .cc-id-change{padding-inline:8px}
+  .arena .cc-score-id .cc-id-name small{font-size:.58rem}
+}
+
+@media(max-width:510px){
+  .arena .cc-score-labels>span:first-child{white-space:nowrap;font-size:.63rem;letter-spacing:.02em}
+}
+@media(max-width:360px){
+  .arena .cc-score-personal{margin-inline:8px;padding-inline:9px}
+  .arena .cc-score-id .cc-id-name strong{font-size:.95rem}
+}

@@ -76,70 +76,64 @@
       refresh.disabled = value;
       personal.querySelectorAll("button,input").forEach(el => { el.disabled = value; });
     }
-    async function update(payload,silent=false) {
-      if (busy || !active()) return;
-      const request = ++sequence;
-      if (!silent) {
-        toggleBusy(true);
-        message(payload ? "Saving\u2026" : "Checking the latest scores\u2026");
-      }
+    const editing=()=>!!document.querySelector("dialog.cc-identity[open]");
+    async function update(silent=false) {
+      if (busy || !active() || editing()) return;
+      const request=++sequence;
+      if (!silent) {toggleBusy(true); message("Checking scores…");}
       try {
-        const result = await account.call("/account/contest",payload);
-        if (!active() || request !== sequence) return;
-        if (result.status === 401 || result.status === 403) { ++revision; return denied(result.status); }
-        if (!result.ok || (payload ? result.data?.ok !== true : result.data?.member !== true)) {
-          if (payload && typeof result.data?.error === "string" && [400,409,429].includes(result.status)) {
-            return message(result.data.error.slice(0,180),true);
-          }
-          throw Error();
-        }
-        if (!validBoard(result.data.board)) throw Error();
-        if (silent && (document.hidden || panel.contains(document.activeElement))) return;
+        const result=await account.call("/account/contest");
+        if (!active() || request!==sequence) return;
+        if (result.status===401 || result.status===403) { ++revision; return denied(result.status); }
+        if (!result.ok || !result.data?.member || !validBoard(result.data.board)) throw Error();
+        if (editing() || (silent && (document.hidden || panel.contains(document.activeElement)))) return;
         render(result.data.board);
-        if (silent) return;
-        message(({handle:"Handle saved."})[payload?.action] || "Checked for new scores.");
+        if (!silent) message("Scores refreshed.");
       } catch {
-        if (active() && !silent) message(payload ? "We couldn\u2019t confirm the change. Refresh before trying again." :
-          "We couldn\u2019t refresh the scores. Try again shortly.",true);
-      } finally { if (active() && !silent) toggleBusy(false); }
+        if (active() && !silent) message("Couldn’t refresh scores. Please try again.",true);
+      } finally {if(active() && !silent)toggleBusy(false);}
     }
     refresh.addEventListener("click",()=>update());
     const poll=setInterval(()=>{
-      if (active() && !busy && !document.hidden && !panel.contains(document.activeElement)
-          && !personal.querySelector(".arena-edit[open]")) update(undefined,true);
-    }, 5*60*1000);
+      if (!document.hidden && !panel.contains(document.activeElement)) update(true);
+    }, 60000);
     function memberTools() {
-      const {me} = board;
-      const score = board.rows.find(r=>r.mine===true);
-      const card = element("div","cc-score-id");
-      const info = element("div");
-      info.append(element("small","","Your handle"),element("strong","",me.label));
-      card.append(info);
-      if (score && me.joined) card.append(element("strong","cc-score-value","#"+score.rank+" \u00b7 "+score.points+" pts"));
-      if (!score) card.append(element("strong","cc-score-value","0 pts"));
-      const edit=element("details","arena-edit");
-      edit.append(element("summary","","Change"));
-      const formName=element("form"), input=element("input");
-      input.placeholder="e.g. moon_rider";
-      input.autocomplete="off"; input.spellcheck=false; input.maxLength=21;
-      input.setAttribute("aria-label","Covenchain handle"); input.value=me.handle||"";
-      const save=button("Save handle","cc-score-primary"); save.type="submit";
-      const inline=element("div","cc-score-submit"); inline.append(input,save);
-      formName.append(element("p","","3–20 letters, numbers or underscores. Start with a letter. Never use your email or legal name. Clear to restore your first name or shortened email prefix."),inline);
-      formName.onsubmit=e=>{ e.preventDefault(); update({action:"handle",handle:input.value.trim()}); };
-      edit.append(formName);
-      personal.replaceChildren(card,edit);
+      const {me}=board;
+      const score=board.rows.find(r=>r.mine===true);
+      const card=element("div","cc-score-id");
+      const identity=element("div");
+      window.CCIdentity.mount(identity,me,next=>{
+        if(!active())return;
+        Object.assign(me,next);
+        const mine=board.rows.find(r=>r.mine===true);
+        if(mine)Object.assign(mine,{label:next.label,avatar:next.avatar});
+        if(board.myIndex>=0 && board.memberCoins){
+          board.members[board.myIndex]=next.label;
+          board.memberCoins[board.myIndex]=next.avatar;
+        }
+        memberTools();
+        listing();
+        personal.querySelector(".cc-id-change")?.focus({preventScroll:true});
+        message("Profile saved.");
+        update();
+      });
+      card.append(identity);
+      if(me.visible!==false)card.append(element("strong","cc-score-value",score?"#"+score.rank+" · "+score.points+" pts":"0 pts"));
+      personal.replaceChildren(card);
     }
     function scoreRow(item, opened) {
       const row = element("details","cc-score-row");
-      row.open=opened.has(item.label);
+      row.dataset.index=item.index;
+      row.open=opened.has(item.index);
       row.classList.toggle("is-mine", item.mine===true);
       const summary = element("summary");
       const rank = element("span","cc-score-rank",item.waiting?"–":String(item.rank));
       if (item.rank>0 && item.rank<=3) rank.classList.add("is-podium");
       const name = element("strong","cc-score-name",item.label);
       if(item.mine===true) name.append(element("small","","You"));
-      summary.append(rank,name,element("strong","cc-score-total",String(item.points)));
+      const identity=element("span","cc-ranked-id");
+      identity.append(window.CCIdentity.icon(item.avatar),name);
+      summary.append(rank,identity,element("strong","cc-score-total",String(item.points)));
       const details = element("div","cc-score-breakdown");
       for(const [k,label,max] of [["reach","Reach",40],["quality","Thoughtful replies",35],["conversation","Back-and-forth",25],["bonus","Bonus",10]]) {
         const pair=element("div");
@@ -172,9 +166,9 @@
     for(const label of ["Rank","Member","Points"]) labels.append(element("span","",label));
     standings.append(intro,labels,rows,more);
     function listing(){
-      const opened=new Set([...rows.querySelectorAll("details[open] .cc-score-name")].map(n=>n.firstChild?.textContent));
-      const waitingMembers=(board.members||[]).map(label=>({label,points:0,rank:0,waiting:true}));
-      const list=[...board.rows,...waitingMembers].filter(row=>row.label.toLowerCase().includes(query));
+      const opened=new Set([...rows.querySelectorAll("details[open]")].map(n=>n.dataset.index));
+      const waitingMembers=(board.members||[]).map((label,i)=>({label,avatar:board.memberCoins?.[i],mine:i===board.myIndex,points:0,rank:0,waiting:true}));
+      const list=[...board.rows,...waitingMembers].map((r,i)=>({...r,index:String(i)})).filter(row=>row.label.toLowerCase().includes(query));
       count.textContent=(board.rows.length+waitingMembers.length)+" "+(board.rows.length+waitingMembers.length===1?"member":"members");
       search.hidden=board.rows.length===0 && !waitingMembers.length && !query;
       labels.hidden=!list.length;
@@ -228,12 +222,13 @@
   }
 
   function locked(message, canRetry = false) {
+    window.CCIdentity?.close();
     closeBoard(); closeBoard=()=>{};
     member.hidden = true; member.replaceChildren(); gate.hidden = false;
     status.textContent = message; retry.hidden = !canRetry;
   }
   function denied(code) {
-    locked(code === 403 ? "Join the waitlist with the same email you use to sign in, then try again." : "");
+    locked(code === 403 ? "Sign in with an active Covenchain member account to view the scoreboard." : "");
   }
   async function check() {
     const run = ++revision;

@@ -673,7 +673,27 @@
     }
     state.email = me.data.account.email;
     state.taxMode = me.data.rules && me.data.rules.webCoinCreation && me.data.rules.webCoinCreation.taxMode;
-    $("who").textContent = "Signed in as " + state.email;
+    function showIdentity(profile) {
+      var host = $("member-profile");
+      if (!host || !window.CCIdentity || !profile) return;
+      host.hidden = false;
+      $("who").textContent = "Signed in";
+      window.CCIdentity.mount(host, profile, showIdentity);
+    }
+    $("who").textContent = "Signed in";
+    showIdentity(me.data.account.profile);
+    if (!demo) {
+      async function refreshIdentity() {
+        if (document.hidden || document.querySelector("dialog.cc-identity[open]")) return;
+        try {
+          var latest = await A.call("/account/me");
+          if (latest.ok && latest.data.account.email === state.email) showIdentity(latest.data.account.profile);
+          else if (latest.status === 401 || latest.status === 403 || latest.ok) location.reload();
+        } catch (_) { /* Keep the current screen usable when offline. */ }
+      }
+      document.addEventListener("visibilitychange", refreshIdentity);
+      window.addEventListener("pageshow",function(event){ if(event.persisted)refreshIdentity(); });
+    }
     showInvite(me.data.account.waitlistInviteUrl, me.data.account.canNameInvite === true);
     $("invite-notice-copy").textContent = me.data.waitlistReservation && me.data.waitlistReservation.member ? "We’ll email you when an invited friend creates their first coin." : "";
     state.coins = me.data.coins || [];
