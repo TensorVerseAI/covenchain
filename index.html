@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="css/app-landing.css?v=download47">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/depth.css?v=41">
+  <link rel="stylesheet" href="css/hero-video.css">
+  <script defer src="js/hero-video.js"></script>
   <script defer src="js/depth.js?v=41"></script>
 </head>
 <body class="home app-first">
@@ -53,7 +55,22 @@
           <p class="pill reveal"><span class="pill-dot" aria-hidden="true"></span>For your phone and PC</p>
           <h1 class="reveal"><span class="depth-title">Your community.<br><span class="grad">Your coins.</span></span></h1>
           <p class="hero-lead reveal">A place for creators, the coins they make, and the people who follow them. Covenchain is being built as an app you install on your phone or computer.</p>
-          <div class="cta-row reveal"><a class="btn btn-gold" href="#waitlist">Join the waitlist <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="login.html?mode=code&amp;next=coin">Create my coin</a></div>
+          <figure class="hero-video">
+            <div class="hero-video-frame">
+              <video width="1280" height="720" controls playsinline preload="none"
+                     poster="media/covenchain-muse-v2.jpg" src="media/covenchain-muse-v2.mp4"
+                     aria-label="Covenchain product preview" aria-describedby="preview-note">
+                <track kind="captions" label="English" srclang="en" src="media/covenchain-muse-v2.vtt">
+                <a href="media/covenchain-muse-v2.mp4">Watch the Covenchain preview</a>
+              </video>
+              <button type="button" hidden aria-label="Play the Covenchain preview, 1 minute 13 seconds" aria-describedby="preview-note">
+                <span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 4.8a1.6 1.6 0 0 1 2.4-1.4l12 7.2a1.6 1.6 0 0 1 0 2.8l-12 7.2A1.6 1.6 0 0 1 6 19.2Z"/></svg>1:13</span>
+              </button>
+            </div>
+            <figcaption id="preview-note"><strong>Preview</strong> · Donations, investing and verifier payouts aren’t live yet.</figcaption>
+            <a class="hero-video-fallback" hidden href="media/covenchain-muse-v2.mp4">Open the video directly</a>
+          </figure>
+          <div class="cta-row"><a class="btn btn-gold" href="#waitlist">Join the waitlist <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="login.html?mode=code&amp;next=coin">Create my coin</a></div>
           <p class="waitlist-detail">One free prelaunch coin listing per account with the CovenChain offer. Sign in to claim it.</p>
           <p class="release-note reveal">Have an Android phone? <a href="/download/">Get the Android Beta 48 preview</a>.</p>
         </div>
