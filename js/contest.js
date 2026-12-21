@@ -283,7 +283,7 @@
       heading.id="cw-heading";
       const head=element("header","cw-head");
       head.append(heading,element("span","","DEC 20, 2026"));
-      results.append(head);
+      results.append(head,element("p","cw-congrats","Congratulations to our first contest winners! Thank you to everyone who took part."));
       function group(title,first,last) {
         const label=element("h3","cw-label",title);
         const list=element("ol","cw-list");
