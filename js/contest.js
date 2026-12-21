@@ -162,6 +162,7 @@
           board.members[board.myIndex]=next.label;
           board.memberCoins[board.myIndex]=next.avatar;
         }
+        showAwards(board);
         memberTools();
         listing();
         personal.querySelector(".cc-id-change")?.focus({preventScroll:true});
@@ -258,7 +259,59 @@
     }
     more.addEventListener("click",()=>{shown+=10;listing();});
     search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();shown=10;listing();});
+    const results = element("section","cw");
+    results.id="contest-winners";
+    results.setAttribute("aria-labelledby","cw-heading");
+    results.hidden=true;
+    anchor.before(results);
+    const arena=anchor.closest(".arena");
+    const initialNote=note.textContent;
+    function showAwards(data) {
+      // The server can return a subset after an opt-out. Never promote a different row.
+      const approved=[8344,8235,7980,7694,6534,86,80];
+      const awards=[100,75,50,25,5,5,5];
+      const final=validBoard(data) && data.state==="closed" &&
+        data.end==="2026-12-21T06:00:00Z" && data.asOf==="2026-12-21T06:15:46Z" &&
+        approved.every((points,i)=>data.rows[i]?.rank===i+1 && data.rows[i].points===points &&
+          data.rows[i].label.trim() && data.rows[i+1]?.rank!==i+1);
+      results.replaceChildren();
+      results.hidden=!final;
+      arena?.classList.toggle("cw-final",!!final);
+      note.textContent=initialNote;
+      if (!final) return;
+      const heading=element("h2","","Contest winners");
+      heading.id="cw-heading";
+      const head=element("header","cw-head");
+      head.append(heading,element("span","","DEC 20, 2026"));
+      results.append(head);
+      function group(title,first,last) {
+        const label=element("h3","cw-label",title);
+        const list=element("ol","cw-list");
+        list.start=first+1;
+        for(let i=first;i<last;i++) {
+          const row=data.rows[i];
+          const card=element("li","cw-row cw-place-"+row.rank);
+          const place=element("span","cw-medal",String(row.rank));
+          place.setAttribute("aria-label","Place "+row.rank);
+          const details=element("div","cw-detail");
+          const name=element("bdi","cw-name",row.label);
+          const score=element("span","cw-points");
+          score.append(element("span","cw-score",String(row.points))," pts");
+          details.append(name,score);
+          card.append(place,window.CCIdentity.icon(row.avatar),details,element("strong","cw-award","$"+awards[i]));
+          list.append(card);
+        }
+        results.append(label,list);
+      }
+      group("Main prizes",0,4);
+      group("Additional awards",4,7);
+      const link=element("a","cw-link","View full leaderboard ↓");
+      link.href="#leaderboard";
+      results.append(link);
+      note.textContent="Final standings through December 20 at 11:59 PM Central. Expand a row to see how the points add up.";
+    }
     function render(data){
+      showAwards(data);
       clearInterval(timer);
       if(!validBoard(data)) {
         phase.textContent="Unavailable";
@@ -271,7 +324,7 @@
       phase.textContent=({upcoming:"Upcoming",open:"In progress",closed:"Closed"})[data.state];
       schedule.textContent="Starts "+fmt(data.start)+" \u00b7 Ends "+fmt(Date.parse(data.end)-60000)+" Central";
       const published=Date.parse(data.asOf);
-      when.textContent=Number.isFinite(published) ? "Scores through "+fmt(data.asOf)+" CT" : "Awaiting the first score update";
+      when.textContent=!results.hidden ? "Final scores · Dec 20, 2026" : Number.isFinite(published) ? "Scores through "+fmt(data.asOf)+" CT" : "Awaiting the first score update";
       when.title=Number.isFinite(published) ? "Refresh checks for a newer published score. New activity is reviewed separately." : "";
       memberTools();
       listing();
