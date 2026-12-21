@@ -4,11 +4,10 @@
 window.COVENCHAIN_CONFIG = {
   API: "https://swxjtkbp04.execute-api.us-east-1.amazonaws.com",
   ACCOUNT_API: "https://3pfm8rvr0i.execute-api.us-east-1.amazonaws.com",
-  // Public download links stay empty until an actual release is approved.
+  // Google Play carries the Android beta. Keep pending storefronts empty.
   APP_LINKS: {
-    // TODO(Johnny): swap in the store links when the app store builds are live.
     windows: "",
     ios: "",
-    android: ""
+    android: "https://play.google.com/store/apps/details?id=com.tensorverse.covenchain"
   }
 };
