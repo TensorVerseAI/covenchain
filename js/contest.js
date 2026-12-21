@@ -63,7 +63,20 @@
     const standings = element("div","cc-score-standings");
     top.append(heading,phase);
     snapshot.append(when,refresh);
-    panel.append(top,personal,state,standings,snapshot,note);
+    const referral=element("details","cc-ref-disclosure");
+    const summary=element("summary");
+    const label=element("strong");
+    summary.append(element("span","","Your contest referrals"),label);
+    const area=element("div");
+    const privateCounts=element("div");
+    privateCounts.setAttribute("role","status");
+    const support=element("a","","Report a scoring issue");
+    support.href="mailto:hello@covenchain.xyz?subject=Contest%20score%20review";
+    const help=element("p");
+    help.append(support," · Include your handle and the time shown above. Never send a sign-in code.");
+    area.append(privateCounts,help);
+    referral.append(summary,area);
+    panel.append(top,snapshot,personal,referral,state,standings,note,schedule);
     let board, timer, busy = false, shown = 10, query = "", waiting = false, sequence = 0;
     const active = () => revision === run && panel.isConnected;
     closeBoard = () => { clearInterval(timer); clearInterval(poll); };
@@ -77,8 +90,10 @@
       personal.querySelectorAll("button,input").forEach(el => { el.disabled = value; });
     }
     const editing=()=>!!document.querySelector("dialog.cc-identity[open]");
+    let polling=false, failedCheck=false;
     async function update(silent=false) {
-      if (busy || !active() || editing()) return;
+      if (busy || !active() || editing() || (silent && polling)) return;
+      if (silent) polling=true;
       const request=++sequence;
       if (!silent) {toggleBusy(true); message("Checking scores…");}
       try {
@@ -86,17 +101,53 @@
         if (!active() || request!==sequence) return;
         if (result.status===401 || result.status===403) { ++revision; return denied(result.status); }
         if (!result.ok || !result.data?.member || !validBoard(result.data.board)) throw Error();
-        if (editing() || (silent && (document.hidden || panel.contains(document.activeElement)))) return;
-        render(result.data.board);
-        if (!silent) message("Scores refreshed.");
+        if (editing() || (silent && document.hidden)) return;
+        const next=result.data.board;
+        const last=Date.parse(board?.asOf);
+        const stamp=Date.parse(next.asOf);
+        if (Number.isFinite(last) && (!Number.isFinite(stamp) || stamp < last)) throw Error();
+        const changed=!Number.isFinite(last) || stamp!==last;
+        const focused=personal.contains(document.activeElement) ? document.activeElement : null;
+        render(next);
+        if(referral.open && (changed || !silent)) showComparison();
+        if (focused) personal.querySelector(focused.matches(".cc-id-avatar")?".cc-id-avatar":".cc-id-change")?.focus({preventScroll:true});
+        if (!silent || changed) message(changed?"New scores loaded.":"Up to date with the latest publication. New activity is reviewed separately.");
+        else if (failedCheck) message("");
+        failedCheck=false;
       } catch {
-        if (active() && !silent) message("Couldn’t refresh scores. Please try again.",true);
-      } finally {if(active() && !silent)toggleBusy(false);}
+        if (active() && request===sequence && !failedCheck) {
+          failedCheck=true;
+          message("Couldn’t check for updates. Showing the last available scores. Try Refresh.",true);
+        } else if (active() && request===sequence && !silent) {
+          message("Couldn’t check for updates. Try Refresh again later.",true);
+        }
+      } finally {
+        if (silent) polling=false;
+        else if (active()) toggleBusy(false);
+      }
     }
     refresh.addEventListener("click",()=>update());
     const poll=setInterval(()=>{
-      if (!document.hidden && !panel.contains(document.activeElement)) update(true);
+      if (!document.hidden) update(true);
     }, 60000);
+    let lookup=0;
+    async function showComparison() {
+      const request=++lookup;
+      if(!active() || !referral.open || referral.hidden || !board) return;
+      const own=board.rows.find(r=>r.mine);
+      const snapshot={asOf:board.asOf,joins:own?.joins??0,firstCoins:own?.firstCoins??0};
+      if(!privateCounts.childElementCount) privateCounts.textContent="Checking your lifetime totals…";
+      try {
+        const result=await account.call("/account/invite/stats",{});
+        if(!active() || request!==lookup || !referral.open) return;
+        if([401,403].includes(result.status)){ ++revision; return denied(result.status); }
+        if(!result.ok)throw Error();
+        window.CCReferrals.draw(privateCounts,result.data,snapshot);
+      } catch {
+        if(request===lookup && active()) privateCounts.textContent="Couldn’t load your comparison. Close and reopen this section to retry.";
+      }
+    }
+    referral.addEventListener("toggle",showComparison);
     function memberTools() {
       const {me}=board;
       const score=board.rows.find(r=>r.mine===true);
@@ -120,11 +171,17 @@
       card.append(identity);
       if(me.visible!==false)card.append(element("strong","cc-score-value",score?"#"+score.rank+" · "+score.points+" pts":"0 pts"));
       personal.replaceChildren(card);
+      referral.hidden=me.visible===false || !me.joined;
+      label.textContent=!board.asOf ? "Waiting for scores" :
+        (score?.joins??0)+" joins · "+(score?.firstCoins??0)+" first coins";
+      if(referral.hidden) { ++lookup; privateCounts.replaceChildren(); referral.open=false; }
     }
+    // No private IDs in the DOM. Only preserve an open row across refresh if
+    // the public label and badge are unambiguous in both rosters.
     function scoreRow(item, opened) {
       const row = element("details","cc-score-row");
-      row.dataset.index=item.index;
-      row.open=opened.has(item.index);
+      if (item.key) row.dataset.entry=item.key;
+      row.open=!!item.key && opened.has(item.key);
       row.classList.toggle("is-mine", item.mine===true);
       const summary = element("summary");
       const rank = element("span","cc-score-rank",item.waiting?"–":String(item.rank));
@@ -137,19 +194,28 @@
       if(total.textContent.length>5) total.dataset.wide="";
       summary.append(rank,identity,total);
       const details = element("div","cc-score-breakdown");
-      for(const [k,label] of [["reach","Reach"],["quality","Thoughtful replies"],["conversation","Back-and-forth"],["bonus","Bonus"]]) {
+      for(const [k,label] of [["reach","Reach"],["quality","Thoughtful replies"],["conversation","Back-and-forth"],["bonus","Bonus"],["actions","Activity"],["points","Total points"]]) {
         const pair=element("div");
         pair.append(element("span","",label),element("strong","",validNumber(item[k])?String(item[k]):"\u2013"));
+        if(k==="points") pair.classList.add("cc-component-total");
         details.append(pair);
       }
       const counts = element("dl","cc-score-counts");
-      for(const [k,label] of [["actions","Activity points"],["joins","Joins"],["firstCoins","First coins"],["posts","Posts"],["x","Verified X"],["telegram","Verified Telegram"]]) {
+      for(const [k,label] of [["joins","Joins"],["firstCoins","First coins"],["posts","Posts"],["x","Verified X"],["telegram","Verified Telegram"]]) {
         const stat=element("div");
         stat.append(element("dt","",label),element("dd","",validNumber(item[k])?String(item[k]):"\u2013"));
         counts.append(stat);
       }
       if(item.waiting) row.append(summary,element("p","cc-score-note","No points recorded yet."));
-      else row.append(summary,details,counts);
+      else {
+        const explain=element("p","cc-row-explain");
+        const joins=item.joins, coins=item.firstCoins;
+        if(validNumber(joins) && validNumber(coins) && (joins || coins)){
+          explain.append(element("strong","", "Referral points included")," · "+
+            joins+" × 40 for reach + "+coins+" × 1 for first coins. Both the join and first coin must fall within the contest for the bonus.");
+        } else explain.textContent="Contest activity is already included in the points above.";
+        row.append(summary,details,counts,explain);
+      }
       return row;
     }
     const search=element("input");
@@ -164,14 +230,29 @@
     for(const label of ["Rank","Member","Points"]) labels.append(element("span","",label));
     standings.append(intro,labels,rows,more);
     function listing(){
-      const opened=new Set([...rows.querySelectorAll("details[open]")].map(n=>n.dataset.index));
+      const opened=new Set([...rows.querySelectorAll("details[open]")].map(n=>n.dataset.entry));
+      const current=rows.contains(document.activeElement)?document.activeElement.closest("details"):null;
       const waitingMembers=(board.members||[]).map((label,i)=>({label,avatar:board.memberCoins?.[i],mine:i===board.myIndex,points:0,rank:0,waiting:true}));
-      const list=[...board.rows,...waitingMembers].map((r,i)=>({...r,index:String(i)})).filter(row=>row.label.toLowerCase().includes(query));
+      const roster=[...board.rows,...waitingMembers];
+      const keys=new Map();
+      const byPublicInfo=r=>JSON.stringify([r.label,r.avatar,!!r.mine]);
+      for (const r of roster) {
+        const k=byPublicInfo(r);
+        keys.set(k,(keys.get(k)||0)+1);
+      }
+      const list=roster.filter(row=>row.label.toLowerCase().includes(query));
       count.textContent=(board.rows.length+waitingMembers.length)+" "+(board.rows.length+waitingMembers.length===1?"member":"members");
       search.hidden=board.rows.length===0 && !waitingMembers.length && !query;
       labels.hidden=!list.length;
       more.hidden=shown>=list.length;
-      rows.replaceChildren(...list.slice(0,shown).map(row=>scoreRow(row,opened)));
+      rows.replaceChildren(...list.slice(0,shown).map(row=>{
+        const k=byPublicInfo(row);
+        return scoreRow({...row,key:keys.get(k)===1?k:null},opened);
+      }));
+      if (current) {
+        const match=[...rows.children].find(n=>n.dataset.entry && n.dataset.entry===current.dataset.entry);
+        (match?.querySelector("summary") || search).focus({preventScroll:true});
+      }
       if (!list.length) rows.append(element("p","cc-score-empty",query ? "No matching member." :
         board.state==="upcoming" ? "Rankings will appear after the contest starts." : "No scores have been posted yet."));
     }
@@ -182,7 +263,7 @@
       if(!validBoard(data)) {
         phase.textContent="Unavailable";
         schedule.textContent="Scores are unavailable right now. You can still read the contest rules below.";
-        personal.hidden=standings.hidden=note.hidden=true;
+        personal.hidden=referral.hidden=standings.hidden=note.hidden=true;
         return;
       }
       board=data;
@@ -190,7 +271,8 @@
       phase.textContent=({upcoming:"Upcoming",open:"In progress",closed:"Closed"})[data.state];
       schedule.textContent="Starts "+fmt(data.start)+" \u00b7 Ends "+fmt(Date.parse(data.end)-60000)+" Central";
       const published=Date.parse(data.asOf);
-      when.textContent=Number.isFinite(published) ? "Last updated "+fmt(data.asOf)+" CT" : "Awaiting the first score update";
+      when.textContent=Number.isFinite(published) ? "Scores through "+fmt(data.asOf)+" CT" : "Awaiting the first score update";
+      when.title=Number.isFinite(published) ? "Refresh checks for a newer published score. New activity is reviewed separately." : "";
       memberTools();
       listing();
       values.forEach(node=>node.textContent="00");

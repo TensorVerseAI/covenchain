@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/css/member-identity.css?v=73">
   <script>document.documentElement.classList.add("js");</script>
   <script>try{if(localStorage.getItem("cc_theme")==="light")document.documentElement.classList.add("pre-light");}catch(e){}</script>
+<link rel="stylesheet" href="/css/referrals.css?v=98">
 </head>
 <body class="dash">
   <a class="skip" href="#main">Skip to content</a>
@@ -95,10 +96,11 @@
               <h4 id="invite-activity-h">Invite activity</h4>
               <button class="btn btn-ghost" id="invite-activity-refresh" type="button" aria-label="Refresh invite activity">Refresh</button>
             </div>
-            <p>Only you can see these counts for your personal link.</p>
+            <p>Your lifetime totals are private. Members can see your contest credits.</p>
+            <div id="invite-comparison" hidden></div>
             <dl class="invite-counts" id="invite-counts" hidden>
-              <div><dt>Waitlist joins</dt><dd id="invite-joined"></dd></div>
-              <div><dt>Created a coin</dt><dd id="invite-creators"></dd></div>
+              <div><dt>Lifetime joins</dt><dd id="invite-joined"></dd></div>
+              <div><dt>Lifetime first coins</dt><dd id="invite-creators"></dd></div>
               <div><dt>Joins in last 30 days</dt><dd id="invite-last-30-days"></dd></div>
             </dl>
             <p id="invite-activity-status" role="status"></p>
@@ -219,6 +221,7 @@
   <script src="js/media-embed.js?v=20261208-kit"></script>
   <script src="js/social-links.js?v=49"></script>
   <script src="/js/member-identity.js?v=73"></script>
-  <script src="js/dashboard.js?v=profile73"></script>
+  <script src="/js/referrals.js?v=98"></script>
+  <script src="js/dashboard.js?v=referrals98"></script>
 </body>
 </html>

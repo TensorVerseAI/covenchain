@@ -598,9 +598,25 @@
     showKit();
     $("creator-kit").hidden = !account.waitlistInviteUrl;
   }
+  var inviteRun=0;
+  function clearComparison() {
+    ++inviteRun;
+    var comparison=$("invite-comparison");
+    if (comparison) {comparison.hidden=true; comparison.replaceChildren();}
+    $("invite-counts").hidden=true;
+    $("invite-activity-status").textContent="";
+  }
+  window.addEventListener("pagehide",clearComparison);
+  window.addEventListener("pageshow",function(e){ if(e.persisted) refreshInviteStats(false); });
+  if ("BroadcastChannel" in window) {
+    var updates=new BroadcastChannel("cc_session");
+    updates.onmessage=function(e){if(e.data==="signed-out")clearComparison();};
+  }
+  window.addEventListener("storage",function(e){if(e.key==="cc_session_fallback" && !e.newValue)clearComparison();});
   async function refreshInviteStats(manual) {
     var activity = $("invite-activity"), button = $("invite-activity-refresh");
     if (demo || activity.hidden || button.getAttribute("aria-disabled") === "true") return;
+    var current=++inviteRun;
     var counts = $("invite-counts"), status = $("invite-activity-status");
     button.setAttribute("aria-disabled", "true");
     status.textContent = "Loading invite activity…";
@@ -608,7 +624,7 @@
     try { response = await A.call("/account/invite/stats", {}); }
     catch (err) { response = null; }
     finally { button.removeAttribute("aria-disabled"); }
-    if (activity.hidden) return;
+    if (current!==inviteRun || activity.hidden) return;
 
     var data = response && response.ok && response.data;
     var values = data ? [data.joined, data.creators, data.last30Days] : [];
@@ -617,13 +633,24 @@
         $(id).textContent = values[index].toLocaleString();
       });
       counts.hidden = false;
+      var comparison = $("invite-comparison");
+      if (comparison && window.CCReferrals) {
+        try {
+          window.CCReferrals.draw(comparison,data);
+          counts.hidden = true;
+          var recent = document.createElement("p");
+          recent.textContent = "Joins in the last 30 days · " + data.last30Days.toLocaleString();
+          comparison.appendChild(recent);
+        } catch (error) { comparison.hidden = true; comparison.replaceChildren(); }
+      }
       status.textContent = data.joined === 0 ? "No one has joined through your link yet. Copy it above to invite someone."
         : manual ? "Invite activity updated." : "";
     } else if (response && (response.status === 401 || response.status === 403)) {
       counts.hidden = true;
+      clearComparison();
       status.textContent = "Sign in again to see your invite activity.";
     } else {
-      status.textContent = counts.hidden ? "Couldn’t load invite activity. Select Refresh to try again."
+      status.textContent = counts.hidden && $("invite-comparison")?.hidden !== false ? "Couldn’t load invite activity. Select Refresh to try again."
         : "Couldn’t refresh invite activity. These are the last loaded counts.";
     }
   }
