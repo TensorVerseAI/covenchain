@@ -24,6 +24,28 @@
         return;
       }
       status.textContent = "Checking the connection…";
+      if (state.startsWith("review_")) {
+        const result = await window.CCAccount.call("/account/social/review-finish", {code,state});
+        const data = result.data;
+        if (!result.ok || !data || typeof data.displayName!=="string" || !data.displayName.trim()) {
+          status.textContent = "The private check could not finish. Return to Connected socials and start again.";
+          return;
+        }
+        let text;
+        if (data.provider==="snapkit") {
+          text="Snapchat Login Kit returned your display name, "+data.displayName+". This check did not access Stories or views.";
+        } else if(data.provider==="tiktok" && ["videos","view_count","like_count","comment_count","share_count"]
+          .every(field=>Number.isSafeInteger(data[field])&&data[field]>=0) && data.videos<=20) {
+          text="TikTok · "+data.displayName+" · "+(data.videos?
+            "Recent public videos checked — "+data.videos+". Across this sample, "+data.view_count.toLocaleString()+
+            " views, "+data.like_count.toLocaleString()+" likes, "+data.comment_count.toLocaleString()+
+            " comments and "+data.share_count.toLocaleString()+" shares.":
+            "No public videos were returned. There are no engagement counts to show.");
+        } else throw Error();
+        status.textContent=text+" This was a one-time test. Rankings and profile settings are unchanged.";
+        window.addEventListener("pagehide",()=>{status.textContent="Test complete. Start again from your dashboard.";},{once:true});
+        return;
+      }
       const result = await window.CCAccount.call("/account/social/finish", { code, state });
       if (result.ok && result.data.ok === true) {
         window.location.replace("dashboard.html#connected-socials");

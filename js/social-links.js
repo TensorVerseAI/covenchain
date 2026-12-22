@@ -168,6 +168,45 @@
     }
   }
 
+  function reviewControl(provider) {
+    const snap = provider === "snapkit";
+    const section = element("section", "", "social-provider");
+    section.append(element("h3", snap ? "Snapchat · Staging" : "TikTok · Sandbox"));
+    section.append(element("p", snap
+      ? "Check your Snapchat display name once with Login Kit. This cannot read Stories or measure views."
+      : "See your TikTok display name and a summary of up to 20 recent public videos. This includes views, likes, comments and shares."));
+    section.append(element("p", "Private test only. Nothing is posted, saved to your profile or counted in rankings."));
+    const label = element("label", "", "social-consent");
+    const check = element("input");
+    check.type="checkbox";
+    check.autocomplete="off";
+    label.append(check,document.createTextNode("Allow this one-time check"));
+    const start = button(snap ? "Continue with Snapchat" : "Continue with TikTok","gold");
+    start.disabled=true;
+    check.onchange=()=>{start.disabled=!check.checked;};
+    start.onclick=async()=>{
+      if(!check.checked || start.disabled)return;
+      check.disabled=start.disabled=true;
+      try{
+        const result=await window.CCAccount.call("/account/social/review-start",{provider,consent:true});
+        if(!result.ok || !section.isConnected || typeof result.data.state!=="string" ||
+            !/^review_[A-Za-z0-9_-]{43}$/.test(result.data.state))throw Error();
+        const u=new URL(result.data.url);
+        if(u.origin+u.pathname!==(snap?"https://accounts.snapchat.com/accounts/oauth2/auth":"https://www.tiktok.com/v2/auth/authorize/") ||
+           u.username||u.password||u.hash||u.searchParams.getAll("state").length!==1||
+           u.searchParams.get("state")!==result.data.state||
+           u.searchParams.get("redirect_uri")!=="https://covenchain.xyz/social-return.html")throw Error();
+        sessionStorage.setItem("cc_social_oauth_state",result.data.state);
+        window.location.assign(u.href);
+      }catch{
+        check.disabled=start.disabled=false;
+        notice.textContent="Could not open the test. Check your session and provider setup before retrying.";
+      }
+    };
+    section.append(label,start);
+    return section;
+  }
+
   async function refresh() {
     const request = ++currentLoad;
     try {
@@ -175,10 +214,19 @@
       if (request !== currentLoad) return false;
       if (!result.ok || !Array.isArray(result.data.providers)) return false;
       availableProviders = result.data.providers.filter(p => p && Object.hasOwn(providers, p.id));
-      cards.replaceChildren(...availableProviders.map(renderProvider));
+      const items = availableProviders.map(renderProvider);
+      if (Array.isArray(result.data.privateReview)) {
+        for (const id of ["tiktok","snapkit"]) {
+          if (result.data.privateReview.includes(id)) items.push(reviewControl(id));
+        }
+      }
+      cards.replaceChildren(...items);
       renderShare();
-      panel.hidden = !availableProviders.length;
-      return availableProviders.length > 0;
+      panel.hidden = !items.length;
+      for (const intro of panel.querySelectorAll("[data-regular-connection]")) {
+        intro.hidden = !availableProviders.length;
+      }
+      return items.length > 0;
     } catch {
       return false;
     }
