@@ -4,10 +4,10 @@
 window.COVENCHAIN_CONFIG = {
   API: "https://swxjtkbp04.execute-api.us-east-1.amazonaws.com",
   ACCOUNT_API: "https://3pfm8rvr0i.execute-api.us-east-1.amazonaws.com",
-  // Google Play carries the Android beta. Keep pending storefronts empty.
+  // The mobile apps are available. Windows still uses the waitlist.
   APP_LINKS: {
     windows: "",
-    ios: "",
+    ios: "https://apps.apple.com/app/covenchain/id6840259328",
     android: "https://play.google.com/store/apps/details?id=com.tensorverse.covenchain"
   }
 };

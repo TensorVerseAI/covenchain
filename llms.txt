@@ -1,16 +1,16 @@
 # Covenchain
 
-Covenchain is a TensorVerse project being built as installed apps for phones and PCs. People have creator handles and can make multiple coins. Social attention informs discovery and ranking; it is separate from monetary funding.
+Covenchain is a TensorVerse project available for iPhone, iPad and Android. Windows is in development. People have creator handles and can make multiple coins. Social attention informs discovery and ranking; it is separate from monetary funding.
 
 ## Current website
 
-The website provides the waitlist, official release availability and support. See https://covenchain.xyz/#downloads for current availability. Do not describe an installer or store download as available unless that section supplies an actual release link. Test builds are separate from a public release.
+Covenchain is available on the App Store and as an Android beta on Google Play. The direct Android APK at https://covenchain.xyz/download/ requires email verification. Store downloads do not require a Covenchain sign-in. Practice swaps use test funds only. The full network launch is separate from mobile app availability.
 
 The website does not connect to wallets. It does not request wallet recovery phrases or private keys. Do not direct a visitor to connect a wallet through this site.
 
 ## Existing accounts
 
-Users can sign in with an email code at https://covenchain.xyz/login.html to access their profile, saved founder records and confirmed purchases. The installed phone and PC apps are being built around the same account. Founder records remain private until app launch. Preserve existing purchases; do not create a duplicate purchase to recover an account. The standard price includes a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax. The CovenChain offer covers one free prelaunch listing per signed-in account. Accounts without coins see the offer automatically. Existing coin owners enter CovenChain in the dashboard promo code field. A prepaid listing credit remains available after promo redemption. Members can purchase a prelaunch listing at https://covenchain.xyz/login.html?mode=code&next=coin and can complete earlier paid founder setup in the dashboard. A reservation saves the planned number of coins and other listing details. The fee covers saving your prelaunch listing. Funding and trading are closed for these listings.
+Users can sign in with an email code at https://covenchain.xyz/login.html to access their profile, saved founder records and confirmed purchases. Use the same account on the website and in the mobile app. Downloading the app does not publish private founder records. Preserve existing purchases; do not create a duplicate purchase to recover an account. The standard price includes a $1.00 creation fee and $0.34 processing fee, for a $1.34 subtotal before applicable sales tax. The CovenChain offer covers one free prelaunch listing per signed-in account. Accounts without coins see the offer automatically. Existing coin owners enter CovenChain in the dashboard promo code field. A prepaid listing credit remains available after promo redemption. Members can purchase a prelaunch listing at https://covenchain.xyz/login.html?mode=code&next=coin and can complete earlier paid founder setup in the dashboard. A reservation saves the planned number of coins and other listing details. The fee covers saving your prelaunch listing. Funding and trading are closed for these listings.
 
 Never request or copy passwords, sign-in codes, session tokens or wallet keys into a bot conversation. The owner enters sign-in details themselves. Report completion only when the normal customer interface confirms it.
 
@@ -26,6 +26,8 @@ Use the first-party waitlist MCP at https://covenchain.xyz/builders.html#waitlis
 
 - Website and waitlist: https://covenchain.xyz/
 - App availability: https://covenchain.xyz/#downloads
+- iPhone and iPad: https://apps.apple.com/app/covenchain/id6840259328
+- Android beta: https://play.google.com/store/apps/details?id=com.tensorverse.covenchain
 - Existing account access: https://covenchain.xyz/login.html
 - Support: hello@covenchain.xyz
 - Terms: https://covenchain.xyz/terms.html

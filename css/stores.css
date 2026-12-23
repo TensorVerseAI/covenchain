@@ -1,34 +1,26 @@
-/* Keep the Play artwork at its supplied proportions, including its clear space. */
+/* The Play PNG includes 41px of clear space above and below its 168px badge.
+   Size the visible badges equally and preserve both original aspect ratios. */
 .cc-stores {
+  --badge-height: clamp(40px, 11.5vw, 52px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .3rem .65rem;
-  margin: 1rem 0 0 -.8rem;
-  width: calc(100% + .8rem);
+  gap: .25rem;
+  margin-top: 1rem;
 }
-.cc-stores .cc-play, .cc-stores .cc-ios-soon {
-  flex: 0 0 auto;
-  color: #f7f8ff;
-  border-radius: .75rem;
-  text-decoration: none;
-  font-family: var(--display, system-ui);
-}
-.cc-stores .cc-play { display: block; width: clamp(9.1rem, 43vw, 12.2rem); }
-.cc-play img { display: block; width: 100%; height: auto; }
-.cc-stores .cc-ios-soon {
-  display: inline-flex;
-  gap: .55rem;
+.cc-stores a {
+  display: flex;
   align-items: center;
-  line-height: 1.1;
-  padding: .42rem 0;
-  min-height: 46px;
+  min-height: 44px;
+  border-radius: .5rem;
 }
-.cc-ios-soon strong, .cc-ios-soon small { display: block; }
-.cc-ios-soon strong { font-size: 1.06rem; font-weight: 600; }
-.cc-ios-soon small { font-size: .8rem; color: #c4c3d7; margin-top: .2rem; }
-.cc-ios-soon svg { color: #c5acff; }
-.cc-stores .cc-ios-soon:hover strong { color: #63f7fc; }
+.cc-stores img { display: block; height: var(--badge-height); width: auto; }
+.cc-stores .cc-play img { height: calc(var(--badge-height) * 250 / 168); }
+@media (min-width: 761px) and (max-width: 960px) {
+  .download-grid .download-card { padding: 1.25rem; }
+  .download-grid .download-card h3 { font-size: 1.55rem; }
+  .download-grid .download-card .btn { padding-inline: .65rem; font-size: .94rem; }
+}
 .cc-stores a:focus-visible { outline: 2px solid #63f7fc; outline-offset: 2px; }
 .downloads-note a { color: var(--cyan); text-underline-offset: .18em; }
 body[data-preview] #preview-title { font-size: clamp(3.15rem, 6.4vw, 4.5rem); line-height: 1.07; }
@@ -39,14 +31,4 @@ body[data-preview] .beta-action { margin-top: .45rem; padding: 0; border-top: 0;
 body[data-preview] #beta-state { font-size: .95rem; }
 @media (max-width: 780px) {
   body[data-preview] #preview-title { font-size: clamp(2.6rem, 11vw, 3.85rem); }
-}
-@media (max-width: 375px) {
-  .cc-stores { column-gap: .15rem; margin-left: -.57rem; width: calc(100% + .57rem); }
-  .cc-stores .cc-ios-soon { gap: .34rem; }
-  .cc-ios-soon strong { font-size: .94rem; }
-  .cc-ios-soon small { font-size: .71rem; }
-  .cc-ios-soon svg { width: 18px; }
-}
-@media (forced-colors: active) {
-  .cc-ios-soon small { color: LinkText; }
 }
