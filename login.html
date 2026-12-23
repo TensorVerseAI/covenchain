@@ -85,7 +85,7 @@
             <a href="#code-form" id="use-existing-code">I already have a code</a>
         </form>
         <form method="post" id="code-form" hidden novalidate>
-          <p>We sent a 6-digit code to <strong id="sent-to"></strong>. It works once and lasts 15 minutes.</p>
+          <p>Enter the six-digit code for <strong id="sent-to"></strong>. It works once and lasts 15 minutes.</p>
           <div class="field">
             <label for="code">Sign-in code</label>
             <input id="code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
@@ -147,7 +147,7 @@
           </div>
         </form>
         <form method="post" id="reset-form" hidden novalidate>
-          <p>We sent a 6-digit code to <strong id="rs-sent-to"></strong>. Enter it with your new password. Resetting signs you out everywhere else.</p>
+          <p>Enter the six-digit code for <strong id="rs-sent-to"></strong>. Choose a new password. Resetting signs you out everywhere else.</p>
           <div class="field">
             <label for="rs-code">Reset code</label>
             <input id="rs-code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
@@ -204,6 +204,6 @@
   <script src="js/consent.js"></script>
   <script src="js/account.js?v=20261210-contest-nav"></script>
   <script src="js/account-api.js"></script>
-  <script src="js/login.js?v=20261213-analytics"></script>
+  <script src="js/login.js?v=email125"></script>
 </body>
 </html>

@@ -113,7 +113,9 @@
         say("This hour’s email-code limit has been reached. Use a code already in your inbox or request a new one after the hour changes.", true); return;
       }
       if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
-      say("Check your inbox for your six-digit code.");
+      say(res.data && res.data.emailPolicy === "existing_only"
+        ? "Use a permanent email to sign up. Already a member? Enter your code here."
+        : "Check your inbox for your six-digit code.");
       showCode(email);
     } catch (e) { say("Couldn't reach Covenchain. Check your connection and try again.", true); }
     finally { busy(emailForm, false); }
@@ -169,7 +171,9 @@
       var res = await A.call("/account/password/forgot", { email: email, company: $("fg-company").value });
       if (!res.ok) { say(failText(res, "That didn't go through. Try again."), true); return; }
       $("rs-sent-to").textContent = email; forgotForm.hidden = true; resetForm.hidden = false; $("rs-code").focus();
-      say("If that email can sign in, a code is on its way.");
+      say(res.data && res.data.emailPolicy === "existing_only"
+        ? "Only existing members can receive a code here. Use a permanent email for a new account."
+        : "If that email can sign in, a code is on its way.");
     } finally { busy(ev.target, false); }
   });
   resetForm.addEventListener("submit", async function (ev) {

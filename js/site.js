@@ -181,6 +181,9 @@
       cache: "no-store",
       signal: controller.signal,
     }).then(function (res) {
+      if (res.status === 400) return res.json().then(function (error) {
+        throw new Error(error && error.code === "temporary_email" ? "temporary_email" : "400");
+      });
       if (!res.ok) throw new Error(String(res.status));
       return res.json();
     }).then(function (body) {
@@ -211,6 +214,10 @@
         try { sessionStorage.setItem("cc_joined_email", email); } catch (err) {}
       };
     }).catch(function (err) {
+      if (err.message === "temporary_email") {
+        say("Use a permanent email to join. Temporary addresses aren’t accepted.", "is-err");
+        return;
+      }
       say(err.message === "429" ? "Too many signup attempts. Please try again in an hour." : soon, "is-err");
     }).then(function () {
       clearTimeout(timeout);

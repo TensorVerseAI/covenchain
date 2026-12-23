@@ -51,7 +51,12 @@
           body: JSON.stringify({ email: address, name: "", ref: ref }),
           signal: AbortSignal.timeout(25000)
         });
-        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        var joined = await response.json();
+        if (response.status === 400 && joined && joined.code === "temporary_email") {
+          message.textContent = "Joining with a referral requires a permanent email. Your download is still available.";
+          return;
+        }
+        if (!response.ok || !joined || joined.ok !== true) throw new Error();
         message.textContent = "You're on the waitlist. Watch your email for launch updates.";
         btn.hidden = true;
         ref = "";
@@ -169,7 +174,9 @@
       emailForm.hidden = true;
       $("sent-to").textContent = email;
       codeForm.hidden = false;
-      state.textContent = previewPage
+      state.textContent = result.data && result.data.emailPolicy === "existing_only"
+        ? "Use a permanent email to sign up. Already a member? Enter your code here."
+        : previewPage
         ? "Enter the code here to verify your email. It works once for 15 minutes."
         : "Check your inbox for the code. It works once and lasts 15 minutes.";
       codeInput.focus();
