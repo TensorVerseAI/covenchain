@@ -63,6 +63,10 @@
       if (plan.canUseAutonomousOrders) add("Pre-filled safety limits and autonomous orders with compatible wallets");
       if (a.automations > 0) add("Build up to " + a.automations + " automations");
       if (plan.tier === "reaper") add("Highest bot-token allowance");
+      if (plan.allowances && plan.allowances.xRanking === true) {
+        add("X engagement counted in rankings, measured once a week");
+        if (plan.tier === "reaper") add("Double the X ranking points of Assassin");
+      }
     }
     if (plan.shortTickers) add("Access to available three- and four-character tickers");
     if (details.childElementCount) card.append(details);

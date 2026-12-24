@@ -10,6 +10,10 @@
     youtube: {
       label: "YouTube", origin: "https://accounts.google.com",
       detail: "We check titles and descriptions. Only you can see the engagement numbers for your latest match."
+    },
+    x: {
+      label: "X", origin: "https://x.com",
+      detail: "Available with an active Assassin or Reaper membership. We read your public posts and their public engagement counts, measured once a week."
     }
   };
   const panel = document.getElementById("connected-socials");
