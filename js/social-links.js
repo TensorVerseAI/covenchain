@@ -57,8 +57,22 @@
     window.location.assign(consent.href);
   }
 
+  const ENGAGEMENT_ONLY_TITLE = "Social Media Connections — Engagement Measurement Only (Read-Only):";
+  const ENGAGEMENT_ONLY_TEXT = "Connecting TikTok or any other social media account to Covenchain is strictly read-only and used solely to " +
+    "measure public engagement (such as views, likes, shares, and reach). We do not post on your behalf, modify your account, or use your " +
+    "social media connection for any purpose other than engagement measurement.";
+
+  function engagementOnlyNotice() {
+    const box = element("p", "", "social-engagement-only");
+    box.setAttribute("role", "note");
+    box.style.cssText = "border:2px solid var(--gold, #d4af37);border-radius:10px;padding:.6rem .75rem;margin:0 0 .6rem;";
+    box.append(element("strong", ENGAGEMENT_ONLY_TITLE), document.createTextNode(" " + ENGAGEMENT_ONLY_TEXT));
+    return box;
+  }
+
   function connectionForm(provider, label) {
     const form = element("form");
+    form.append(engagementOnlyNotice());
     const consent = element("label", "", "social-consent");
     const checkbox = element("input");
     checkbox.type = "checkbox";
@@ -172,6 +186,7 @@
     const snap = provider === "snapkit";
     const section = element("section", "", "social-provider");
     section.append(element("h3", snap ? "Snapchat · Staging" : "TikTok · Sandbox"));
+    section.append(engagementOnlyNotice());
     section.append(element("p", snap
       ? "Check your Snapchat display name once with Login Kit. This cannot read Stories or measure views."
       : "See your TikTok display name and a summary of up to 20 recent public videos. This includes views, likes, comments and shares."));
