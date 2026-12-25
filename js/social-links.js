@@ -2,6 +2,10 @@
   "use strict";
 
   const providers = {
+    facebook: {
+      label: "Facebook Pages", origin: "https://www.facebook.com",
+      detail: "Use a Facebook Page you manage. We check Page posts."
+    },
     instagram: {
       label: "Instagram", origin: "https://www.instagram.com",
       detail: "Use an Instagram professional account. We check captions and show available likes and comments."
@@ -233,6 +237,7 @@
       if (request !== currentLoad) return false;
       if (!result.ok || !Array.isArray(result.data.providers)) return false;
       availableProviders = result.data.providers.filter(p => p && Object.hasOwn(providers, p.id));
+      statusLoaded = true;
       const items = availableProviders.map(renderProvider);
       if (Array.isArray(result.data.privateReview)) {
         for (const id of ["tiktok","snapkit"]) {
@@ -241,10 +246,10 @@
       }
       cards.replaceChildren(...items);
       renderShare();
-      panel.hidden = !items.length;
-      for (const intro of panel.querySelectorAll("[data-regular-connection]")) {
-        intro.hidden = !availableProviders.length;
-      }
+      renderAuto();
+      panel.hidden = false;
+      for (const intro of panel.querySelectorAll("[data-regular-connection]")) intro.hidden = true;
+      cards.hidden = true; cards.style.display = "none";
       return items.length > 0;
     } catch {
       return false;
@@ -270,8 +275,211 @@
     }
   }
 
+
+  // ---- Automatic Engagement (5 connectors) and Manual Share (6 copy-block platforms) ----
+  // Default view stays clean: compact colorful buttons under each heading. Details open in a popup.
+  const AUTO_PLATFORMS = ["facebook", "instagram", "youtube", "tiktok", "x"];
+  const MANUAL_PLATFORMS = [["snapchat", "Snapchat"], ["twitch", "Twitch"], ["linkedin", "LinkedIn"],
+    ["discord", "Discord"], ["pinterest", "Pinterest"], ["reddit", "Reddit"]];
+  const ACCENTS = {
+    facebook: "#4d8dff", instagram: "#e0457b", youtube: "#ff4d4d", tiktok: "#25f4ee", x: "#f4f7fb",
+    snapchat: "#fffc00", twitch: "#a970ff", linkedin: "#4d9bea", discord: "#7b85f5", pinterest: "#ff4d5e", reddit: "#ff6a33"
+  };
+  const APPROVAL_NOTICE = "Waiting on platform approval — this button activates automatically once review clears.";
+  const AFFILIATE_NOTE = "Your short link already carries your affiliate credit.";
+  const READ_ONLY_NOTE = "Read-only engagement measurement. Covenchain never posts on your behalf or changes your account.";
+  const X_WEEKLY_NOTE = "X engagement measurement is weekly for active Assassin and Reaper members.";
+  let statusLoaded = false;
+  let autoSection = null;
+  let manualSection = null;
+  let pip = null;
+  const kitCache = new Map();
+
+  function ensureSections() {
+    if (autoSection || !cards || !cards.parentNode) return;
+    autoSection = element("section", "", "social-auto-engagement");
+    autoSection.id = "automatic-engagement";
+    manualSection = element("section", "", "social-manual-share");
+    manualSection.id = "manual-share";
+    cards.parentNode.insertBefore(autoSection, cards);
+    cards.parentNode.appendChild(manualSection);
+    // Detailed connection cards live inside the popup, not on the default view.
+    cards.hidden = true; cards.style.display = "none";
+    for (const intro of panel.querySelectorAll("[data-regular-connection]")) intro.hidden = true;
+    const legal = document.getElementById("social-engagement-only");
+    if (legal) legal.hidden = true;
+  }
+
+  function chip(id, label, onTap) {
+    const accent = ACCENTS[id] || "#00f9fd";
+    const node = button("", "ghost");
+    node.className = "btn social-chip";
+    node.dataset.provider = id;
+    node.setAttribute("aria-label", label);
+    node.style.cssText = "display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border-radius:22px;padding:.45rem .95rem;" +
+      "border:1.5px solid " + accent + ";background:" + accent + "22;color:var(--cream, #f4f7fb);font-weight:700;";
+    const dot = element("span");
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.cssText = "width:10px;height:10px;border-radius:50%;background:" + accent + ";display:inline-block;";
+    node.append(dot, element("span", label));
+    node.addEventListener("click", onTap);
+    return node;
+  }
+
+  function chipGrid() {
+    const grid = element("div", "", "social-chip-grid");
+    grid.style.cssText = "display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 .2rem;";
+    return grid;
+  }
+
+  function closePip() {
+    if (!pip) return;
+    // Put a borrowed connection card back so it can open again later.
+    const borrowed = pip.querySelector(".social-provider");
+    if (borrowed && cards) cards.append(borrowed);
+    pip.remove();
+    pip = null;
+  }
+
+  function openPip(id, title) {
+    closePip();
+    const accent = ACCENTS[id] || "#00f9fd";
+    pip = element("div", "", "social-pip-backdrop");
+    pip.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000;";
+    const box = element("div", "", "social-pip");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", title);
+    box.style.cssText = "width:min(440px,100%);max-height:88vh;overflow:auto;border:1.5px solid " + accent + ";border-radius:20px;" +
+      "background:var(--ink-3, #0a0c12);color:var(--cream, #f4f7fb);padding:18px;display:grid;gap:.7rem;";
+    const head = element("div");
+    head.style.cssText = "display:flex;align-items:center;gap:.5rem;";
+    const dot = element("span");
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.cssText = "width:10px;height:10px;border-radius:50%;background:" + accent + ";display:inline-block;";
+    const heading = element("h3", title);
+    heading.style.cssText = "flex:1;margin:0;";
+    const close = button("✕", "ghost");
+    close.setAttribute("aria-label", "Close");
+    close.addEventListener("click", closePip);
+    head.append(dot, heading, close);
+    box.append(head);
+    pip.append(box);
+    pip.addEventListener("click", event => { if (event.target === pip) closePip(); });
+    document.addEventListener("keydown", function esc(event) {
+      if (event.key === "Escape") { closePip(); document.removeEventListener("keydown", esc); }
+    });
+    document.body.append(pip);
+    return box;
+  }
+
+  function openAuto(id) {
+    const label = providers[id].label;
+    const box = openPip(id, label);
+    box.append(element("p", READ_ONLY_NOTE));
+    if (id === "x") box.append(element("p", X_WEEKLY_NOTE));
+    const provider = availableProviders.find(item => item.id === id);
+    const card = provider ? document.getElementById("social-name-" + id) : null;
+    if (card && card.parentNode) {
+      box.append(element("p", provider.connected ? "Connected" : "Ready to connect"));
+      const detail = card.parentNode;
+      detail.hidden = false;
+      // Keep the popup brief: drop repeated headings, details and the long notice already summarized above.
+      for (const node of detail.querySelectorAll("h3, .social-engagement-only")) node.hidden = true;
+      const paragraphs = [...detail.querySelectorAll(":scope > p")];
+      for (const node of paragraphs) node.hidden = true;
+      box.append(detail);
+      const observer = new MutationObserver(() => {
+        // A refresh redraws the cards; close the popup rather than show a detached card.
+        if (!detail.isConnected) { observer.disconnect(); closePip(); }
+      });
+      observer.observe(cards, { childList: true });
+      return;
+    }
+    const connect = button("Connect", "ghost");
+    connect.setAttribute("aria-label", "Connect " + label);
+    connect.style.cssText = "min-height:46px;border-radius:23px;border:1.5px solid var(--cyan, #00f9fd);color:var(--cyan, #00f9fd);font-weight:700;";
+    const note = element("p", "");
+    note.setAttribute("role", "status");
+    note.hidden = true;
+    connect.addEventListener("click", () => {
+      note.textContent = statusLoaded ? APPROVAL_NOTICE : "Checking connection status…";
+      note.hidden = false;
+    });
+    box.append(connect, note);
+  }
+
+  function renderAuto() {
+    ensureSections();
+    if (!autoSection) return;
+    autoSection.replaceChildren(element("h3", "Automatic Engagement"));
+    const grid = chipGrid();
+    for (const id of AUTO_PLATFORMS) grid.append(chip(id, providers[id].label, () => openAuto(id)));
+    autoSection.append(grid);
+  }
+
+  async function shareKit(provider) {
+    if (kitCache.has(provider)) return kitCache.get(provider);
+    const coin = eligibleCoins[0];
+    if (!coin) throw new Error("Save a coin first");
+    const result = await window.CCAccount.call("/account/social/share-kit", { provider: provider, coinId: coin.id });
+    if (!result.ok || typeof result.data.copy !== "string" || typeof result.data.url !== "string") throw new Error("Share kit unavailable");
+    kitCache.set(provider, result.data);
+    return result.data;
+  }
+
+  function copyBlockText(kit) {
+    const copy = kit.copy;
+    if (copy.includes("@covenchain") && copy.includes(kit.hashtag) && copy.includes(kit.url)) return copy;
+    const tags = Array.isArray(kit.hashtags) && kit.hashtags.length ? kit.hashtags.join(" ") : kit.hashtag;
+    return "Check out my coin on Covenchain.\n@covenchain " + kit.hashtag + "\n" + tags + "\n" + kit.url;
+  }
+
+  async function openManual(id, label) {
+    const box = openPip(id, label);
+    const status = element("p", "Getting your Copy Block…");
+    status.setAttribute("role", "status");
+    box.append(status);
+    try {
+      const kit = await shareKit(id);
+      if (!box.isConnected) return;
+      const text = copyBlockText(kit);
+      const pre = element("pre", text, "copy-block");
+      pre.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:.7rem;border:1px solid var(--line, #2a2f3a);border-radius:12px;font:inherit;";
+      const copy = button("Copy Block", "gold");
+      copy.setAttribute("aria-label", "Copy Block for " + label);
+      copy.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copy Block copied. " + AFFILIATE_NOTE;
+        } catch (_) {
+          status.textContent = "Select the text to copy it. " + AFFILIATE_NOTE;
+        }
+      });
+      status.textContent = AFFILIATE_NOTE;
+      box.append(pre, copy);
+    } catch (_) {
+      status.textContent = eligibleCoins.length
+        ? "Could not get your Copy Block. Refresh and try again." : "Save a coin first to get your Copy Block.";
+    }
+  }
+
+  function renderManual() {
+    ensureSections();
+    if (!manualSection) return;
+    manualSection.replaceChildren(element("h3", "Manual Share (Links & Hashtags)"));
+    const grid = chipGrid();
+    for (const [id, label] of MANUAL_PLATFORMS) grid.append(chip(id, label, () => openManual(id, label)));
+    manualSection.append(grid);
+  }
+
   async function load(coins) {
     eligibleCoins = coins.filter(coin => coin && coin.sharingKit && typeof coin.id === "string");
+    kitCache.clear();
+    renderAuto();
+    renderManual();
+    panel.hidden = false;
     if (location.hash === "#connected-socials") panel.open = true;
     await refresh();
     if (panel.open && !panel.hidden && location.hash === "#connected-socials") {
