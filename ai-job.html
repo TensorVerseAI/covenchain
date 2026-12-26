@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What AI Job Would You Be Best At? — Free personality game</title>
+  <meta name="description" content="Six sunny questions. One bright answer. Find out which AI job fits your personality, get a happy result card with your photo, and share it with friends. Free, for fun.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://covenchain.xyz/ai-job">
+  <meta property="og:title" content="What AI Job Would You Be Best At?">
+  <meta property="og:description" content="Six sunny questions. Find your AI job match and get a happy card with your photo. Free, for fun.">
+  <meta property="og:url" content="https://covenchain.xyz/ai-job">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://covenchain.xyz/ai-job/og-ai-job.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What AI Job Would You Be Best At? A bright, sunny quiz with happy result cards.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What AI Job Would You Be Best At?">
+  <meta name="twitter:description" content="Six sunny questions. Find your AI job match and get a happy card with your photo.">
+  <meta name="twitter:image" content="https://covenchain.xyz/ai-job/og-ai-job.png">
+  <meta name="theme-color" content="#FFD166">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="ai-job/ai-job.css">
+</head>
+<body class="aj-body">
+  <a class="aj-skip" href="#main">Skip to content</a>
+  <header class="aj-header">
+    <a class="aj-brand" href="index.html" aria-label="Home">
+      <img src="quiz/brand/covenant-mark-transparent.png" alt="" width="40" height="40">
+      <span>AI Job Match</span>
+    </a>
+    <span class="aj-header-pill">Free · 6 sunny questions · for fun</span>
+  </header>
+
+  <main id="main" class="aj-main">
+    <section class="aj" id="aijob" aria-live="polite">
+
+      <!-- Screen 1: start -->
+      <div class="aj-screen is-on" data-screen="start">
+        <div class="aj-hero-art" aria-hidden="true">
+          <span class="aj-sun"></span>
+          <span class="aj-bubble aj-b1">🎬</span>
+          <span class="aj-bubble aj-b2">🚀</span>
+          <span class="aj-bubble aj-b3">💡</span>
+          <span class="aj-bubble aj-b4">🤝</span>
+          <span class="aj-bubble aj-b5">🎉</span>
+        </div>
+        <p class="aj-kicker">The happy personality game</p>
+        <h1 class="aj-title">What AI Job Would You Be Best At?</h1>
+        <p class="aj-sub">Answer six quick, feel-good questions. We’ll match you with the AI job that fits your personality, tell you why you’d shine at it, and make a bright card with your photo that you can share with friends.</p>
+        <div class="aj-lanes" aria-hidden="true">
+          <span>🎬 Content Creator</span><span>🏪 Brand &amp; Business Builder</span><span>💻 Software &amp; App Architect</span><span>🤝 Community Strategist</span><span>🎉 Launch Host</span>
+        </div>
+        <label class="aj-field">
+          <span>Your name <span class="aj-opt">(optional, goes on your card)</span></span>
+          <input type="text" id="ajName" maxlength="18" autocomplete="given-name" placeholder="Your first name">
+        </label>
+        <div class="aj-row">
+          <button class="aj-btn aj-btn-primary aj-big" type="button" id="ajStart">Let’s play! ☀️</button>
+        </div>
+        <p class="aj-fine">For fun. Your photo stays on your device. The card is made right here in your browser.</p>
+      </div>
+
+      <!-- Screen 2: questions -->
+      <div class="aj-screen" data-screen="round" hidden>
+        <div class="aj-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="aj-kicker" id="ajRoundLabel">Question 1 of 6</p>
+        <h2 class="aj-question" id="ajQuestion"></h2>
+        <div class="aj-options" id="ajOptions"></div>
+        <button class="aj-link" type="button" id="ajBack">← Back</button>
+      </div>
+
+      <!-- Screen 3: photo -->
+      <div class="aj-screen" data-screen="photo" hidden>
+        <p class="aj-kicker">Last step</p>
+        <h2 class="aj-title aj-title-sm">Put your smile on your card 📸</h2>
+        <p class="aj-sub">Add your profile picture or snap a selfie. Your photo stays on your device. Nothing is uploaded.</p>
+        <div class="aj-photo-preview" id="ajPreviewWrap">
+          <canvas id="ajPreview" width="240" height="240" aria-label="Photo preview"></canvas>
+        </div>
+        <p class="aj-social-note" id="ajSocialNote" hidden>We found your profile picture. Use it, or pick a different photo.</p>
+        <label class="aj-field aj-field-center">
+          <span>Name on your card</span>
+          <input type="text" id="ajName2" maxlength="18" autocomplete="given-name" placeholder="Your first name">
+        </label>
+        <div class="aj-row aj-row-center">
+          <button class="aj-btn aj-btn-primary" type="button" id="ajUseSocial" hidden>Use my profile picture</button>
+          <label class="aj-btn aj-btn-primary aj-file" id="ajPickLabel">📷 Add my photo<input type="file" id="ajPhoto" accept="image/*"></label>
+          <label class="aj-btn aj-btn-soft aj-file">🤳 Take a selfie<input type="file" id="ajCam" accept="image/*" capture="user"></label>
+        </div>
+        <div class="aj-row aj-row-center">
+          <button class="aj-btn aj-btn-sun" type="button" id="ajMake">Make my card ✨</button>
+        </div>
+        <button class="aj-link" type="button" id="ajNoPhoto">Skip, use a happy illustrated avatar</button>
+      </div>
+
+      <!-- Screen 4: result -->
+      <div class="aj-screen" data-screen="result" hidden>
+        <p class="aj-kicker" id="ajResultKicker">Your AI job match</p>
+        <h2 class="aj-title aj-title-sm" id="ajResultTitle"></h2>
+        <div class="aj-card-wrap"><canvas id="ajCanvas" width="1200" height="630" aria-describedby="ajCardText"></canvas></div>
+        <p class="aj-sr" id="ajCardText"></p>
+        <div class="aj-share">
+          <a class="aj-btn aj-btn-fb" id="ajFb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+          <button class="aj-btn aj-btn-soft" type="button" id="ajDownload">Download my card</button>
+          <button class="aj-btn aj-btn-soft" type="button" id="ajCopy">Copy caption</button>
+          <button class="aj-btn aj-btn-soft" type="button" id="ajNative" hidden>Share to Instagram &amp; more…</button>
+        </div>
+        <label class="aj-caption-label" for="ajCaption">Your ready-to-paste caption</label>
+        <textarea class="aj-caption" id="ajCaption" rows="5" readonly></textarea>
+        <p class="aj-tip">Tip: download your card, tap <strong>Share on Facebook</strong>, then add the card image to your post and paste the caption. Friends who see it can play too!</p>
+        <p class="aj-toast" id="ajToast" role="status"></p>
+        <div class="aj-next">
+          <p class="aj-next-kicker" id="ajNextKicker">Your next step</p>
+          <h3 id="ajNextTitle"></h3>
+          <p id="ajNextText"></p>
+          <div class="aj-row">
+            <a class="aj-btn aj-btn-primary" href="https://covenchain.xyz/" id="ajCta">Get started</a>
+            <button class="aj-btn aj-btn-soft" type="button" id="ajAgain">Play again</button>
+          </div>
+        </div>
+        <p class="aj-fine">For fun. Made with sunshine.</p>
+      </div>
+
+      <noscript><p class="aj-sub">This game needs JavaScript turned on.</p></noscript>
+    </section>
+  </main>
+  <footer class="aj-footer"><p>AI Job Match · a bright little game for curious people ☀️</p></footer>
+  <script src="ai-job/ai-job.js"></script>
+</body>
+</html>
