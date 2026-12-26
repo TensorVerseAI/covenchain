@@ -1,0 +1,54 @@
+/* Web App (PWA) badge next to the App Store and Google Play badges */
+.cc-stores .cc-webapp {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  height: var(--badge-height, 46px);
+  min-height: 44px;
+  padding: 0 .9rem 0 .35rem;
+  border-radius: .6rem;
+  border: 1px solid rgba(0, 249, 253, .55);
+  background: linear-gradient(135deg, #0b0820, #1a0f3d 60%, #2a0d3a);
+  box-shadow: 0 0 18px rgba(133, 55, 253, .35), inset 0 0 0 1px rgba(255, 255, 255, .04);
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.05;
+}
+.cc-stores .cc-webapp img { height: calc(var(--badge-height, 46px) - 10px); width: auto; border-radius: .4rem; }
+.cc-stores .cc-webapp .cc-webapp-text { display: flex; flex-direction: column; }
+.cc-stores .cc-webapp small { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: #9ffcff; font-weight: 700; }
+.cc-stores .cc-webapp strong { font-size: .98rem; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.cc-stores .cc-webapp:hover { border-color: #fa01f6; }
+.webapp-helper { margin: .55rem 0 0; font-size: .9rem; color: #c9c6dc; }
+.webapp-helper a { color: #63f7fc; text-underline-offset: .18em; }
+
+/* Downloads page */
+.downloads-page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 3.5rem; }
+.downloads-page h1 { margin: .3rem 0 .6rem; }
+.downloads-page .intro { max-width: 640px; }
+.downloads-page .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.8rem; }
+.downloads-page .download-card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.6rem; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: linear-gradient(145deg, #101017, #07070b); }
+.downloads-page .download-card h3 { margin: .8rem 0 .5rem; }
+.downloads-page .download-card p { color: #b7b9cd; }
+.downloads-page .download-card .btn { margin-top: auto; width: 100%; text-align: center; }
+.downloads-page .platform-type { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: #9ffcff; font-weight: 700; }
+.downloads-page .release-state { font-size: .82rem; color: #ffd166; margin-bottom: 1rem; }
+.downloads-page .store-badge { display: inline-flex; margin: .2rem 0 1rem; }
+.downloads-page .store-badge img { height: 44px; width: auto; display: block; }
+.downloads-page .store-badge.play img { height: 64px; margin: -10px 0; }
+.non-us-section { margin-top: 2.4rem; padding: 1.6rem; border-radius: 22px; border: 1px solid rgba(0, 249, 253, .45); background: radial-gradient(120% 120% at 0% 0%, rgba(133,55,253,.28), transparent 60%), linear-gradient(145deg, #0d0a1f, #07060f); scroll-margin-top: 2rem; }
+.non-us-section .non-us-layout { display: grid; grid-template-columns: 140px 1fr; gap: 1.4rem; align-items: center; }
+.non-us-section img.mascot { width: 140px; height: auto; }
+.non-us-section h2 { margin: .2rem 0 .5rem; }
+.non-us-section p { color: #c9c6dc; }
+.non-us-section .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1rem 0; }
+.non-us-section .step-card { padding: .9rem 1rem; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(5,4,12,.55); }
+.non-us-section .step-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.non-us-section .step-card ol { margin: 0; padding-left: 1.2rem; color: #c9c6dc; }
+.non-us-section .launch-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+@media (max-width: 820px) {
+  .downloads-page .download-grid { grid-template-columns: 1fr; }
+  .non-us-section .non-us-layout { grid-template-columns: 1fr; }
+  .non-us-section img.mascot { width: 110px; }
+  .non-us-section .steps-grid { grid-template-columns: 1fr; }
+}

@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/depth.css?v=41">
   <link rel="stylesheet" href="css/hero-video.css">
   <link rel="stylesheet" href="/css/stores.css?v=apple126">
+  <link rel="stylesheet" href="/css/webapp-badge.css?v=1">
   <script defer src="js/hero-video.js"></script>
   <script defer src="js/depth.js?v=41"></script>
 </head>
@@ -45,7 +46,7 @@
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-inner" aria-hidden="true"><span></span><span></span><span></span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#the-app">The app</a><a href="login.html?mode=code&amp;next=coin">Create a coin</a><a href="/contest/">Contests</a><a href="/investors.html">Investors</a><a href="#downloads">Downloads</a><a href="#waitlist">Join the waitlist</a><a href="login.html">My account</a><a href="#support">Support</a>
+        <a href="#the-app">The app</a><a href="login.html?mode=code&amp;next=coin">Create a coin</a><a href="/contest/">Contests</a><a href="/investors.html">Investors</a><a href="/downloads/">Downloads</a><a href="#waitlist">Join the waitlist</a><a href="login.html">My account</a><a href="#support">Support</a>
       </nav>
     </div>
   </header>
@@ -60,7 +61,9 @@
           <div class="cc-stores">
             <a class="cc-ios" href="https://apps.apple.com/app/covenchain/id6840259328" rel="noreferrer" aria-label="Download Covenchain on the App Store"><img src="/img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
             <a class="cc-play" href="https://play.google.com/store/apps/details?id=com.tensorverse.covenchain" rel="noreferrer" aria-label="Get the Covenchain Android beta on Google Play"><img src="/img/google-play.png" alt="Get it on Google Play" width="646" height="250"></a>
+            <a class="cc-webapp" href="/web-app/" aria-label="Open the Covenchain Web App (PWA) for iPhone and Android"><img src="/web-app/moonbotz-avatar.png" alt="" width="36" height="36"><span class="cc-webapp-text"><small>iPhone &amp; Android</small><strong>Web App (PWA)</strong></span></a>
           </div>
+          <p class="webapp-helper">Outside the US or having trouble downloading? <a href="/web-app/">Install the Web App.</a></p>
           <figure class="hero-video">
             <div class="hero-video-frame">
               <video width="1280" height="720" controls playsinline preload="none"
@@ -108,6 +111,7 @@
           <article class="download-card reveal" data-platform="windows"><span class="platform-type">Desktop app</span><h3>Windows PC</h3><p>Your Covenchain account on your computer.</p><span class="release-state">In preparation</span><a class="btn btn-ghost" href="#waitlist">Notify me about PC</a></article>
         </div>
         <p class="downloads-note reveal">Prefer a direct download? <a href="/download/#apk">Get the Android APK</a> with your Covenchain email.</p>
+        <p class="downloads-note reveal" id="non-us">Outside the US or having trouble downloading? <a href="/web-app/">Install the Web App (PWA)</a> on iPhone or Android. <a href="/downloads/#non-us">See all downloads</a>.</p>
       </div>
     </section>
     <section class="section subject waitlist-section" id="waitlist">
@@ -170,7 +174,7 @@
       <p>Covenchain™ and Project Covenant™ are trademarks of TensorVerse</p>
       <p>© 2025–2026 TensorVerse. All rights reserved.</p>
     </div>
-    <div class="wrap footer-legal"><p class="footer-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#cookies" class="js-cookie-settings">Cookie settings</a> · <a href="whitepaper.html">Project documentation</a></p><p>Release availability is shown above. Your private founder records stay private when you download the app. Covenchain does not request your wallet recovery phrase or private key.</p></div>
+    <div class="wrap footer-legal"><p class="footer-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#cookies" class="js-cookie-settings">Cookie settings</a> · <a href="whitepaper.html">Project documentation</a> · <a href="/downloads/">Downloads</a> · <a href="/web-app/">Web App</a></p><p>Release availability is shown above. Your private founder records stay private when you download the app. Covenchain does not request your wallet recovery phrase or private key.</p></div>
   </footer>
   <script src="/js/config.js?v=apple126"></script>
   <script src="js/site.js?v=email125"></script>
