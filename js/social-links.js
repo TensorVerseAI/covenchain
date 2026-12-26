@@ -56,9 +56,15 @@
     if (!result.ok || typeof result.data.state !== "string" || !result.data.state ||
         typeof result.data.url !== "string") throw new Error("OAuth start unavailable");
     const consent = new URL(result.data.url);
-    if (consent.origin !== providers[provider.id].origin || consent.username || consent.password ||
+    const isTikTokBridge = provider.id === "tiktok" && result.data.bridge === "quantcap" &&
+      (consent.origin + consent.pathname === "https://n1cgalshbf.execute-api.us-east-1.amazonaws.com/api/tiktok/start" ||
+       consent.origin + consent.pathname === "https://quantcapapp.com/social-return.html") &&
+      consent.searchParams.getAll("partner_link").length === 1 &&
+      Boolean(consent.searchParams.get("partner_link"));
+    if (consent.username || consent.password || (!isTikTokBridge && (
+        consent.origin !== providers[provider.id].origin ||
         consent.searchParams.getAll("state").length !== 1 ||
-        consent.searchParams.get("state") !== result.data.state) {
+        consent.searchParams.get("state") !== result.data.state))) {
       throw new Error("Unexpected OAuth destination");
     }
     sessionStorage.setItem("cc_social_oauth_state", result.data.state);
