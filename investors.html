@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://covenchain.xyz/investors.html">
   <meta property="og:title" content="Covenchain × Quantum Capital — Interactive Investor Brief">
-  <meta property="og:description" content="46-slide interactive investor deck with live search and voice AI pitch assistant.">
+  <meta property="og:description" content="46-slide interactive investor deck with live search, visual explainers, and voice AI pitch assistant.">
   <meta property="og:url" content="https://covenchain.xyz/investors.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Covenchain">
@@ -19,7 +19,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/site.css">
-  <link rel="stylesheet" href="/investors/investors.css?v=1">
+  <link rel="stylesheet" href="/investors/investors.css?v=2">
 </head>
 <body class="investors-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 
       <div class="inv-search-wrap">
         <svg class="inv-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="inv-search-input" class="inv-search-input" type="search" placeholder="Search slides, metrics, quantum proof, terms…" autocomplete="off" aria-label="Search investor slides">
+        <input id="inv-search-input" class="inv-search-input" type="search" placeholder="Search slides, user journey, quantum witness, terms…" autocomplete="off" aria-label="Search investor slides">
         <button id="inv-search-clear" class="inv-search-clear" type="button" aria-label="Clear search">&times;</button>
         <div id="inv-search-results" class="inv-search-results" role="listbox" aria-label="Slide search results"></div>
       </div>
@@ -87,7 +87,7 @@
           <img class="inv-mascot-full" src="/img/covenchain-mascot.jpg" alt="Covenchain Panda-in-a-Suit Mascot">
           <div class="inv-mascot-copy">
             <h3>Meet the Covenchain Pitch Mascot</h3>
-            <p>Wearing both the Covenchain and QuantCap emblems, our voice AI guide answers investor questions directly from this 46-slide brief and jumps straight to the supporting proof slide. Discussion material only; proposed terms subject to definitive documentation.</p>
+            <p>Wearing both the Covenchain and QuantCap emblems, our voice AI guide walks through both the everyday user &amp; creator journey and the full 46-slide investor brief — using visual diagrams and supporting slides right inside the chat. Discussion material only; proposed terms subject to definitive documentation.</p>
           </div>
           <div class="inv-contact-cta">
             <a class="inv-btn primary" href="mailto:Gio@tensorverse.ai?subject=Covenchain%20Investor%20Walkthrough">Email Gio@tensorverse.ai</a>
@@ -103,22 +103,23 @@
           </div>
           <div class="inv-chat-head-info">
             <h2>Covenchain Pitch Assistant</h2>
-            <p class="inv-chat-status"><span class="inv-status-dot" aria-hidden="true"></span><span id="inv-chat-status-text">Ready to pitch · Voice &amp; Text</span></p>
+            <p class="inv-chat-status"><span class="inv-status-dot" aria-hidden="true"></span><span id="inv-chat-status-text">Ready to pitch · Voice &amp; Visuals</span></p>
           </div>
           <button id="inv-voice-toggle" class="inv-voice-toggle on" type="button">Voice: ON</button>
         </div>
 
-        <div id="inv-prompts" class="inv-prompts" aria-label="Suggested investor questions">
+        <div id="inv-prompts" class="inv-prompts" aria-label="Suggested questions">
+          <button type="button" class="inv-prompt-chip" data-q="How does the journey work for users of Covenchain?">How does the app work for users?</button>
+          <button type="button" class="inv-prompt-chip" data-q="How do creator coins and buying coins work on Covenchain?">How do coins work?</button>
+          <button type="button" class="inv-prompt-chip" data-q="How does the IBM Quantum Witness ledger work?">Quantum witness?</button>
           <button type="button" class="inv-prompt-chip" data-q="What are the proposed pre-seed terms and valuation?">Pre-seed terms?</button>
-          <button type="button" class="inv-prompt-chip" data-q="How does the IBM Quantum Witness ledger work?">Quantum proof?</button>
           <button type="button" class="inv-prompt-chip" data-q="Explain the business model and revenue mechanics.">Revenue model?</button>
           <button type="button" class="inv-prompt-chip" data-q="What live traction and apps exist today?">Live traction?</button>
-          <button type="button" class="inv-prompt-chip" data-q="How is the $500,000 raise allocated?">Use of funds?</button>
         </div>
 
         <div id="inv-messages" class="inv-messages" aria-live="polite">
           <div class="inv-msg bot">
-            <div>Welcome! I'm the Covenchain Pitch Mascot. Tap the microphone to ask me anything about the deck, our IBM Quantum witnesses, live apps, or proposed pre-seed terms — I'll speak the answer and jump right to the supporting slide.</div>
+            <div>Welcome! I'm the Covenchain Pitch Mascot. Ask me how the app and creator coins work for everyday users, how our Quantum Witness ledger runs, or about our proposed pre-seed terms — I'll explain aloud with visual diagrams and jump right to the supporting slide.</div>
           </div>
         </div>
 
@@ -132,17 +133,33 @@
                 <line x1="9" y1="21" x2="15" y2="21"/>
               </svg>
             </button>
-            <input id="inv-chat-input" class="inv-chat-input" type="text" placeholder="Ask about terms, tech, traction…" autocomplete="off" aria-label="Ask the investor pitch assistant">
+            <input id="inv-chat-input" class="inv-chat-input" type="text" placeholder="Ask about the app, coins, or terms…" autocomplete="off" aria-label="Ask the investor pitch assistant">
             <button id="inv-send-btn" class="inv-send-btn" type="button">Ask</button>
           </div>
           <div class="inv-composer-meta">
             <label><input id="inv-autojump" type="checkbox" checked> Auto-jump to cited slide</label>
-            <span>Powered by AWS Nova + Polly</span>
+            <span>Covenchain Voice AI · TensorVerse</span>
           </div>
         </div>
       </aside>
     </div>
   </main>
+
+  <div id="inv-lightbox" class="inv-lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual diagram">
+    <div class="inv-lightbox-inner">
+      <img id="inv-lightbox-img" class="inv-lightbox-img" src="" alt="">
+      <div class="inv-lightbox-bar">
+        <div>
+          <div id="inv-lightbox-title" class="inv-lightbox-title"></div>
+          <div id="inv-lightbox-sub" class="inv-lightbox-sub"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="inv-lightbox-jump" class="inv-btn primary" type="button" style="display:none;">Open in Deck</button>
+          <button id="inv-lightbox-close" class="inv-btn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -157,6 +174,6 @@
       }
     })();
   </script>
-  <script defer src="/investors/investors.js?v=1"></script>
+  <script defer src="/investors/investors.js?v=2"></script>
 </body>
 </html>

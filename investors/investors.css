@@ -798,122 +798,113 @@ body.investors-page {
   outline: none;
 }
 
-.inv-chat-input:focus {
-  border-color: var(--inv-cyan);
+
+/* Inline Visual Cards inside Chat Replies */
+.inv-msg-visuals {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
 
-.inv-send-btn {
-  background: var(--inv-grad);
-  border: none;
-  color: #05060a;
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 10px 15px;
-  font-size: 13px;
+.inv-visual-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  background: rgba(5, 8, 18, 0.92);
+  border: 1px solid rgba(0, 249, 253, 0.28);
+  border-radius: 12px;
+  overflow: hidden;
   cursor: pointer;
-  flex-shrink: 0;
+  color: var(--inv-text);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.inv-send-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.inv-visual-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--inv-cyan);
+  box-shadow: 0 8px 24px rgba(0, 249, 253, 0.15);
 }
 
-.inv-composer-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.inv-visual-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #070b16;
+}
+
+.inv-visual-meta {
+  padding: 8px 10px;
+}
+
+.inv-visual-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.inv-visual-cap {
+  margin-top: 2px;
   font-size: 11px;
   color: var(--inv-muted);
+  line-height: 1.35;
 }
 
-.inv-composer-meta label {
-  display: inline-flex;
+/* Fullscreen Visual Lightbox Modal */
+.inv-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 5, 12, 0.88);
+  backdrop-filter: blur(10px);
+  display: none;
   align-items: center;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.inv-mascot-banner {
-  margin-top: 22px;
-  background: var(--inv-panel);
-  border: 1px solid var(--inv-border);
-  border-radius: 20px;
-  padding: 18px 22px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
-}
-
-.inv-mascot-full {
-  width: 96px;
-  height: 128px;
-  border-radius: 14px;
-  object-fit: cover;
-  border: 1px solid rgba(0, 249, 253, 0.35);
-  flex-shrink: 0;
-}
-
-.inv-mascot-copy {
-  flex: 1 1 280px;
-}
-
-.inv-mascot-copy h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
-}
-
-.inv-mascot-copy p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--inv-muted);
-  line-height: 1.5;
-}
-
-.inv-contact-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.inv-stage-card:fullscreen {
-  display: flex;
-  flex-direction: column;
   justify-content: center;
-  background: #03050a;
-  border-radius: 0;
+  padding: 20px;
 }
 
-.inv-stage-card:fullscreen .inv-viewport {
-  flex: 1;
-  aspect-ratio: auto;
+.inv-lightbox.open {
+  display: flex;
 }
 
-@media (max-width: 1060px) {
-  .inv-grid {
-    grid-template-columns: 1fr;
-  }
-  .inv-chat-card {
-    position: static;
-    height: 540px;
-    min-height: 460px;
-  }
+.inv-lightbox-inner {
+  max-width: 1040px;
+  width: 100%;
+  background: #0b1020;
+  border: 1px solid rgba(0, 249, 253, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
 }
 
-@media (max-width: 640px) {
-  .inv-shell {
-    padding: 14px 12px 44px;
-  }
-  .inv-appendix-cards {
-    grid-template-columns: 1fr;
-  }
-  .inv-slide-caption {
-    max-width: 180px;
-  }
-  .inv-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
-  }
+.inv-lightbox-img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  display: block;
+  background: #060913;
+}
+
+.inv-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--inv-border);
+}
+
+.inv-lightbox-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.inv-lightbox-sub {
+  font-size: 12px;
+  color: var(--inv-muted);
 }

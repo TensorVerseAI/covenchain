@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="100%" stop-color="#11162c"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f9fd"/>
+      <stop offset="50%" stop-color="#8537fd"/>
+      <stop offset="100%" stop-color="#fa01f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#bg)"/>
+  <circle cx="110" cy="80" r="150" fill="#00f9fd" opacity="0.08"/>
+  <circle cx="860" cy="470" r="180" fill="#fa01f6" opacity="0.09"/>
+  <text x="48" y="64" fill="#00f9fd" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">COVENCHAIN · PRODUCT FLOW</text>
+  <text x="48" y="108" fill="#ffffff" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="800">Everyday User &amp; Creator Journey</text>
+  <rect x="48" y="126" width="220" height="4" rx="2" fill="url(#grad)"/>
+
+  <!-- Step 1 -->
+  <rect x="48" y="170" width="200" height="275" rx="18" fill="#131a30" stroke="#00f9fd" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="86" cy="212" r="22" fill="#00f9fd" fill-opacity="0.16" stroke="#00f9fd" stroke-width="1.5"/>
+  <text x="86" y="219" text-anchor="middle" fill="#00f9fd" font-family="system-ui,sans-serif" font-size="17" font-weight="800">01</text>
+  <text x="66" y="268" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Download &amp;</text>
+  <text x="66" y="292" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Sign In</text>
+  <text x="66" y="328" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">Get Covenchain on</text>
+  <text x="66" y="348" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">iOS or Android. Sign</text>
+  <text x="66" y="368" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">in with an email code</text>
+  <text x="66" y="388" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">(one handle across</text>
+  <text x="66" y="408" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">web and mobile).</text>
+
+  <path d="M254 307 L270 307" stroke="url(#grad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Step 2 -->
+  <rect x="276" y="170" width="200" height="275" rx="18" fill="#131a30" stroke="#2f8dfe" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="314" cy="212" r="22" fill="#2f8dfe" fill-opacity="0.18" stroke="#2f8dfe" stroke-width="1.5"/>
+  <text x="314" y="219" text-anchor="middle" fill="#6cb4ff" font-family="system-ui,sans-serif" font-size="17" font-weight="800">02</text>
+  <text x="294" y="268" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Discover or</text>
+  <text x="294" y="292" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Create a Coin</text>
+  <text x="294" y="328" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">Swipe creator cards</text>
+  <text x="294" y="348" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">to follow coins, or</text>
+  <text x="294" y="368" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">reserve your own</text>
+  <text x="294" y="388" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">($1.00 + $0.34 fee,</text>
+  <text x="294" y="408" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">or 1 free offer).</text>
+
+  <path d="M482 307 L498 307" stroke="url(#grad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Step 3 -->
+  <rect x="504" y="170" width="200" height="275" rx="18" fill="#131a30" stroke="#8537fd" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="542" cy="212" r="22" fill="#8537fd" fill-opacity="0.18" stroke="#8537fd" stroke-width="1.5"/>
+  <text x="542" y="219" text-anchor="middle" fill="#c08bff" font-family="system-ui,sans-serif" font-size="17" font-weight="800">03</text>
+  <text x="522" y="268" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Share Cards</text>
+  <text x="522" y="292" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">&amp; Collabs</text>
+  <text x="522" y="328" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">Post live preview</text>
+  <text x="522" y="348" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">links on Facebook,</text>
+  <text x="522" y="368" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">IG &amp; X via go.coven</text>
+  <text x="522" y="388" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">chain.xyz and collab</text>
+  <text x="522" y="408" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">with @covenchain.</text>
+
+  <path d="M710 307 L726 307" stroke="url(#grad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Step 4 -->
+  <rect x="732" y="170" width="180" height="275" rx="18" fill="#131a30" stroke="#fa01f6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="770" cy="212" r="22" fill="#fa01f6" fill-opacity="0.18" stroke="#fa01f6" stroke-width="1.5"/>
+  <text x="770" y="219" text-anchor="middle" fill="#ff84fd" font-family="system-ui,sans-serif" font-size="17" font-weight="800">04</text>
+  <text x="750" y="268" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Rank &amp; Grow</text>
+  <text x="750" y="292" fill="#ffffff" font-family="system-ui,sans-serif" font-size="19" font-weight="700">Community</text>
+  <text x="750" y="328" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">Attention drives</text>
+  <text x="750" y="348" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">discovery ranking.</text>
+  <text x="750" y="368" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">Practice swaps use</text>
+  <text x="750" y="388" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">test funds today as</text>
+  <text x="750" y="408" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="14">live network rolls out.</text>
+
+  <text x="48" y="498" fill="#7d8bad" font-family="system-ui,sans-serif" font-size="13">covenchain.xyz · Live on Apple App Store &amp; Google Play Beta · Full funding &amp; trading roll out separately</text>
+</svg>

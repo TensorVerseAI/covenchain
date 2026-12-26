@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="100%" stop-color="#11162c"/>
+    </linearGradient>
+    <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f9fd"/>
+      <stop offset="100%" stop-color="#fa01f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#bg2)"/>
+  <text x="48" y="64" fill="#00f9fd" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">CLEAR SEPARATION · TWO DIFFERENT LANES</text>
+  <text x="48" y="108" fill="#ffffff" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="800">Creator Coins vs. Pre-Seed Company Equity</text>
+  <rect x="48" y="126" width="260" height="4" rx="2" fill="url(#grad2)"/>
+
+  <!-- Left: Creator Coins -->
+  <rect x="48" y="164" width="416" height="310" rx="20" fill="#101a2e" stroke="#00f9fd" stroke-opacity="0.55" stroke-width="1.8"/>
+  <rect x="72" y="188" width="218" height="28" rx="14" fill="#00f9fd" fill-opacity="0.16"/>
+  <text x="181" y="207" text-anchor="middle" fill="#00f9fd" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1">EVERYDAY USERS &amp; CREATORS</text>
+  <text x="72" y="250" fill="#ffffff" font-family="system-ui,sans-serif" font-size="25" font-weight="800">Creator Coins &amp; COV Utility</text>
+  <text x="72" y="290" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Used inside the Covenchain app &amp; network</text>
+  <text x="72" y="322" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Reserve a coin ($1.00 + $0.34, or 1 free offer)</text>
+  <text x="72" y="354" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Practice swaps run on test funds right now</text>
+  <text x="72" y="386" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Live coin trading rolls out separately from app</text>
+  <text x="72" y="418" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• COV utility fees also power network verifiers</text>
+  <text x="72" y="454" fill="#00f9fd" font-family="system-ui,sans-serif" font-size="13" font-weight="700">NOT company equity · Product ecosystem layer</text>
+
+  <!-- Right: Pre-Seed Equity -->
+  <rect x="496" y="164" width="416" height="310" rx="20" fill="#18122b" stroke="#fa01f6" stroke-opacity="0.55" stroke-width="1.8"/>
+  <rect x="520" y="188" width="165" height="28" rx="14" fill="#fa01f6" fill-opacity="0.18"/>
+  <text x="602" y="207" text-anchor="middle" fill="#ff84fd" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1">PRIVATE INVESTORS</text>
+  <text x="520" y="250" fill="#ffffff" font-family="system-ui,sans-serif" font-size="25" font-weight="800">Pre-Seed Company Equity</text>
+  <text x="520" y="290" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Proposed terms: $100,000 per 1% equity</text>
+  <text x="520" y="322" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Up to $500,000 for 5% ($10M implied basis)</text>
+  <text x="520" y="354" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Backs TensorVerse / Covenchain operations</text>
+  <text x="520" y="386" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Funds marketing, engineering, legal &amp; compute</text>
+  <text x="520" y="418" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="15">• Handled directly via Gio@tensorverse.ai</text>
+  <text x="520" y="454" fill="#ff84fd" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Discussion material · Subject to definitive docs</text>
+
+  <text x="48" y="510" fill="#7d8bad" font-family="system-ui,sans-serif" font-size="13">Buying or creating a coin in the app is separate from investing in TensorVerse pre-seed equity.</text>
+</svg>

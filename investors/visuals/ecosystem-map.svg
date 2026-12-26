@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="100%" stop-color="#11162c"/>
+    </linearGradient>
+    <linearGradient id="grad3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f9fd"/>
+      <stop offset="50%" stop-color="#8537fd"/>
+      <stop offset="100%" stop-color="#fa01f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#bg3)"/>
+  <text x="48" y="64" fill="#00f9fd" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">TENSORVERSE · CONNECTED ARCHITECTURE</text>
+  <text x="48" y="106" fill="#ffffff" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="800">How the Ecosystem Fits Together</text>
+
+  <!-- Top Umbrella -->
+  <rect x="280" y="138" width="400" height="64" rx="16" fill="#161d38" stroke="url(#grad3)" stroke-width="2"/>
+  <text x="480" y="167" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="800">TENSORVERSE</text>
+  <text x="480" y="189" text-anchor="middle" fill="#a2aec8" font-family="system-ui,sans-serif" font-size="13">Parent Company · Brand, IP &amp; Product Operations</text>
+
+  <!-- Connectors -->
+  <path d="M480 202 L480 238 M190 238 L770 238 M190 238 L190 264 M480 238 L480 264 M770 238 L770 264" stroke="url(#grad3)" stroke-width="2.5" fill="none"/>
+
+  <!-- Pillar 1: Covenchain -->
+  <rect x="48" y="264" width="276" height="214" rx="18" fill="#101a2e" stroke="#00f9fd" stroke-opacity="0.5" stroke-width="1.6"/>
+  <text x="70" y="302" fill="#00f9fd" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">COMMUNITY LAYER</text>
+  <text x="70" y="332" fill="#ffffff" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Covenchain</text>
+  <text x="70" y="366" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• Creator coins &amp; discovery</text>
+  <text x="70" y="392" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• go.covenchain.xyz cards</text>
+  <text x="70" y="418" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• @covenchain Collab loop</text>
+  <text x="70" y="444" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• Transparent ranking formula</text>
+
+  <!-- Pillar 2: Quantum Witness -->
+  <rect x="342" y="264" width="276" height="214" rx="18" fill="#151433" stroke="#8537fd" stroke-opacity="0.55" stroke-width="1.6"/>
+  <text x="364" y="302" fill="#c08bff" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">EVIDENCE LAYER</text>
+  <text x="364" y="332" fill="#ffffff" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Quantum Witness</text>
+  <text x="364" y="366" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• 28 IBM hardware witnesses</text>
+  <text x="364" y="392" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• Bell CHSH score &gt; 2.0</text>
+  <text x="364" y="418" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• No mining or 51% surface</text>
+  <text x="364" y="444" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• Non-custodial records</text>
+
+  <!-- Pillar 3: QuantCap App -->
+  <rect x="636" y="264" width="276" height="214" rx="18" fill="#1c132d" stroke="#fa01f6" stroke-opacity="0.5" stroke-width="1.6"/>
+  <text x="658" y="302" fill="#ff84fd" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">CREATOR MARKETPLACE</text>
+  <text x="658" y="332" fill="#ffffff" font-family="system-ui,sans-serif" font-size="22" font-weight="800">QuantCap App</text>
+  <text x="658" y="366" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• quantcapapp.com</text>
+  <text x="658" y="392" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• Connects creators &amp; brands</text>
+  <text x="658" y="418" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• U.S.-listed company briefs</text>
+  <text x="658" y="444" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">• Standalone hiring platform</text>
+
+  <text x="48" y="512" fill="#7d8bad" font-family="system-ui,sans-serif" font-size="13">Two distinct products, one connected attention-to-opportunity growth loop.</text>
+</svg>

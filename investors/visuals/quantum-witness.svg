@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="100%" stop-color="#11162c"/>
+    </linearGradient>
+    <linearGradient id="grad4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f9fd"/>
+      <stop offset="50%" stop-color="#8537fd"/>
+      <stop offset="100%" stop-color="#fa01f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#bg4)"/>
+  <text x="48" y="64" fill="#00f9fd" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">PEOPLE AGREE · PHYSICS SEALS IT</text>
+  <text x="48" y="108" fill="#ffffff" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="800">How the Quantum Witness Ledger Works</text>
+  <rect x="48" y="126" width="240" height="4" rx="2" fill="url(#grad4)"/>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="168" width="268" height="215" rx="18" fill="#101a2e" stroke="#00f9fd" stroke-opacity="0.5" stroke-width="1.6"/>
+  <text x="72" y="206" fill="#00f9fd" font-family="system-ui,sans-serif" font-size="13" font-weight="700">1 · ENTANGLED CEREMONY</text>
+  <text x="72" y="242" fill="#ffffff" font-family="system-ui,sans-serif" font-size="21" font-weight="800">IBM Quantum Run</text>
+  <text x="72" y="278" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">An entangled CHSH circuit</text>
+  <text x="72" y="300" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">runs on real IBM hardware</text>
+  <text x="72" y="322" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">(latest S = 2.710 vs. 2.0</text>
+  <text x="72" y="344" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">classical threshold).</text>
+
+  <path d="M322 275 L340 275" stroke="url(#grad4)" stroke-width="3"/>
+
+  <!-- Stage 2 -->
+  <rect x="346" y="168" width="268" height="215" rx="18" fill="#151433" stroke="#8537fd" stroke-opacity="0.55" stroke-width="1.6"/>
+  <text x="370" y="206" fill="#c08bff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">2 · NATURAL DECOHERENCE</text>
+  <text x="370" y="242" fill="#ffffff" font-family="system-ui,sans-serif" font-size="21" font-weight="800">No Key Extracted</text>
+  <text x="370" y="278" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">The quantum state is never</text>
+  <text x="370" y="300" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">measured into a secret key —</text>
+  <text x="370" y="322" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">it decoheres naturally so</text>
+  <text x="370" y="344" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">nothing extractable remains.</text>
+
+  <path d="M620 275 L638 275" stroke="url(#grad4)" stroke-width="3"/>
+
+  <!-- Stage 3 -->
+  <rect x="644" y="168" width="268" height="215" rx="18" fill="#1c132d" stroke="#fa01f6" stroke-opacity="0.5" stroke-width="1.6"/>
+  <text x="668" y="206" fill="#ff84fd" font-family="system-ui,sans-serif" font-size="13" font-weight="700">3 · TIMESTAMPED WITNESS</text>
+  <text x="668" y="242" fill="#ffffff" font-family="system-ui,sans-serif" font-size="21" font-weight="800">Sealed Ledger Entry</text>
+  <text x="668" y="278" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">Job ID, Bell score &amp; context</text>
+  <text x="668" y="300" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">are published (28 hardware</text>
+  <text x="668" y="322" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">records, head anchored to</text>
+  <text x="668" y="344" fill="#b7c3dd" font-family="system-ui,sans-serif" font-size="14">Bitcoin block 981,531).</text>
+
+  <!-- Bottom Verifier Bar -->
+  <rect x="48" y="408" width="864" height="82" rx="16" fill="#131a30" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="72" y="441" fill="#00f9fd" font-family="system-ui,sans-serif" font-size="14" font-weight="700">NO 51% MINING ATTACK SURFACE · LIGHTWEIGHT VERIFIERS</text>
+  <text x="72" y="468" fill="#cfd8ee" font-family="system-ui,sans-serif" font-size="14">Participants pay a COV utility fee to run a verifier (phones can act as low-level verifiers) — no heavy mining fleets required.</text>
+</svg>

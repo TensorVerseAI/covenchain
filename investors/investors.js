@@ -37,6 +37,12 @@
     mascotRing: document.getElementById("inv-mascot-ring"),
     chatStatus: document.getElementById("inv-chat-status-text"),
     prompts: document.getElementById("inv-prompts"),
+    lightbox: document.getElementById("inv-lightbox"),
+    lightboxImg: document.getElementById("inv-lightbox-img"),
+    lightboxTitle: document.getElementById("inv-lightbox-title"),
+    lightboxSub: document.getElementById("inv-lightbox-sub"),
+    lightboxJump: document.getElementById("inv-lightbox-jump"),
+    lightboxClose: document.getElementById("inv-lightbox-close"),
   };
 
   function esc(str) {
@@ -220,12 +226,55 @@
     els.searchResults.classList.add("open");
   }
 
+  let lightboxSlideIdx = null;
+  function openLightbox(vis) {
+    els.lightboxImg.src = vis.url;
+    els.lightboxImg.alt = vis.title || "Visual explainer";
+    els.lightboxTitle.textContent = vis.title || "";
+    els.lightboxSub.textContent = vis.caption || "";
+    if (vis.slideIndex && vis.slideIndex >= 1 && vis.slideIndex <= deck.length) {
+      lightboxSlideIdx = vis.slideIndex;
+      els.lightboxJump.style.display = "inline-flex";
+      els.lightboxJump.textContent = "Open Slide " + vis.slideIndex;
+    } else {
+      lightboxSlideIdx = null;
+      els.lightboxJump.style.display = "none";
+    }
+    els.lightbox.classList.add("open");
+  }
+  function closeLightbox() { els.lightbox.classList.remove("open"); }
+  els.lightboxClose.addEventListener("click", closeLightbox);
+  els.lightbox.addEventListener("click", (e) => { if (e.target === els.lightbox) closeLightbox(); });
+  els.lightboxJump.addEventListener("click", () => {
+    if (lightboxSlideIdx) goToSlide(lightboxSlideIdx - 1);
+    closeLightbox();
+  });
+
   function appendMessage(role, text, opts = {}) {
     const div = document.createElement("div");
     div.className = "inv-msg " + role;
     const p = document.createElement("div");
     p.textContent = text;
     div.appendChild(p);
+    if (role === "bot" && Array.isArray(opts.visuals) && opts.visuals.length) {
+      const vWrap = document.createElement("div");
+      vWrap.className = "inv-msg-visuals";
+      opts.visuals.forEach((vis) => {
+        if (!vis || !vis.url) return;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "inv-visual-card";
+        card.innerHTML =
+          '<img class="inv-visual-thumb" src="' + esc(vis.url) + '" alt="' + esc(vis.title || "") + '" loading="lazy">' +
+          '<div class="inv-visual-meta">' +
+            '<div class="inv-visual-title">' + esc(vis.title || "") + '</div>' +
+            (vis.caption ? '<div class="inv-visual-cap">' + esc(vis.caption) + '</div>' : "") +
+          '</div>';
+        card.addEventListener("click", () => openLightbox(vis));
+        vWrap.appendChild(card);
+      });
+      div.appendChild(vWrap);
+    }
     if (role === "bot" && (opts.relatedSlides?.length || opts.audioBase64)) {
       const act = document.createElement("div");
       act.className = "inv-msg-actions";
@@ -278,6 +327,7 @@
       chatHistory.push({ role: "user", text: q }, { role: "assistant", text: answer });
       appendMessage("bot", answer, {
         relatedSlides: data.relatedSlides || (data.suggestedSlide ? [data.suggestedSlide] : []),
+        visuals: Array.isArray(data.visuals) ? data.visuals : [],
         audioBase64: data.audioBase64 || null,
       });
       if (autoJump && data.suggestedSlide && data.suggestedSlide >= 1 && data.suggestedSlide <= deck.length) {
