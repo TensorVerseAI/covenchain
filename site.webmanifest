@@ -1,11 +1,16 @@
 {
+  "id": "/web-app/",
   "name": "Covenchain",
   "short_name": "Covenchain",
+  "description": "Covenchain Web App for iPhone and Android.",
+  "start_url": "/web-app/",
+  "scope": "/",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/web-app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/web-app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/web-app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#07060f",
+  "background_color": "#05040c",
   "display": "standalone"
 }
