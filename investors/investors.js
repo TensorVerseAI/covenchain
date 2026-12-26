@@ -215,7 +215,7 @@
       }
     }
     if (!matches.length) {
-      els.searchResults.innerHTML = '<div class="inv-search-item"><div class="inv-search-snippet">No direct slide match for "' + esc(q) + '". Ask the Panda Pitch Assistant!</div></div>';
+      els.searchResults.innerHTML = '<div class="inv-search-item"><div class="inv-search-snippet">No direct slide match for "' + esc(q) + '". Ask Moonbotz!</div></div>';
     } else {
       els.searchResults.innerHTML = matches.slice(0, 12).map((m) =>
         '<button type="button" class="inv-search-item" data-idx="' + (m.slide.index - 1) + '">' +
